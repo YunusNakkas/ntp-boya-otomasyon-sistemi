@@ -29,6 +29,8 @@ partial class GecmisForm
         colUrunNumarasi = new DevExpress.XtraGrid.Columns.GridColumn();
         colUrunAdi = new DevExpress.XtraGrid.Columns.GridColumn();
         colGram = new DevExpress.XtraGrid.Columns.GridColumn();
+        btnPdf = new DevExpress.XtraEditors.SimpleButton();
+        btnYazdir = new DevExpress.XtraEditors.SimpleButton();
         btnAc = new DevExpress.XtraEditors.SimpleButton();
         btnKapat = new DevExpress.XtraEditors.SimpleButton();
         ((System.ComponentModel.ISupportInitialize)grdHesaplar).BeginInit();
@@ -177,13 +179,33 @@ partial class GecmisForm
         colGram.VisibleIndex = 2;
         colGram.Width = 130;
         //
+        // btnPdf
+        //
+        btnPdf.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+        btnPdf.Location = new System.Drawing.Point(24, 536);
+        btnPdf.Name = "btnPdf";
+        btnPdf.Size = new System.Drawing.Size(150, 36);
+        btnPdf.TabIndex = 3;
+        btnPdf.Text = "PDF kaydet";
+        btnPdf.Click += btnPdf_Click;
+        //
+        // btnYazdir
+        //
+        btnYazdir.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+        btnYazdir.Location = new System.Drawing.Point(190, 536);
+        btnYazdir.Name = "btnYazdir";
+        btnYazdir.Size = new System.Drawing.Size(110, 36);
+        btnYazdir.TabIndex = 4;
+        btnYazdir.Text = "Yazdır";
+        btnYazdir.Click += btnYazdir_Click;
+        //
         // btnAc
         //
         btnAc.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
         btnAc.Location = new System.Drawing.Point(600, 536);
         btnAc.Name = "btnAc";
         btnAc.Size = new System.Drawing.Size(150, 36);
-        btnAc.TabIndex = 3;
+        btnAc.TabIndex = 5;
         btnAc.Text = "Ana ekranda aç";
         btnAc.Click += btnAc_Click;
         //
@@ -194,7 +216,7 @@ partial class GecmisForm
         btnKapat.Location = new System.Drawing.Point(766, 536);
         btnKapat.Name = "btnKapat";
         btnKapat.Size = new System.Drawing.Size(110, 36);
-        btnKapat.TabIndex = 4;
+        btnKapat.TabIndex = 6;
         btnKapat.Text = "Kapat";
         //
         // GecmisForm
@@ -206,6 +228,8 @@ partial class GecmisForm
         Controls.Add(lblBos);
         Controls.Add(grdHesaplar);
         Controls.Add(grdSatirlar);
+        Controls.Add(btnPdf);
+        Controls.Add(btnYazdir);
         Controls.Add(btnAc);
         Controls.Add(btnKapat);
         MinimizeBox = false;
@@ -236,6 +260,8 @@ partial class GecmisForm
     private DevExpress.XtraGrid.Columns.GridColumn colUrunNumarasi;
     private DevExpress.XtraGrid.Columns.GridColumn colUrunAdi;
     private DevExpress.XtraGrid.Columns.GridColumn colGram;
+    private DevExpress.XtraEditors.SimpleButton btnPdf;
+    private DevExpress.XtraEditors.SimpleButton btnYazdir;
     private DevExpress.XtraEditors.SimpleButton btnAc;
     private DevExpress.XtraEditors.SimpleButton btnKapat;
 }

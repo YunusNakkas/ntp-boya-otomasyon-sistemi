@@ -26,6 +26,8 @@ public partial class GecmisForm : XtraForm
         grdHesaplar.DataSource = kayitlar;
         lblBos.Visible = kayitlar.Count == 0;
         btnAc.Enabled = kayitlar.Count > 0;
+        btnPdf.Enabled = kayitlar.Count > 0;
+        btnYazdir.Enabled = kayitlar.Count > 0;
         SatirlariGoster();
     }
 
@@ -52,6 +54,47 @@ public partial class GecmisForm : XtraForm
         {
             SecilenKayit = kayit;
             DialogResult = DialogResult.OK;
+        }
+    }
+
+    private void btnPdf_Click(object? sender, EventArgs e)
+    {
+        if (gvwHesaplar.GetFocusedRow() is not HesapKaydi kayit)
+        {
+            return;
+        }
+
+        using SaveFileDialog pencere = new SaveFileDialog();
+        pencere.Filter = "PDF dosyası (*.pdf)|*.pdf";
+        pencere.FileName = KarisimFisi.OnerilenDosyaAdi(kayit);
+        if (pencere.ShowDialog(this) != DialogResult.OK)
+        {
+            return;
+        }
+
+        try
+        {
+            using KarisimFisi fis = new KarisimFisi(kayit, grdSatirlar);
+            fis.PdfKaydet(pencere.FileName);
+        }
+        catch (Exception hata) when (hata is IOException || hata is UnauthorizedAccessException)
+        {
+            XtraMessageBox.Show(this, "PDF kaydedilemedi. Dosya başka bir programda açık olabilir.\n" + hata.Message,
+                "PDF", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+        XtraMessageBox.Show(this, "Fiş kaydedildi:\n" + pencere.FileName, "PDF",
+            MessageBoxButtons.OK, MessageBoxIcon.Information);
+    }
+
+    private void btnYazdir_Click(object? sender, EventArgs e)
+    {
+        if (gvwHesaplar.GetFocusedRow() is HesapKaydi kayit)
+        {
+            // Yazıcı penceresinin ilk açılışı birkaç saniye sürebilir.
+            Cursor.Current = Cursors.WaitCursor;
+            using KarisimFisi fis = new KarisimFisi(kayit, grdSatirlar);
+            fis.Yazdir();
         }
     }
 }
