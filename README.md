@@ -40,7 +40,7 @@ powershell -ExecutionPolicy Bypass -File .\paketle.ps1
 
 Betik `publish\BoyaOtomasyon.UI.exe` dosyasını üretir ve masaüstüne **Boya Otomasyon** kısayolunu koyar. .NET paketin içindedir; çalıştırmak için Visual Studio veya .NET kurulumu gerekmez. Kod değişince betiği yeniden çalıştırın.
 
-DevExpress deneme lisansıyla üretilen paket açılışta deneme penceresi gösterir ve başkalarına dağıtılamaz. Bu yüzden `.exe` depoya eklenmez.
+DevExpress deneme lisansıyla üretilen paket bazı açılışlarda deneme penceresi gösterir ve başkalarına dağıtılamaz. Bu yüzden `.exe` depoya eklenmez.
 
 ## Testler
 
