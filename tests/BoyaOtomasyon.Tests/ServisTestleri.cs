@@ -86,7 +86,7 @@ public class ServisTestleri : IDisposable
 
         _veritabani.Hazirla();
 
-        Assert.Equal(13, once);
+        Assert.True(once >= 30);
         Assert.Equal(once, _araclar.MarkalariGetir().Count);
     }
 
@@ -106,22 +106,27 @@ public class ServisTestleri : IDisposable
         _veritabani.Hazirla();
 
         Assert.NotNull(_kullanicilar.GirisYap("deneme", "parola1"));
-        Assert.Equal(13, _araclar.MarkalariGetir().Count);
+        Assert.True(_araclar.MarkalariGetir().Count >= 30);
     }
 
     [Fact]
-    public void HerRenginHerBoyaMarkasindaAyniToplamliFormuluVardir()
+    public void OrnekFormullerHerIkiBoyaMarkasindaGecerli()
     {
         List<BoyaMarkasi> boyalar = _boyalar.BoyaMarkalariniGetir();
         Assert.Equal(2, boyalar.Count);
 
+        int formulSayisi = 0;
         foreach (Marka marka in _araclar.MarkalariGetir())
         {
-            Assert.True(_araclar.ModelleriGetir(marka.Id).Count >= 8, marka.Ad);
+            Assert.NotEmpty(_araclar.ModelleriGetir(marka.Id));
             List<Renk> renkler = _boyalar.RenkleriGetir(marka.Id, 2012);
-            Assert.True(renkler.Count >= 3, marka.Ad);
             foreach (Renk renk in renkler)
             {
+                if (!renk.OrnekFormulVar)
+                {
+                    continue;
+                }
+                formulSayisi++;
                 foreach (BoyaMarkasi boya in boyalar)
                 {
                     decimal toplam = 0;
@@ -134,6 +139,66 @@ public class ServisTestleri : IDisposable
                 }
             }
         }
+        Assert.Equal(63, formulSayisi);
+    }
+
+    private List<Renk> Liste(string marka, string ad, int yil)
+    {
+        AracModeli? model = AracServisi.ModelBul(_araclar.ModelleriGetir(MarkaId(marka)), ad);
+        Assert.NotNull(model);
+        return _boyalar.ModelRenkleriGetir(model, yil);
+    }
+
+    [Fact]
+    public void ModelVeYilBirlikteFiltrelenir()
+    {
+        AracModeli? model = AracServisi.ModelBul(_araclar.ModelleriGetir(MarkaId("Fiat")), "Egea");
+        Assert.NotNull(model);
+        List<int> yillar = _araclar.YillariGetir(model);
+        Assert.Contains(2020, yillar);
+        Assert.DoesNotContain(2015, yillar);
+        Assert.Contains(2015, _araclar.KatalogYillari(model.MarkaId, null));
+        List<Renk> egea = Liste("Fiat", "Egea", 2020);
+        Assert.NotNull(BoyaServisi.RenkBul(egea, "249"));
+        Assert.Null(BoyaServisi.RenkBul(egea, "356B"));
+        Renk? doblo = BoyaServisi.RenkBul(Liste("Fiat", "Doblo", 2020), " 356b ");
+        Assert.NotNull(doblo);
+        Assert.Contains("/2020/doblo/", doblo.Kaynak);
+        Assert.False(doblo.OrnekFormulVar);
+        Assert.Empty(_boyalar.Hesapla(doblo.Id, 1, 1m));
+        Assert.Null(BoyaServisi.RenkBul(egea, "417"));
+        Assert.NotNull(BoyaServisi.RenkBul(Liste("Fiat", "Egea", 2023), "417"));
+        Assert.Empty(Liste("Fiat", "Egea", 2014));
+    }
+
+    [Fact]
+    public void KaynakliKodlardaBastakiSifirVeOrnekFormulKorunur()
+    {
+        List<Renk> renkler = Liste("Toyota", "Corolla", 2020);
+        Renk? beyaz = BoyaServisi.RenkBul(renkler, "040");
+        Assert.NotNull(beyaz);
+        Assert.True(beyaz.OrnekFormulVar);
+        Assert.NotEmpty(beyaz.Kaynak);
+        Assert.NotEmpty(_boyalar.Hesapla(beyaz.Id, 1, 2m));
+        Assert.NotNull(BoyaServisi.RenkBul(Liste("Renault", "Clio", 2020), "369"));
+        Assert.NotNull(BoyaServisi.RenkBul(Liste("Volkswagen", "Golf", 2020), "lc9x"));
+    }
+
+    [Fact]
+    public void KatalogdaCakisanYilAraligiYoktur()
+    {
+        using SqliteConnection db = _veritabani.BaglantiAc();
+        using SqliteCommand say = db.CreateCommand();
+        say.CommandText = @"SELECT COUNT(DISTINCT ModelId), COUNT(DISTINCT Kod),
+                              SUM(CASE WHEN IlkYil <= onceki THEN 1 ELSE 0 END)
+                           FROM (SELECT *, MAX(SonYil) OVER (PARTITION BY ModelId, Kod
+                                 ORDER BY IlkYil ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS onceki
+                                 FROM ModelRenkleri)";
+        using SqliteDataReader sonuc = say.ExecuteReader();
+        Assert.True(sonuc.Read());
+        Assert.True(sonuc.GetInt32(0) >= 500);
+        Assert.True(sonuc.GetInt32(1) >= 5000);
+        Assert.Equal(0, sonuc.GetInt32(2));
     }
 
     [Theory]
@@ -164,7 +229,10 @@ public class ServisTestleri : IDisposable
         int honda = MarkaId("Honda");
 
         Assert.Equal("NH578", _boyalar.RenkBul(honda, 2010, " nh578 ")?.Kod);
-        Assert.Null(_boyalar.RenkBul(honda, 2020, "NH578"));
+        Assert.Null(_boyalar.RenkBul(honda, 1993, "NH578"));
+        Renk? yeni = _boyalar.RenkBul(honda, 2020, "NH578");
+        Assert.NotNull(yeni);
+        Assert.False(yeni.OrnekFormulVar);
         Assert.Null(_boyalar.RenkBul(honda, 2010, "249"));
     }
 

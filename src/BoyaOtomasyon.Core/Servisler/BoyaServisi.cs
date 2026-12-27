@@ -18,13 +18,53 @@ public class BoyaServisi
 
     public List<Renk> RenkleriGetir(int markaId, int yil)
     {
+        return RenkleriOku(markaId, yil, null);
+    }
+
+    public List<Renk> ModelRenkleriGetir(AracModeli model, int yil)
+    {
+        return RenkleriOku(model.MarkaId, yil, model.Id);
+    }
+
+    private List<Renk> RenkleriOku(int markaId, int yil, int? modelId)
+    {
         List<Renk> renkler = new List<Renk>();
         using SqliteConnection baglanti = _veritabani.BaglantiAc();
         using SqliteCommand komut = baglanti.CreateCommand();
-        komut.CommandText =
-            @"SELECT Id, Kod, Ad, HexRenk FROM Renkler
-              WHERE MarkaId = $marka AND $yil BETWEEN BaslangicYili AND BitisYili
-              ORDER BY Kod";
+        if (modelId.HasValue)
+        {
+            komut.CommandText =
+                @"SELECT COALESCE(r.Id, 0), k.Kod, COALESCE(r.Ad, k.Ad),
+                         COALESCE(r.HexRenk, ''), k.Kaynak
+                  FROM ModelRenkleri k
+                  JOIN AracModelleri a ON a.Id = k.ModelId
+                  LEFT JOIN Renkler r ON r.MarkaId = a.MarkaId AND r.Kod = k.Kod
+                       AND $yil BETWEEN r.BaslangicYili AND r.BitisYili
+                  WHERE a.MarkaId = $marka AND k.ModelId = $model
+                    AND $yil BETWEEN a.BaslangicYili AND a.BitisYili
+                    AND $yil BETWEEN k.IlkYil AND k.SonYil
+                  ORDER BY k.Kod";
+            komut.Parameters.AddWithValue("$model", modelId.Value);
+        }
+        else
+        {
+            komut.CommandText =
+                @"WITH Adaylar AS (
+                    SELECT k.Kod, k.Ad, k.Kaynak, k.ModelId
+                    FROM AracModelleri a JOIN ModelRenkleri k ON a.Id = k.ModelId
+                    WHERE a.MarkaId = $marka AND $yil BETWEEN k.IlkYil AND k.SonYil
+                    UNION ALL
+                    SELECT Kod, Ad, '', 0 FROM Renkler WHERE MarkaId = $marka
+                        AND $yil BETWEEN BaslangicYili AND BitisYili
+                  ), Sirali AS (
+                    SELECT *, ROW_NUMBER() OVER (PARTITION BY Kod ORDER BY ModelId) AS Sira
+                    FROM Adaylar
+                  )
+                  SELECT COALESCE(r.Id, 0), s.Kod, s.Ad, COALESCE(r.HexRenk, ''), s.Kaynak
+                  FROM Sirali s LEFT JOIN Renkler r ON r.MarkaId = $marka AND r.Kod = s.Kod
+                       AND $yil BETWEEN r.BaslangicYili AND r.BitisYili
+                  WHERE s.Sira = 1 ORDER BY s.Kod";
+        }
         komut.Parameters.AddWithValue("$marka", markaId);
         komut.Parameters.AddWithValue("$yil", yil);
 
@@ -36,6 +76,7 @@ public class BoyaServisi
             renk.Kod = okuyucu.GetString(1);
             renk.Ad = okuyucu.GetString(2);
             renk.HexRenk = okuyucu.GetString(3);
+            renk.Kaynak = okuyucu.GetString(4);
             renkler.Add(renk);
         }
         return renkler;
@@ -44,8 +85,13 @@ public class BoyaServisi
     /// <summary>Elle yazılan kodu arar; büyük/küçük harf ve baştaki/sondaki boşluk önemsizdir.</summary>
     public Renk? RenkBul(int markaId, int yil, string kod)
     {
+        return RenkBul(RenkleriGetir(markaId, yil), kod);
+    }
+
+    public static Renk? RenkBul(List<Renk> renkler, string kod)
+    {
         string aranan = (kod ?? "").Trim();
-        foreach (Renk renk in RenkleriGetir(markaId, yil))
+        foreach (Renk renk in renkler)
         {
             if (string.Equals(renk.Kod, aranan, StringComparison.OrdinalIgnoreCase))
             {

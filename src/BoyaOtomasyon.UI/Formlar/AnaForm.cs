@@ -25,6 +25,7 @@ public partial class AnaForm : XtraForm
     // Kod, tabloyu değiştirirken tablonun olayı kod alanını geri değiştirmesin diye kullanılır.
     private bool _tabloGuncelleniyor;
     private bool _onerilerYukleniyor;
+    private bool _onerideGeziliyor;
 
     public AnaForm(Veritabani veritabani, Kullanici kullanici)
     {
@@ -53,6 +54,43 @@ public partial class AnaForm : XtraForm
         RenkleriYenile();
     }
 
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        if (keyData == Keys.Tab || keyData == (Keys.Shift | Keys.Tab))
+        {
+            foreach (MRUEdit alan in new[] { mruMarka, mruModel, mruYil })
+            {
+                if (!alan.IsPopupOpen || !alan.ContainsFocus)
+                {
+                    continue;
+                }
+
+                var liste = alan.GetPopupEditForm().ListBox;
+                int adet = liste.ItemCount;
+                if (adet > 0)
+                {
+                    int satir = liste.SelectedIndex;
+                    int sonraki = (satir + 1) % adet;
+                    if (keyData != Keys.Tab)
+                    {
+                        sonraki = satir <= 0 ? adet - 1 : satir - 1;
+                    }
+                    _onerideGeziliyor = true;
+                    try
+                    {
+                        liste.SelectedIndex = sonraki;
+                    }
+                    finally
+                    {
+                        _onerideGeziliyor = false;
+                    }
+                    return true;
+                }
+            }
+        }
+        return base.ProcessCmdKey(ref msg, keyData);
+    }
+
     private void mruMarka_EditValueChanged(object? sender, EventArgs e)
     {
         Marka? yeniMarka = AracServisi.MarkaBul(_markalar, mruMarka.Text);
@@ -75,29 +113,36 @@ public partial class AnaForm : XtraForm
             OnerileriDoldur(mruModel, oneriler);
             mruModel.Text = "";
             mruYil.Text = "";
+            YilOnerileriniYenile();
         }
         RenkleriYenile();
     }
 
     private void mruModel_EditValueChanged(object? sender, EventArgs e)
     {
+        YilOnerileriniYenile();
+        RenkleriYenile();
+    }
+
+    private void YilOnerileriniYenile()
+    {
         List<string> oneriler = new List<string>();
         AracModeli? model = AracServisi.ModelBul(_modeller, mruModel.Text);
-        if (model != null)
+        if (_marka != null && (model != null || chkMarkaGeneli.Checked))
         {
-            foreach (int yil in _aracServisi.YillariGetir(model))
+            int? modelId = chkMarkaGeneli.Checked ? null : model?.Id;
+            foreach (int yil in _aracServisi.KatalogYillari(_marka.Id, modelId))
             {
                 oneriler.Add(yil.ToString());
             }
         }
         OnerileriDoldur(mruYil, oneriler);
-        RenkleriYenile();
     }
 
     private void mruYil_EditValueChanged(object? sender, EventArgs e)
     {
         RenkleriYenile();
-        if (YazilanYil() != null)
+        if (!_onerideGeziliyor && YazilanYil() != null)
         {
             // Yıl tamamlanınca öneri listesi açık kalırsa renk tablosuna ilk tıklamayı yutar.
             BeginInvoke(new MethodInvoker(mruYil.ClosePopup));
@@ -138,9 +183,17 @@ public partial class AnaForm : XtraForm
         {
             return "Bu marka kayıtlı değil";
         }
-        if (mruModel.Text.Trim().Length == 0)
+        if (!chkMarkaGeneli.Checked && mruModel.Text.Trim().Length == 0)
         {
             return "Modeli yazın";
+        }
+        if (!chkMarkaGeneli.Checked && AracServisi.ModelBul(_modeller, mruModel.Text) == null)
+        {
+            return "Model kayıtlı değil";
+        }
+        if (!chkMarkaGeneli.Checked && mruYil.Properties.Items.Count == 0)
+        {
+            return "Model için kod yok. Tüm modellerde arayın.";
         }
         if (YazilanYil() == null)
         {
@@ -149,20 +202,11 @@ public partial class AnaForm : XtraForm
         return "";
     }
 
-    /// <summary>Hesabı engellemeyen, yalnızca kullanıcıyı uyaran model/yıl notu.</summary>
-    private string AracNotu()
+    private void chkMarkaGeneli_CheckedChanged(object? sender, EventArgs e)
     {
-        AracModeli? model = AracServisi.ModelBul(_modeller, mruModel.Text);
-        if (model == null)
-        {
-            return "Model kayıtlı değil, markanın kodları gösteriliyor";
-        }
-        int? yil = YazilanYil();
-        if (yil < model.BaslangicYili || yil > model.BitisYili)
-        {
-            return "Kayıtlarda " + model.Ad + " " + model.BaslangicYili + "-" + model.BitisYili + " arası";
-        }
-        return "";
+        mruModel.Enabled = !chkMarkaGeneli.Checked;
+        YilOnerileriniYenile();
+        RenkleriYenile();
     }
 
     private void RenkleriYenile()
@@ -172,8 +216,25 @@ public partial class AnaForm : XtraForm
         _renkler = new List<Renk>();
         if (eksik.Length == 0 && _marka != null && yil != null)
         {
-            _renkler = _boyaServisi.RenkleriGetir(_marka.Id, yil.Value);
-            lblAracDurum.Text = AracNotu();
+            AracModeli? model = AracServisi.ModelBul(_modeller, mruModel.Text);
+            if (chkMarkaGeneli.Checked)
+            {
+                _renkler = _boyaServisi.RenkleriGetir(_marka.Id, yil.Value);
+                lblAracDurum.Text = "Marka geneli · " + _renkler.Count + " kod";
+            }
+            else if (model == null)
+            {
+                lblAracDurum.Text = "Model kayıtlı değil";
+            }
+            else if (yil < model.BaslangicYili || yil > model.BitisYili)
+            {
+                lblAracDurum.Text = "Katalog yılları " + model.BaslangicYili + "–" + model.BitisYili;
+            }
+            else
+            {
+                _renkler = _boyaServisi.ModelRenkleriGetir(model, yil.Value);
+                lblAracDurum.Text = _renkler.Count + " katalog kodu";
+            }
         }
         else
         {
@@ -230,17 +291,12 @@ public partial class AnaForm : XtraForm
     /// <summary>Seçili rengi kod alanına göre bulur; tabloyu ve önizlemeyi buna uydurur.</summary>
     private void RenkSeciminiGuncelle()
     {
-        _secilenRenk = null;
-        int? yil = YazilanYil();
-        if (_renkler.Count > 0 && _marka != null && yil != null)
-        {
-            _secilenRenk = _boyaServisi.RenkBul(_marka.Id, yil.Value, txtKod.Text);
-        }
+        _secilenRenk = BoyaServisi.RenkBul(_renkler, txtKod.Text);
 
         int satir = GridControl.InvalidRowHandle;
         for (int i = 0; i < _renkler.Count; i++)
         {
-            if (_secilenRenk != null && _renkler[i].Id == _secilenRenk.Id)
+            if (_secilenRenk != null && _renkler[i] == _secilenRenk)
             {
                 satir = gvwRenkler.GetRowHandle(i);
             }
@@ -252,12 +308,16 @@ public partial class AnaForm : XtraForm
 
         if (_secilenRenk != null)
         {
-            pnlOnizleme.BackColor = ColorTranslator.FromHtml(_secilenRenk.HexRenk);
+            if (_secilenRenk.HexRenk.Length > 0)
+            {
+                pnlOnizleme.BackColor = ColorTranslator.FromHtml(_secilenRenk.HexRenk);
+            }
+            lblRenkAdi.ToolTip = _secilenRenk.Ad + Environment.NewLine + _secilenRenk.Kaynak;
             lblRenkAdi.Text = _secilenRenk.Ad;
         }
         else if (txtKod.Text.Trim().Length > 0)
         {
-            lblRenkAdi.Text = "Bu araçta böyle bir kod yok";
+            lblRenkAdi.Text = "Kod listede bulunamadı";
         }
         else if (_renkler.Count > 0)
         {
@@ -265,13 +325,18 @@ public partial class AnaForm : XtraForm
         }
         else if (AracEksigi().Length == 0)
         {
-            lblRenkAdi.Text = "Bu yıl için kayıtlı renk yok";
+            lblRenkAdi.Text = "Eşleşme bulunamadı";
         }
         else
         {
             lblRenkAdi.Text = "Önce aracı yazın";
         }
-        pnlOnizleme.Visible = _secilenRenk != null;
+        if (_secilenRenk == null)
+        {
+            lblRenkAdi.ToolTip = "";
+        }
+        pnlOnizleme.Visible = _secilenRenk?.HexRenk.Length > 0;
+        btnHesapla.Enabled = _secilenRenk?.OrnekFormulVar == true;
         SonucuTemizle();
     }
 
@@ -297,7 +362,8 @@ public partial class AnaForm : XtraForm
     private void SonucuTemizle()
     {
         grdKarisim.DataSource = null;
-        lblToplam.Text = "";
+        lblToplam.Text = _secilenRenk != null && !_secilenRenk.OrnekFormulVar
+            ? "Kod bulundu. Karışım formülü kayıtlı değil." : "";
     }
 
     private void btnHesapla_Click(object? sender, EventArgs e)

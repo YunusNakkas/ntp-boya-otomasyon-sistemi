@@ -30,6 +30,12 @@ public class AracModeli
 
 public class Renk
 {
+    public string Kaynak { get; set; } = "";
+    public bool OrnekFormulVar
+    {
+        get { return Id > 0; }
+    }
+
     public int Id { get; set; }
     public string Kod { get; set; } = "";
     public string Ad { get; set; } = "";

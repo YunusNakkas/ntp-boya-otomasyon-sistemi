@@ -57,6 +57,9 @@ Yeni istekler buraya tarih ve sorumlu ajanla eklenir.
 - [x] K9 (2026-12-27, Claude): Karışım fişini yazdırma veya PDF olarak kaydetme
 - [x] K10 (2026-12-27, Claude): Renk listesinde kod veya renk adıyla arama
 
+- [x] K11 (2026-12-27, Codex): Kaynaklı model ve yıl kataloğu, marka genelinde arama ve formülsüz kodların gösterimi
+- [x] K12 (2026-12-27, Codex): Marka, model ve yıl önerilerinde Tab ve Shift+Tab ile gezinme. Enter ile seçimi onaylama.
+
 ## Servis sözleşmesi
 
 UI yalnızca bu servisleri çağırır, SQL yazmaz.
@@ -70,6 +73,7 @@ UI yalnızca bu servisleri çağırır, SQL yazmaz.
 | `AracServisi` | `YillariGetir(model)` | `List<int>` |
 | `AracServisi` | `MarkaBul(markalar, ad)` (static) | `Marka?` |
 | `AracServisi` | `ModelBul(modeller, ad)` (static) | `AracModeli?` |
+| `BoyaServisi` | `ModelRenkleriGetir(model, yil)` | `List<Renk>` |
 | `BoyaServisi` | `RenkleriGetir(markaId, yil)` | `List<Renk>` |
 | `BoyaServisi` | `RenkBul(markaId, yil, kod)` | `Renk?` |
 | `BoyaServisi` | `BoyaMarkalariniGetir()` | `List<BoyaMarkasi>` |

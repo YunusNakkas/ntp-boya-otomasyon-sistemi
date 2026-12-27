@@ -2,7 +2,16 @@
 
 Son kontrol: 2026-12-27
 
-## Ne gerçek, ne örnek?
+## Model kataloğu (sürüm 3)
+
+32 marka, model bazlı kaydı olan 597 model ve 8.462 farklı kod metni bulunur. Bir kod birden fazla araçta veya yılda görülebilir. Aynı kod farklı markalarda farklı renkleri gösterebilir.
+
+- [PaintColourChart](https://www.paintcolourchart.com/cars/060/clio.html) ve [NuancierPeinture](https://www.nuancierpeinture.fr/voiture/120/duster.html) model sayfalarındaki renklerin katalog yılları, model için tanımlı yaklaşık yıl aralığıyla kesiştirilmiştir. Bu tarihler o modelin her pazarda o renkle satıldığını kanıtlamaz. Jant ve tampon olarak işaretlenen kayıtlar mümkün olduğunca elenmiştir.
+- [AutomotiveTouchup](https://www.automotivetouchup.com/touch-up-paint/fiat/2020/egea/) ve [VerniciSpray](https://carpaintcode.vernicispray.co.uk/2-en-578-2020-skoda-octavia-2020.jsp) yıl sayfaları yalnızca belirtilen yıl için kullanılmıştır. Kataloglar kısmi olup ülkeye ve donanıma göre farklılık gösterebilir. Kod yazarak ararken araç etiketindeki numarayı kullanın.
+- [Kaynak adresleri ve kayıtlar](src/BoyaOtomasyon.Core/Veri/Katalog.txt) dosyasında her @ satırı marka, model, öneri aralığının sınırları ve bağlantıyı içerir. Sonraki satırlar kod, renk adı, ilk ve son yıl alanlarını taşır. Aralık uçları dahildir. Tekrarlanan model, yıl ve kodlarda tek satır gösterilir. Bazı alternatif adlar ve kodlar alınmamıştır. Renault kodlarında başlangıç yılını tekrarlayan /YY eki kaldırılmış, Volkswagen'in bazı üç karakterli kodları baştaki L ile eşleştirilmiştir.
+- Volkswagen Tungsten Silver için [Sherwin-Williams 2011–12](https://industrial.sherwin-williams.com/content/dam/pcg/sherwin-williams/automotive/na/us/en-us/pdfs/marketing-uploads/swaf-2011-2012_import_colorboo.pdf#page=76) belgesindeki LB7W kullanılmıştır. Toyota 8T7 için [2008 renk tablosu](https://industrial.sherwin-williams.com/content/dam/pcg/sherwin-williams/automotive/na/us/en-us/pdfs/marketing-uploads/swaf-2008_toyota_ccg.pdf#page=2) esas alınarak mavi örneğin eski gümüş kayıtlarıyla karışması önlenmiştir.
+
+## Eski 63 örnek renk ve formüller
 
 | Veri | Durum |
 |---|---|
@@ -35,4 +44,4 @@ Gerçek karışım için Standox veya Duxone'un kendi formül yazılımı kullan
 - Kia: [AutomotiveTouchup, Ceed](https://automotivetouchup.com/touch-up-paint/kia/2019/ceed), [Chipex, Rio](https://chipex.co.uk/pages/kia-rio)
 - Honda: [AutomotiveTouchup, Civic](https://automotivetouchup.com/touch-up-paint/honda/2024/civic), [Autobarn NH578](https://www.autobarn.net/taffeta-white-nh578.html)
 
-Nissan ve Seat kodları yeterince doğrulanamadığı için eklenmedi.
+Nissan ve Seat kayıtları model kataloğunda yer alır. Bunlara karışım formülü eklenmedi.

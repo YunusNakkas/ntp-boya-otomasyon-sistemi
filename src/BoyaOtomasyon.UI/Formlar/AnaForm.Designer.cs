@@ -23,6 +23,7 @@ partial class AnaForm
         mruModel = new DevExpress.XtraEditors.MRUEdit();
         lblYil = new DevExpress.XtraEditors.LabelControl();
         mruYil = new DevExpress.XtraEditors.MRUEdit();
+        chkMarkaGeneli = new DevExpress.XtraEditors.CheckEdit();
         lblAracDurum = new DevExpress.XtraEditors.LabelControl();
         grpRenk = new DevExpress.XtraEditors.GroupControl();
         lblKod = new DevExpress.XtraEditors.LabelControl();
@@ -81,7 +82,13 @@ partial class AnaForm
         grpArac.Controls.Add(mruModel);
         grpArac.Controls.Add(lblYil);
         grpArac.Controls.Add(mruYil);
+        grpArac.Controls.Add(chkMarkaGeneli);
         grpArac.Controls.Add(lblAracDurum);
+        chkMarkaGeneli.TabIndex = 6;
+        chkMarkaGeneli.Location = new System.Drawing.Point(682, 36);
+        chkMarkaGeneli.Size = new System.Drawing.Size(245, 24);
+        chkMarkaGeneli.Properties.Caption = "Tüm modellerde ara";
+        chkMarkaGeneli.CheckedChanged += chkMarkaGeneli_CheckedChanged;
         grpArac.Location = new System.Drawing.Point(24, 56);
         grpArac.Name = "grpArac";
         grpArac.Size = new System.Drawing.Size(952, 108);
@@ -102,6 +109,7 @@ partial class AnaForm
         mruMarka.Properties.AllowRemoveMRUItems = false;
         mruMarka.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
         mruMarka.Properties.ImmediatePopup = true;
+        mruMarka.ToolTip = "Önerilerde Tab ve Shift+Tab ile gezinin. Enter ile seçin.";
         mruMarka.Properties.MaxItemCount = 100;
         mruMarka.Properties.MaxLength = 50;
         mruMarka.Size = new System.Drawing.Size(250, 30);
@@ -123,6 +131,7 @@ partial class AnaForm
         mruModel.Properties.AllowRemoveMRUItems = false;
         mruModel.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
         mruModel.Properties.ImmediatePopup = true;
+        mruModel.ToolTip = "Önerilerde Tab ve Shift+Tab ile gezinin. Enter ile seçin.";
         mruModel.Properties.MaxItemCount = 100;
         mruModel.Properties.MaxLength = 50;
         mruModel.Size = new System.Drawing.Size(250, 30);
@@ -144,6 +153,7 @@ partial class AnaForm
         mruYil.Properties.AllowRemoveMRUItems = false;
         mruYil.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
         mruYil.Properties.ImmediatePopup = true;
+        mruYil.ToolTip = "Önerilerde Tab ve Shift+Tab ile gezinin. Enter ile seçin.";
         mruYil.Properties.MaxItemCount = 100;
         mruYil.Properties.MaxLength = 4;
         mruYil.Size = new System.Drawing.Size(120, 30);
@@ -154,7 +164,7 @@ partial class AnaForm
         // lblAracDurum
         //
         lblAracDurum.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Vertical;
-        lblAracDurum.Location = new System.Drawing.Point(684, 60);
+        lblAracDurum.Location = new System.Drawing.Point(684, 67);
         lblAracDurum.Name = "lblAracDurum";
         lblAracDurum.Size = new System.Drawing.Size(220, 16);
         lblAracDurum.TabIndex = 6;
@@ -171,7 +181,7 @@ partial class AnaForm
         grpRenk.Name = "grpRenk";
         grpRenk.Size = new System.Drawing.Size(460, 436);
         grpRenk.TabIndex = 2;
-        grpRenk.Text = "2. Boya kodu";
+        grpRenk.Text = "2. Boya kodu · Araç etiketinden kontrol edin";
         //
         // lblKod
         //
@@ -200,7 +210,9 @@ partial class AnaForm
         //
         // lblRenkAdi
         //
-        lblRenkAdi.Location = new System.Drawing.Point(242, 66);
+        lblRenkAdi.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+        lblRenkAdi.Size = new System.Drawing.Size(205, 25);
+        lblRenkAdi.Location = new System.Drawing.Point(242, 62);
         lblRenkAdi.Name = "lblRenkAdi";
         lblRenkAdi.TabIndex = 3;
         lblRenkAdi.Text = "Önce aracı seçin";
@@ -266,7 +278,7 @@ partial class AnaForm
         grpKarisim.Name = "grpKarisim";
         grpKarisim.Size = new System.Drawing.Size(476, 436);
         grpKarisim.TabIndex = 3;
-        grpKarisim.Text = "3. Miktar ve karışım";
+        grpKarisim.Text = "3. Örnek karışım · Gerçek boyada kullanmayın";
         //
         // lblBoyaMarkasi
         //
@@ -419,6 +431,7 @@ partial class AnaForm
     private DevExpress.XtraEditors.MRUEdit mruModel;
     private DevExpress.XtraEditors.LabelControl lblYil;
     private DevExpress.XtraEditors.MRUEdit mruYil;
+    private DevExpress.XtraEditors.CheckEdit chkMarkaGeneli;
     private DevExpress.XtraEditors.LabelControl lblAracDurum;
     private DevExpress.XtraEditors.GroupControl grpRenk;
     private DevExpress.XtraEditors.LabelControl lblKod;

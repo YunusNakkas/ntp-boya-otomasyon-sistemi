@@ -4,6 +4,15 @@ Windows için geliştirilen bu uygulama, seçtiğiniz araç ve boya koduna göre
 
 > Boya ürün numaraları üretici belgelerinden alınmıştır, ancak **formül gramları eğitim amaçlı örnektir**. Bu değerlerle gerçek boya hazırlamayın. Kaynaklar: [KAYNAKLAR.md](KAYNAKLAR.md)
 
+## Boya kodu sorgulama
+
+Katalogda 32 marka ve 611 model var. 597 modelde toplam 8.462 farklı kod metni aranabilir. Model ve yıl kapsamı kaynağa göre değişir. İlk açılışta uygulama kataloğu yeniler ve kullanıcı hesaplarını korur.
+
+1. Marka ve modeli girin. Önerilerden kayıt bulunan bir yıl seçin. Liste açıkken **Tab** sonraki öneriye, **Shift+Tab** önceki öneriye gider. **Enter** seçimi onaylar. Liste kapalıyken **Tab** sonraki alana geçer.
+2. Kodu yazın veya satıra tıklayın. Örneğin 2020 Fiat Doblo için 356B kaydı vardır. Renk adının üzerinde bekleyerek kaynak adresini görebilirsiniz.
+3. Marka ve yıl genelindeki sonuçlar için **Tüm modellerde ara** kutusunu işaretleyin. Bu liste eski örnek renkleri de içerir. Araç üzerindeki etiketi kontrol edin.
+4. **Hesapla** yalnızca örnek formülü bulunan renklerde kullanılabilir. Yeni kodlar için gramaj veya ekran rengi tahmin edilmez.
+
 ## Kaynak koddan çalıştırma
 
 Windows üzerinde .NET 10 SDK ve x64 .NET 10 Desktop Runtime gerekir. Proje win-x64 hedefler. DevExpress.Win.Grid 26.1.5 paketine erişiminizi ve DevExpress lisansınızı yapılandırın. Lisans anahtarlarını depoya eklemeyin.

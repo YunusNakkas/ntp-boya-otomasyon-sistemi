@@ -56,15 +56,36 @@ public class AracServisi
         return modeller;
     }
 
-    /// <summary>Modelin üretildiği yılları yeniden eskiye doğru verir.</summary>
+    /// <summary>Sadece katalogda sonuç veren yılları önerir.</summary>
     public List<int> YillariGetir(AracModeli model)
     {
-        List<int> yillar = new List<int>();
-        for (int yil = model.BitisYili; yil >= model.BaslangicYili; yil--)
+        return KatalogYillari(model.MarkaId, model.Id);
+    }
+
+    public List<int> KatalogYillari(int markaId, int? modelId)
+    {
+        using SqliteConnection baglanti = _veritabani.BaglantiAc();
+        using SqliteCommand komut = baglanti.CreateCommand();
+        komut.CommandText = @"SELECT DISTINCT k.IlkYil, k.SonYil FROM ModelRenkleri k
+                               JOIN AracModelleri a ON a.Id = k.ModelId
+                               WHERE a.MarkaId = $marka AND ($model IS NULL OR a.Id = $model)
+                               UNION SELECT BaslangicYili, BitisYili FROM Renkler
+                               WHERE MarkaId = $marka AND $model IS NULL";
+        komut.Parameters.AddWithValue("$marka", markaId);
+        komut.Parameters.AddWithValue("$model", (object?)modelId ?? DBNull.Value);
+        using SqliteDataReader okuyucu = komut.ExecuteReader();
+        SortedSet<int> yillar = new SortedSet<int>();
+        while (okuyucu.Read())
         {
-            yillar.Add(yil);
+            int son = okuyucu.GetInt32(1);
+            for (int yil = okuyucu.GetInt32(0); yil <= son; yil++)
+            {
+                yillar.Add(yil);
+            }
         }
-        return yillar;
+        List<int> sirali = new List<int>(yillar);
+        sirali.Reverse();
+        return sirali;
     }
 
     /// <summary>Elle yazılan marka adını bulur; harf büyüklüğü, ı/i farkı ve aksanlar önemsizdir.</summary>

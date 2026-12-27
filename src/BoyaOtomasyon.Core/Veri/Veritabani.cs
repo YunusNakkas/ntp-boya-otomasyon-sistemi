@@ -6,7 +6,7 @@ public class Veritabani
 {
     // Araç/renk/boya kataloğu değiştiğinde artırılır; eski katalog silinip yeniden yüklenir.
     // Kullanıcılar bundan etkilenmez.
-    private const int KatalogSurumu = 2;
+    private const int KatalogSurumu = 3;
 
     private readonly string _baglantiMetni;
 
@@ -52,6 +52,7 @@ public class Veritabani
             Calistir(baglanti, islem, KatalogSilme);
             Calistir(baglanti, islem, KatalogSemasi);
             OrnekVeri.Ekle(baglanti, islem);
+            ModelKatalogu.Yukle(baglanti, islem);
             Calistir(baglanti, islem, "PRAGMA user_version = " + KatalogSurumu);
         }
 
@@ -85,6 +86,7 @@ CREATE TABLE IF NOT EXISTS Kullanicilar (
 );";
 
     private const string KatalogSilme = @"
+DROP TABLE IF EXISTS ModelRenkleri;
 DROP TABLE IF EXISTS FormulSatirlari;
 DROP TABLE IF EXISTS Bilesenler;
 DROP TABLE IF EXISTS BoyaUrunleri;
@@ -116,6 +118,15 @@ CREATE TABLE Renkler (
     BitisYili INTEGER NOT NULL,
     UNIQUE (MarkaId, Kod)
 );
+CREATE TABLE ModelRenkleri (
+    ModelId INTEGER NOT NULL REFERENCES AracModelleri(Id),
+    Kod TEXT NOT NULL COLLATE NOCASE,
+    Ad TEXT NOT NULL,
+    IlkYil INTEGER NOT NULL,
+    SonYil INTEGER NOT NULL CHECK (SonYil >= IlkYil),
+    Kaynak TEXT NOT NULL,
+    PRIMARY KEY (ModelId, Kod, IlkYil)
+) WITHOUT ROWID;
 CREATE TABLE BoyaMarkalari (
     Id INTEGER PRIMARY KEY,
     Ad TEXT NOT NULL UNIQUE
