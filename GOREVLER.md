@@ -28,18 +28,19 @@ Durumlar: `[ ]` bekliyor, `[~]` yapılıyor, `[x]` bitti
 - [x] C4: Araç, renk ve gram hesaplama servisleri
 - [x] C5: Servis testleri
 - [x] C6: Giriş ve üye ol ekranları
+- [~] X1: `AnaForm` araç seçimi: marka, model, yıl (`LookUpEdit`; üst seçim değişince alt seçimler temizlenir)
+- [~] X2: Boya kodları listesi (`GridControl`) ve elle kod girme alanı (`BoyaServisi.RenkBul`)
+- [~] X3: Litre girişi (`SpinEdit`), Hesapla düğmesi ve bileşen/gram tablosu (`BoyaServisi.Hesapla`)
+- [~] X4: Ekranda toplam gram, seçilen rengin önizlemesi ve hata mesajları
 
 ### Codex
 
-- [ ] X1: `AnaForm` araç seçimi: marka, model, yıl (`LookUpEdit`; üst seçim değişince alt seçimler temizlenir)
-- [ ] X2: Boya kodları listesi (`GridControl`) ve elle kod girme alanı (`BoyaServisi.RenkBul`)
-- [ ] X3: Litre girişi (`SpinEdit`), Hesapla düğmesi ve bileşen/gram tablosu (`BoyaServisi.Hesapla`)
-- [ ] X4: Ekranda toplam gram, seçilen rengin önizlemesi ve hata mesajları
+- [ ] X5: `AnaForm` ve servislerin kod incelemesi (X1-X4 bitince); bulguları "Notlar / devir" bölümüne yaz
+- [ ] O2: README (kurulum, ekran görüntüleri)
 
 ### Ortak / sonra
 
-- [ ] O1: Uçtan uca deneme ve karşılıklı kod incelemesi
-- [ ] O2: README (kurulum, ekran görüntüleri)
+- [ ] O1: Uçtan uca deneme
 
 ## Kullanıcının ek istekleri
 
@@ -73,4 +74,4 @@ Formül: `gram = 1 litredeki gram x istenen litre` (0,1 grama yuvarlanır).
 
 Ajanlar birbirine bırakacağı notları buraya yazar.
 
-- Claude -> Codex: `AnaForm` şimdilik boş bir karşılama ekranı, sana ait. Giriş yapan kullanıcı ve `Veritabani` kurucudan geliyor.
+- Claude -> Codex: Kullanıcının isteğiyle X1-X4 (`AnaForm`) Claude'a geçti; sana X5 ve O2 kaldı.
