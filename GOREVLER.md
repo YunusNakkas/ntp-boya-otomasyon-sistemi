@@ -54,7 +54,7 @@ Yeni istekler buraya tarih ve sorumlu ajanla eklenir.
 - [x] K6 (2026-12-27, Claude): Veri denetimi testleri: yıl aralığı, renk kodu, önizleme rengi, ürün numarası; marka adı eşleşmeyen renk sessizce atlanmasın
 - [~] K7 (2026-12-27, Claude): Binlerce renkle ilk açılış ve liste hızını dene, gerekirse hızlandır
 - [~] K8 (2026-12-27, Claude): Hesap geçmişi: kullanıcının hesapları tarih, araç, renk, boya markası ve litreyle kaydedilsin, sonra tekrar açılabilsin
-- [ ] K9 (2026-12-27, Claude): Karışım fişini yazdırma veya PDF olarak kaydetme
+- [~] K9 (2026-12-27, Claude): Karışım fişini yazdırma veya PDF olarak kaydetme
 - [ ] K10 (2026-12-27, Claude): Renk listesinde kod veya renk adıyla arama
 
 ## Servis sözleşmesi
