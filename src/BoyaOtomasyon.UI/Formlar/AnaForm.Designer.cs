@@ -221,6 +221,12 @@ partial class AnaForm
         gvwRenkler.GridControl = grdRenkler;
         gvwRenkler.Name = "gvwRenkler";
         gvwRenkler.OptionsBehavior.Editable = false;
+        gvwRenkler.OptionsFind.AlwaysVisible = true;
+        gvwRenkler.OptionsFind.FindDelay = 200;
+        gvwRenkler.OptionsFind.FindNullPrompt = "Kod veya renk adı ara";
+        gvwRenkler.OptionsFind.ShowClearButton = false;
+        gvwRenkler.OptionsFind.ShowCloseButton = false;
+        gvwRenkler.OptionsFind.ShowFindButton = false;
         gvwRenkler.OptionsMenu.EnableColumnMenu = false;
         gvwRenkler.OptionsSelection.EnableAppearanceFocusedCell = false;
         gvwRenkler.OptionsView.ShowGroupPanel = false;

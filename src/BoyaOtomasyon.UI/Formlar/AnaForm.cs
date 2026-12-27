@@ -182,6 +182,7 @@ public partial class AnaForm : XtraForm
 
         _tabloGuncelleniyor = true;
         grdRenkler.DataSource = _renkler;
+        gvwRenkler.FindFilterText = "";
         _tabloGuncelleniyor = false;
 
         bool renkVar = _renkler.Count > 0;
@@ -193,7 +194,20 @@ public partial class AnaForm : XtraForm
 
     private void gvwRenkler_FocusedRowChanged(object? sender, FocusedRowChangedEventArgs e)
     {
-        if (!_tabloGuncelleniyor && gvwRenkler.GetRow(e.FocusedRowHandle) is Renk renk)
+        if (_tabloGuncelleniyor)
+        {
+            return;
+        }
+
+        Renk? renk = gvwRenkler.GetRow(e.FocusedRowHandle) as Renk;
+        if (!grdRenkler.Focused)
+        {
+            // Arama kutusuna yazmak odaktaki satırı değiştirir; kullanıcı seçmedikçe renk değişmesin.
+            gvwRenkler.OptionsSelection.EnableAppearanceFocusedRow =
+                renk != null && renk.Kod == _secilenRenk?.Kod;
+            return;
+        }
+        if (renk != null)
         {
             txtKod.Text = renk.Kod;
         }
