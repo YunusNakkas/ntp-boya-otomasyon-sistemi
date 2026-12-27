@@ -28,10 +28,10 @@ Durumlar: `[ ]` bekliyor, `[~]` yapılıyor, `[x]` bitti
 - [x] C4: Araç, renk ve gram hesaplama servisleri
 - [x] C5: Servis testleri
 - [x] C6: Giriş ve üye ol ekranları
-- [~] X1: `AnaForm` araç seçimi: marka, model, yıl (`LookUpEdit`; üst seçim değişince alt seçimler temizlenir)
-- [~] X2: Boya kodları listesi (`GridControl`) ve elle kod girme alanı (`BoyaServisi.RenkBul`)
-- [~] X3: Litre girişi (`SpinEdit`), Hesapla düğmesi ve bileşen/gram tablosu (`BoyaServisi.Hesapla`)
-- [~] X4: Ekranda toplam gram, seçilen rengin önizlemesi ve hata mesajları
+- [x] X1: `AnaForm` araç seçimi: marka, model, yıl (`LookUpEdit`; üst seçim değişince alt seçimler temizlenir)
+- [x] X2: Boya kodları listesi (`GridControl`) ve elle kod girme alanı (`BoyaServisi.RenkBul`)
+- [x] X3: Litre girişi (`SpinEdit`), Hesapla düğmesi ve bileşen/gram tablosu (`BoyaServisi.Hesapla`)
+- [x] X4: Ekranda toplam gram, seçilen rengin önizlemesi ve hata mesajları
 
 ### Codex
 
