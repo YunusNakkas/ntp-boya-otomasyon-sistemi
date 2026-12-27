@@ -32,7 +32,6 @@ public partial class AnaForm : XtraForm
         _boyaServisi = new BoyaServisi(veritabani);
         InitializeComponent();
         lblKarsilama.Text = "Hoş geldiniz, " + kullanici.AdSoyad;
-        spnLitre.Properties.MaxValue = BoyaServisi.EnFazlaLitre;
     }
 
     private void AnaForm_Load(object? sender, EventArgs e)
@@ -267,6 +266,20 @@ public partial class AnaForm : XtraForm
         SonucuTemizle();
     }
 
+    /// <summary>
+    /// Oklar sınırda durur. MinValue/MaxValue kullanılmaz; elle yazılan değeri uyarmadan değiştirirler.
+    /// </summary>
+    private void spnLitre_Spin(object? sender, SpinEventArgs e)
+    {
+        decimal adim = spnLitre.Properties.Increment;
+        if (!e.IsSpinUp)
+        {
+            adim = -adim;
+        }
+        spnLitre.Value = Math.Clamp(spnLitre.Value + adim, BoyaServisi.EnAzLitre, BoyaServisi.EnFazlaLitre);
+        e.Handled = true;
+    }
+
     private void SonucuTemizle()
     {
         grdKarisim.DataSource = null;
@@ -304,7 +317,7 @@ public partial class AnaForm : XtraForm
         }
         catch (ArgumentOutOfRangeException)
         {
-            Uyar("Litre 0'dan büyük, en fazla " + BoyaServisi.EnFazlaLitre + " olmalıdır.");
+            Uyar("Litre " + BoyaServisi.EnAzLitre + " ile " + BoyaServisi.EnFazlaLitre + " arasında olmalıdır.");
             return;
         }
         if (satirlar.Count == 0)

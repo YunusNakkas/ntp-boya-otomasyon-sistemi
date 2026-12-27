@@ -50,7 +50,7 @@ Yeni istekler buraya tarih ve sorumlu ajanla eklenir.
 - [x] K2 (2026-12-27, Claude): Marka, model ve yıl elle yazılsın; yazarken harflere göre öneri çıksın
 - [x] K3 (2026-12-27, Claude): Araç markaları ve modelleri çoğaltılsın
 - [x] K4 (2026-12-27, Claude): Karışımda genel renk adı yerine gerçek boya markası ve ürün numarası (Standox, Duxone) gösterilsin
-- [~] K5 (2026-12-27, Claude): Litre 0,1-100 dışındaysa sessizce sınıra çekmek yerine uyarı verilsin
+- [x] K5 (2026-12-27, Claude): Litre 0,1-100 dışındaysa sessizce sınıra çekmek yerine uyarı verilsin
 
 ## Servis sözleşmesi
 

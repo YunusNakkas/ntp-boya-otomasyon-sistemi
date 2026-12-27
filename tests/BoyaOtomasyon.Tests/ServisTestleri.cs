@@ -195,14 +195,27 @@ public class ServisTestleri : IDisposable
     [Theory]
     [InlineData(0)]
     [InlineData(-1)]
+    [InlineData(0.09)]
+    [InlineData(100.01)]
     [InlineData(101)]
-    public void GecersizLitreKabulEdilmez(int litre)
+    public void GecersizLitreKabulEdilmez(double litre)
     {
         void Hesapla()
         {
-            _boyalar.Hesapla(1, 1, litre);
+            _boyalar.Hesapla(1, 1, (decimal)litre);
         }
 
         Assert.Throws<ArgumentOutOfRangeException>(Hesapla);
+    }
+
+    [Theory]
+    [InlineData(0.1)]
+    [InlineData(100)]
+    public void SinirdakiLitreKabulEdilir(double litre)
+    {
+        Renk? renk = _boyalar.RenkBul(MarkaId("Toyota"), 2020, "040");
+        Assert.NotNull(renk);
+        int boyaMarkaId = _boyalar.BoyaMarkalariniGetir()[0].Id;
+        Assert.NotEmpty(_boyalar.Hesapla(renk.Id, boyaMarkaId, (decimal)litre));
     }
 }

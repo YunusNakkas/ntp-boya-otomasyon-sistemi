@@ -294,10 +294,9 @@ partial class AnaForm
         spnLitre.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
         spnLitre.Properties.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
         spnLitre.Properties.MaskSettings.Set("mask", "n2");
-        spnLitre.Properties.MaxValue = new decimal(new int[] { 100, 0, 0, 0 });
-        spnLitre.Properties.MinValue = new decimal(new int[] { 1, 0, 0, 65536 });
         spnLitre.Size = new System.Drawing.Size(90, 30);
         spnLitre.TabIndex = 1;
+        spnLitre.Spin += spnLitre_Spin;
         spnLitre.EditValueChanged += Karisim_EditValueChanged;
         //
         // btnHesapla

@@ -6,6 +6,7 @@ namespace BoyaOtomasyon.Core.Servisler;
 
 public class BoyaServisi
 {
+    public const decimal EnAzLitre = 0.1m;
     public const decimal EnFazlaLitre = 100m;
 
     private readonly Veritabani _veritabani;
@@ -75,10 +76,10 @@ public class BoyaServisi
     /// <summary>İstenen litre için seçilen boya markasının hangi ürününden kaç gram konacağını hesaplar.</summary>
     public List<KarisimSatiri> Hesapla(int renkId, int boyaMarkaId, decimal litre)
     {
-        if (litre <= 0 || litre > EnFazlaLitre)
+        if (litre < EnAzLitre || litre > EnFazlaLitre)
         {
             throw new ArgumentOutOfRangeException(
-                nameof(litre), "Litre 0'dan büyük, en fazla " + EnFazlaLitre + " olmalıdır.");
+                nameof(litre), "Litre " + EnAzLitre + " ile " + EnFazlaLitre + " arasında olmalıdır.");
         }
 
         List<KarisimSatiri> satirlar = new List<KarisimSatiri>();
