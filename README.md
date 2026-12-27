@@ -51,6 +51,10 @@ Betik `publish\BoyaOtomasyon.UI.exe` dosyasını üretir ve masaüstüne **Boya 
 
 DevExpress deneme lisansıyla üretilen paket bazı açılışlarda deneme penceresi gösterir ve başkalarına dağıtılamaz. Bu yüzden `.exe` depoya eklenmez.
 
+## Hesap geçmişi ve karışım fişi
+
+Her yeni hesap, oturum açan kullanıcının geçmişine kaydedilir. Sağ üstteki **Hesap geçmişi** ile eski hesapları görebilir, birini **Ana ekranda aç** ile yeniden açabilir, **PDF kaydet** veya **Yazdır** ile fişini alabilirsiniz.
+
 ## Testler
 
 ```powershell

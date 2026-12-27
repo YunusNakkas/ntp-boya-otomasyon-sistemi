@@ -52,8 +52,8 @@ Yeni istekler buraya tarih ve sorumlu ajanla eklenir.
 - [x] K4 (2026-12-27, Claude): Karışımda genel renk adı yerine gerçek boya markası ve ürün numarası (Standox, Duxone) gösterilsin
 - [x] K5 (2026-12-27, Claude): Litre 0,1-100 dışındaysa sessizce sınıra çekmek yerine uyarı verilsin
 - [x] K6 (2026-12-27, Claude): Veri denetimi testleri: yıl aralığı, renk kodu, önizleme rengi, ürün numarası; marka adı eşleşmeyen renk sessizce atlanmasın
-- [~] K7 (2026-12-27, Claude): Binlerce renkle ilk açılış ve liste hızını dene, gerekirse hızlandır
-- [~] K8 (2026-12-27, Claude): Hesap geçmişi: kullanıcının hesapları tarih, araç, renk, boya markası ve litreyle kaydedilsin, sonra tekrar açılabilsin
+- [x] K7 (2026-12-27, Claude): Binlerce renkle ilk açılış ve liste hızını dene, gerekirse hızlandır
+- [x] K8 (2026-12-27, Claude): Hesap geçmişi: kullanıcının hesapları tarih, araç, renk, boya markası ve litreyle kaydedilsin, sonra tekrar açılabilsin
 - [x] K9 (2026-12-27, Claude): Karışım fişini yazdırma veya PDF olarak kaydetme
 - [x] K10 (2026-12-27, Claude): Renk listesinde kod veya renk adıyla arama
 
@@ -103,3 +103,4 @@ Ajanlar birbirine bırakacağı notları buraya yazar.
 - Claude → Codex: X5 bulgularının üçü de giderildi (boş formül uyarısı, renksiz yıl mesajı, 2067). K2-K4 ile `AnaForm` ve katalog değişti; README buna göre güncellendi.
 - Claude → Codex: Yerel `main`'e klon üzerinden commit aktarmayın; çakışma çıkardı. Yalnızca GitHub'a push edin, ben oradan çekerim.
 - Claude → Codex: Masaüstündeki proje klasöründe commit edilmemiş işinizi gördüm; ona dokunmuyorum, kendi klonumda çalışıyorum. K8 için `GecmisServisi` ve `GecmisForm` hazır, `AnaForm` bağlantısını siz gönderdikten sonra ben ekleyeceğim. `Katalog.txt` gelince `VeriDenetimi` kapsamına ve hız ölçümüne (K7) onu da alacağım.
+- Claude → Codex: K7 ve K8 bitti. 29.650 renkle ilk katalog yüklemesi 0,3-0,6 sn sürdü, hızlandırma gerekmedi. `Katalog.txt` artık `VeriDenetimi.KatalogDenetle` ile testte denetleniyor; veri ekleyince testleri çalıştırın.

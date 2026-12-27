@@ -1,3 +1,4 @@
+using System.Data.Common;
 using BoyaOtomasyon.Core.Modeller;
 using BoyaOtomasyon.Core.Servisler;
 using BoyaOtomasyon.Core.Veri;
@@ -15,6 +16,8 @@ public partial class AnaForm : XtraForm
 
     private readonly AracServisi _aracServisi;
     private readonly BoyaServisi _boyaServisi;
+    private readonly GecmisServisi _gecmisServisi;
+    private readonly int _kullaniciId;
 
     private List<Marka> _markalar = new List<Marka>();
     private List<AracModeli> _modeller = new List<AracModeli>();
@@ -31,6 +34,8 @@ public partial class AnaForm : XtraForm
     {
         _aracServisi = new AracServisi(veritabani);
         _boyaServisi = new BoyaServisi(veritabani);
+        _gecmisServisi = new GecmisServisi(veritabani);
+        _kullaniciId = kullanici.Id;
         InitializeComponent();
         lblKarsilama.Text = "Hoş geldiniz, " + kullanici.AdSoyad;
     }
@@ -413,11 +418,70 @@ public partial class AnaForm : XtraForm
             toplam += satir.Gram;
         }
 
+        // Girdiler değişince sonuç temizlenir; tablo doluysa bu hesap zaten kaydedilmiştir.
+        bool yeniHesap = grdKarisim.DataSource == null;
         grdKarisim.DataSource = satirlar;
         lblToplam.Text = _secilenRenk.Kod + " - " + litre.ToString("0.##") + " litre için toplam: "
             + toplam.ToString("N1") + " g";
+        if (yeniHesap)
+        {
+            GecmiseKaydet(_secilenRenk, boyaMarkasi, litre, satirlar);
+        }
     }
 
+    private void GecmiseKaydet(Renk renk, BoyaMarkasi boyaMarkasi, decimal litre, List<KarisimSatiri> satirlar)
+    {
+        HesapKaydi kayit = new HesapKaydi();
+        kayit.Tarih = DateTime.Now;
+        kayit.Marka = _marka?.Ad ?? "";
+        if (!chkMarkaGeneli.Checked)
+        {
+            kayit.Model = AracServisi.ModelBul(_modeller, mruModel.Text)?.Ad ?? "";
+        }
+        kayit.Yil = YazilanYil() ?? 0;
+        kayit.RenkKodu = renk.Kod;
+        kayit.RenkAdi = renk.Ad;
+        kayit.BoyaMarkasi = boyaMarkasi.Ad;
+        kayit.Litre = litre;
+
+        try
+        {
+            _gecmisServisi.Kaydet(_kullaniciId, kayit, satirlar);
+        }
+        catch (DbException hata)
+        {
+            XtraMessageBox.Show(this, "Hesap yapıldı ama geçmişe kaydedilemedi.\n" + hata.Message, "Geçmiş",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+    }
+
+    private void btnGecmis_Click(object? sender, EventArgs e)
+    {
+        using GecmisForm form = new GecmisForm(_gecmisServisi, _kullaniciId);
+        if (form.ShowDialog(this) == DialogResult.OK && form.SecilenKayit != null)
+        {
+            KaydiAc(form.SecilenKayit);
+        }
+    }
+
+    /// <summary>Geçmişteki hesabın girdilerini ekrana yazar; hesabı kullanıcı başlatır.</summary>
+    private void KaydiAc(HesapKaydi kayit)
+    {
+        // Modeli olmayan kayıt "Tüm modellerde ara" ile yapılmıştır.
+        chkMarkaGeneli.Checked = kayit.Model.Length == 0;
+        mruMarka.Text = kayit.Marka;
+        mruModel.Text = kayit.Model;
+        mruYil.Text = kayit.Yil.ToString();
+        txtKod.Text = kayit.RenkKodu;
+        foreach (object secenek in cmbBoyaMarkasi.Properties.Items)
+        {
+            if (secenek is BoyaMarkasi boyaMarkasi && boyaMarkasi.Ad == kayit.BoyaMarkasi)
+            {
+                cmbBoyaMarkasi.SelectedItem = boyaMarkasi;
+            }
+        }
+        spnLitre.Value = kayit.Litre;
+    }
     private void Uyar(string mesaj)
     {
         XtraMessageBox.Show(this, mesaj, "Eksik bilgi", MessageBoxButtons.OK, MessageBoxIcon.Warning);

@@ -22,6 +22,37 @@ public class VeriDenetimiTestleri
     }
 
     [Fact]
+    public void ModelKatalogundaSorunYok()
+    {
+        List<string> satirlar = new List<string>();
+        using Stream? kaynak = typeof(Veritabani).Assembly.GetManifestResourceStream("Katalog.txt");
+        Assert.NotNull(kaynak);
+        using StreamReader okuyucu = new StreamReader(kaynak);
+        string? satir;
+        while ((satir = okuyucu.ReadLine()) != null)
+        {
+            satirlar.Add(satir);
+        }
+
+        Assert.True(satirlar.Count > 1000);
+        List<string> sorunlar = VeriDenetimi.KatalogDenetle(satirlar);
+        Assert.True(sorunlar.Count == 0,
+            sorunlar.Count + " sorun:" + Environment.NewLine + string.Join(Environment.NewLine, sorunlar.Take(20)));
+    }
+
+    [Theory]
+    [InlineData("A1|Kırmızı|2015|2010", "Yıl aralığı")]
+    [InlineData("A1|Kırmızı|2010", "4 alan olmalı")]
+    [InlineData("A1||2010|2015", "boş veya")]
+    [InlineData("123456789012345678901|Kırmızı|2010|2015", "Renk kodu hatalı")]
+    [InlineData("b2|Mavi|2010|2012", "yineleniyor")]
+    public void HataliKatalogSatiriYakalanir(string satir, string beklenen)
+    {
+        string[] satirlar = { "@Audi|A3|2010|2015|https://ornek.com", "B2|Mavi|2010|2015", satir };
+        Assert.Contains(beklenen, string.Join("\n", VeriDenetimi.KatalogDenetle(satirlar)));
+    }
+
+    [Fact]
     public void GecerliSatirlardaSorunBulunmaz()
     {
         Assert.Empty(Denetle(GecerliUrun, GecerliModel, GecerliRenk));

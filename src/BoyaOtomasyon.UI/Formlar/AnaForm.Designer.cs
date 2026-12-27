@@ -16,6 +16,7 @@ partial class AnaForm
     private void InitializeComponent()
     {
         lblKarsilama = new DevExpress.XtraEditors.LabelControl();
+        btnGecmis = new DevExpress.XtraEditors.SimpleButton();
         grpArac = new DevExpress.XtraEditors.GroupControl();
         lblMarka = new DevExpress.XtraEditors.LabelControl();
         mruMarka = new DevExpress.XtraEditors.MRUEdit();
@@ -72,6 +73,16 @@ partial class AnaForm
         lblKarsilama.Name = "lblKarsilama";
         lblKarsilama.TabIndex = 0;
         lblKarsilama.Text = "Hoş geldiniz";
+        //
+        // btnGecmis
+        //
+        btnGecmis.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+        btnGecmis.Location = new System.Drawing.Point(836, 12);
+        btnGecmis.Name = "btnGecmis";
+        btnGecmis.Size = new System.Drawing.Size(140, 34);
+        btnGecmis.TabIndex = 4;
+        btnGecmis.Text = "Hesap geçmişi";
+        btnGecmis.Click += btnGecmis_Click;
         //
         // grpArac
         //
@@ -392,6 +403,7 @@ partial class AnaForm
         AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
         ClientSize = new System.Drawing.Size(1000, 640);
         Controls.Add(lblKarsilama);
+        Controls.Add(btnGecmis);
         Controls.Add(grpArac);
         Controls.Add(grpRenk);
         Controls.Add(grpKarisim);
@@ -424,6 +436,7 @@ partial class AnaForm
     }
 
     private DevExpress.XtraEditors.LabelControl lblKarsilama;
+    private DevExpress.XtraEditors.SimpleButton btnGecmis;
     private DevExpress.XtraEditors.GroupControl grpArac;
     private DevExpress.XtraEditors.LabelControl lblMarka;
     private DevExpress.XtraEditors.MRUEdit mruMarka;

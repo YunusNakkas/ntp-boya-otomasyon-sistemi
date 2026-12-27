@@ -24,6 +24,57 @@ internal static class VeriDenetimi
         return sorunlar;
     }
 
+    /// <summary>
+    /// Katalog.txt satırlarını denetler. Aynı model farklı yıllar için yeniden başlayabilir;
+    /// aynı modelde aynı kod ve ilk yıl ise yinelenemez.
+    /// </summary>
+    public static List<string> KatalogDenetle(IEnumerable<string> satirlar)
+    {
+        List<string> sorunlar = new List<string>();
+        HashSet<string> kodlar = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        string arac = "";
+        foreach (string satir in satirlar)
+        {
+            if (satir.StartsWith('@'))
+            {
+                string[]? baslik = AlanlaraAyir(satir.Substring(1), 5, "Araç", sorunlar);
+                if (baslik == null)
+                {
+                    arac = satir;
+                    continue;
+                }
+                arac = baslik[0] + " " + baslik[1];
+                YillariDenetle(baslik[2], baslik[3], arac, sorunlar);
+                if (!baslik[4].StartsWith("https://") && !baslik[4].StartsWith("http://"))
+                {
+                    sorunlar.Add("Kaynak adresi yok: " + arac);
+                }
+                continue;
+            }
+
+            string[]? alan = AlanlaraAyir(satir, 4, "Katalog", sorunlar);
+            if (alan == null)
+            {
+                continue;
+            }
+            string yer = arac + " " + satir;
+            if (arac.Length == 0)
+            {
+                sorunlar.Add("Araç başlığından önce renk var: " + satir);
+            }
+            if (alan[0].Length > EnUzunKod)
+            {
+                sorunlar.Add("Renk kodu hatalı: " + yer);
+            }
+            if (!kodlar.Add(arac + "|" + alan[0] + "|" + alan[2]))
+            {
+                sorunlar.Add("Renk kodu yineleniyor: " + yer);
+            }
+            YillariDenetle(alan[2], alan[3], yer, sorunlar);
+        }
+        return sorunlar;
+    }
+
     private static HashSet<string> UrunleriDenetle(string[] urunler, List<string> sorunlar)
     {
         HashSet<string> kisaltmalar = new HashSet<string>();
