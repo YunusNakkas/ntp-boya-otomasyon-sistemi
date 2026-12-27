@@ -16,6 +16,45 @@ public class BoyaServisi
         _veritabani = veritabani;
     }
 
+    public List<KodEslesmesi> KoduAra(string kod)
+    {
+        List<KodEslesmesi> sonuc = new List<KodEslesmesi>();
+        string aranan = kod.Trim();
+        if (aranan.Length == 0)
+        {
+            return sonuc;
+        }
+
+        using SqliteConnection baglanti = _veritabani.BaglantiAc();
+        using SqliteCommand komut = baglanti.CreateCommand();
+        komut.CommandText = @"
+            SELECT k.Kod, k.Ad, m.Ad, a.Ad, k.IlkYil, k.SonYil
+            FROM ModelRenkleri k
+            JOIN AracModelleri a ON a.Id = k.ModelId
+            JOIN Markalar m ON m.Id = a.MarkaId
+            WHERE k.Kod = $kod COLLATE NOCASE
+            UNION ALL
+            SELECT r.Kod, r.Ad, m.Ad, '', r.BaslangicYili, r.BitisYili
+            FROM Renkler r JOIN Markalar m ON m.Id = r.MarkaId
+            WHERE r.Kod = $kod COLLATE NOCASE
+              AND NOT EXISTS (SELECT 1 FROM ModelRenkleri k
+                  JOIN AracModelleri a ON a.Id = k.ModelId
+                  WHERE a.MarkaId = r.MarkaId AND k.Kod = r.Kod)
+            ORDER BY 3, 4, 5 DESC";
+        komut.Parameters.AddWithValue("$kod", aranan);
+        using SqliteDataReader satir = komut.ExecuteReader();
+        while (satir.Read())
+        {
+            sonuc.Add(new KodEslesmesi
+            {
+                Kod = satir.GetString(0), Renk = satir.GetString(1),
+                Marka = satir.GetString(2), Model = satir.GetString(3),
+                IlkYil = satir.GetInt32(4), SonYil = satir.GetInt32(5)
+            });
+        }
+        return sonuc;
+    }
+
     public List<Renk> RenkleriGetir(int markaId, int yil)
     {
         return RenkleriOku(markaId, yil, null);

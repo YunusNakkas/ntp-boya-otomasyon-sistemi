@@ -65,3 +65,21 @@ public class KarisimSatiri
     public string UrunAdi { get; set; } = "";
     public decimal Gram { get; set; }
 }
+
+public sealed class KodEslesmesi
+{
+    public string Kod { get; init; } = "";
+    public string Renk { get; init; } = "";
+    public string Marka { get; init; } = "";
+    public string Model { get; init; } = "";
+    public int IlkYil { get; init; }
+    public int SonYil { get; init; }
+    public string ModelEtiketi
+    {
+        get { return Model.Length == 0 ? "Marka geneli" : Model; }
+    }
+    public string Yillar
+    {
+        get { return IlkYil == SonYil ? IlkYil.ToString() : IlkYil + "–" + SonYil; }
+    }
+}

@@ -74,13 +74,21 @@ partial class AnaForm
         lblKarsilama.TabIndex = 0;
         lblKarsilama.Text = "Hoş geldiniz";
         //
+        btnKodAra = new DevExpress.XtraEditors.SimpleButton();
+        btnKodAra.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnKodAra.Location = new Point(658, 12);
+        btnKodAra.Size = new Size(168, 34);
+        btnKodAra.Text = "Boya koduyla ara";
+        btnKodAra.TabIndex = 4;
+        btnKodAra.Click += btnKodAra_Click;
+        Controls.Add(btnKodAra);
         // btnGecmis
         //
         btnGecmis.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
         btnGecmis.Location = new System.Drawing.Point(836, 12);
         btnGecmis.Name = "btnGecmis";
         btnGecmis.Size = new System.Drawing.Size(140, 34);
-        btnGecmis.TabIndex = 4;
+        btnGecmis.TabIndex = 5;
         btnGecmis.Text = "Hesap geçmişi";
         btnGecmis.Click += btnGecmis_Click;
         //
@@ -436,6 +444,7 @@ partial class AnaForm
     }
 
     private DevExpress.XtraEditors.LabelControl lblKarsilama;
+    private DevExpress.XtraEditors.SimpleButton btnKodAra;
     private DevExpress.XtraEditors.SimpleButton btnGecmis;
     private DevExpress.XtraEditors.GroupControl grpArac;
     private DevExpress.XtraEditors.LabelControl lblMarka;

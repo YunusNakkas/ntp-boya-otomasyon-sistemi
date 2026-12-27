@@ -458,6 +458,20 @@ public partial class AnaForm : XtraForm
         }
     }
 
+    private void btnKodAra_Click(object? sender, EventArgs e)
+    {
+        using KodAramaForm form = new KodAramaForm(_boyaServisi, txtKod.Text);
+        if (form.ShowDialog(this) == DialogResult.OK && form.Secim != null)
+        {
+            chkMarkaGeneli.Checked = form.Secim.Model.Length == 0;
+            mruMarka.Text = form.Secim.Marka;
+            mruModel.Text = form.Secim.Model;
+            mruYil.Text = form.Yil.ToString();
+            gvwRenkler.FindFilterText = "";
+            txtKod.Text = form.Secim.Kod;
+        }
+    }
+
     private void btnGecmis_Click(object? sender, EventArgs e)
     {
         using GecmisForm form = new GecmisForm(_gecmisServisi, _kullaniciId);

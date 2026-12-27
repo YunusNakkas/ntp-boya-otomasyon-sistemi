@@ -61,6 +61,8 @@ Yeni istekler buraya tarih ve sorumlu ajanla eklenir.
 - [x] K12 (2026-12-27, Codex): Marka, model ve yıl önerilerinde Tab ve Shift+Tab ile gezinme. Enter ile seçimi onaylama.
 - [x] K13 (2026-12-27, Claude): Formülü olmayan renklere, renk adına göre genel örnek formül (ekranda örnek olduğu yazsın)
 
+- [x] K14 (2026-12-27, Codex): Araç seçmeden boya koduyla arama ve eşleşmeyi ana ekrana aktarma
+
 ## Servis sözleşmesi
 
 UI yalnızca bu servisleri çağırır, SQL yazmaz.

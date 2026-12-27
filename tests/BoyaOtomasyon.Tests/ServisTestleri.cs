@@ -29,6 +29,24 @@ public class ServisTestleri : IDisposable
         File.Delete(_dosya);
     }
 
+    [Fact]
+    public void KodAramasiAracSecmedenTumMarkalariTarar()
+    {
+        List<KodEslesmesi> sonuc = _boyalar.KoduAra(" 369 ");
+        HashSet<string> markalar = new HashSet<string>();
+        foreach (KodEslesmesi kayit in sonuc)
+        {
+            Assert.Equal("369", kayit.Kod);
+            markalar.Add(kayit.Marka);
+        }
+        Assert.Contains("Renault", markalar);
+        Assert.Contains("Dacia", markalar);
+        Assert.NotEmpty(_boyalar.KoduAra(" 356b "));
+        Assert.NotEmpty(_boyalar.KoduAra("040"));
+        Assert.Empty(_boyalar.KoduAra(" "));
+        Assert.Empty(_boyalar.KoduAra("%' OR 1=1 --"));
+    }
+
     private int MarkaId(string ad)
     {
         foreach (Marka marka in _araclar.MarkalariGetir())

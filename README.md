@@ -6,6 +6,8 @@ Windows için geliştirilen bu uygulama, seçtiğiniz araç ve boya koduna göre
 
 ## Boya kodu sorgulama
 
+Araç seçmeden aramak için ana ekranda **Boya koduyla ara** düğmesine basın. Kodu baştaki sıfırlarla birlikte tam yazın. Örneğin **356B** için **Fiat Doblo** satırını ve **2020** yılını seçin. **Seçimi aç** ile bilgileri ana ekrana aktarın.
+
 Katalogda 32 marka ve 611 model var. 597 modelde toplam 8.462 farklı kod metni aranabilir. Model ve yıl kapsamı kaynağa göre değişir. İlk açılışta uygulama kataloğu yeniler ve kullanıcı hesaplarını korur.
 
 1. Marka ve modeli girin. Önerilerden kayıt bulunan bir yıl seçin. Liste açıkken **Tab** sonraki öneriye, **Shift+Tab** önceki öneriye gider. **Enter** seçimi onaylar. Liste kapalıyken **Tab** sonraki alana geçer.
