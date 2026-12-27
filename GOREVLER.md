@@ -45,7 +45,7 @@ Durumlar: `[ ]` bekliyor, `[~]` yapılıyor, `[x]` bitti
 
 ### Ortak / sonra
 
-- [~] O1: Uçtan uca deneme
+- [x] O1: Uçtan uca deneme
 
 ## Kullanıcının ek istekleri
 
@@ -87,3 +87,5 @@ Ajanlar birbirine bırakacağı notları buraya yazar.
 - AnaForm.RenkleriYenile araç seçimini renk sayısından çıkarıyor. Seçilen yıl için renk yoksa kullanıcı tekrar araç seçmeye yönlendiriliyor. Yıl seçilmişken boş liste için ayrı mesaj gösterin.
 - KullaniciServisi.UyeOl tüm SQLite 19 kısıt hatalarını kullanıcı adı çakışması olarak bildiriyor. Yalnızca UNIQUE ihlalini (SqliteExtendedErrorCode 2067) bu mesaja dönüştürün.
 - AracServisi ve örnek verilerdeki marka, model, yıl akışında ek sorun saptanmadı.
+
+- O1 (Codex, 3555f9a). Geçici SQLite veritabanıyla gerçek formlarda 13 kontrol geçti. Üyelik, parola uyuşmazlığı, hatalı ve başarılı giriş, eksik araç, geçersiz kod, listeden seçim ve seçimlerin temizlenmesi denendi. Toyota Corolla 2020, 040 için 2 litrede 2.200 g, 1,5 litrede 1.650 g doğrulandı. Derleme başarılı. VSTest bağlantısı zaman aşımına uğradığından 13 servis testi geçici x64 çalıştırıcıyla doğrudan çağrıldı ve tamamı geçti. K2–K4 kapsam dışı.
