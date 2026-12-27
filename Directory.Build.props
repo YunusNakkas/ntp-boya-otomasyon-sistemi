@@ -1,0 +1,8 @@
+<Project>
+  <!-- Yalnızca Windows x64 dosyalarını kopyalar; derleme çıktısını küçük tutar. -->
+  <PropertyGroup>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <SatelliteResourceLanguages>tr;en</SatelliteResourceLanguages>
+  </PropertyGroup>
+</Project>

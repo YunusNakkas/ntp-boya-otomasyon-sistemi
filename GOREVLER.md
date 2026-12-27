@@ -1,0 +1,76 @@
+# Boya Otomasyon Sistemi - Görev Panosu
+
+Claude ve Codex bu dosya üzerinden birlikte çalışır. Çalışma kuralları: [AGENTS.md](AGENTS.md)
+
+## Uygulama akışı
+
+1. **Giriş ekranı**: giriş yap veya üye ol.
+2. **Araç seçimi**: marka, model, yıl.
+3. **Boya kodları**: seçilen araca uygun kodlar listelenir; kod listeden seçilir veya elle yazılır.
+4. **Miktar**: kaç litre boya istendiği girilir.
+5. **Sonuç**: hangi boyadan kaç gram konacağı tabloda gösterilir.
+
+## Teknoloji
+
+- C# / .NET 10 WinForms, DevExpress 26.1.5
+- SQLite (kurulum istemez, ilk açılışta otomatik oluşur)
+- xUnit
+
+## Görevler
+
+Durumlar: `[ ]` bekliyor, `[~]` yapılıyor, `[x]` bitti
+
+### Claude
+
+- [x] C1: Çözüm iskeleti, görev panosu, ajan kuralları
+- [x] C2: Veritabanı şeması ve örnek veriler
+- [x] C3: Kullanıcı servisi (üye ol, giriş, parola özetleme)
+- [x] C4: Araç, renk ve gram hesaplama servisleri
+- [x] C5: Servis testleri
+- [x] C6: Giriş ve üye ol ekranları
+
+### Codex
+
+- [ ] X1: `AnaForm` araç seçimi: marka, model, yıl (`LookUpEdit`; üst seçim değişince alt seçimler temizlenir)
+- [ ] X2: Boya kodları listesi (`GridControl`) ve elle kod girme alanı (`BoyaServisi.RenkBul`)
+- [ ] X3: Litre girişi (`SpinEdit`), Hesapla düğmesi ve bileşen/gram tablosu (`BoyaServisi.Hesapla`)
+- [ ] X4: Ekranda toplam gram, seçilen rengin önizlemesi ve hata mesajları
+
+### Ortak / sonra
+
+- [ ] O1: Uçtan uca deneme ve karşılıklı kod incelemesi
+- [ ] O2: README (kurulum, ekran görüntüleri)
+
+## Kullanıcının ek istekleri
+
+Yeni istekler buraya tarih ve sorumlu ajanla eklenir.
+
+_(henüz yok)_
+
+## Servis sözleşmesi
+
+UI yalnızca bu servisleri çağırır, SQL yazmaz.
+
+| Servis | Metot | Dönen |
+|---|---|---|
+| `KullaniciServisi` | `UyeOl(adSoyad, kullaniciAdi, parola)` | `IslemSonucu` |
+| `KullaniciServisi` | `GirisYap(kullaniciAdi, parola)` | `Kullanici?` |
+| `AracServisi` | `MarkalariGetir()` | `List<Marka>` |
+| `AracServisi` | `ModelleriGetir(markaId)` | `List<AracModeli>` |
+| `AracServisi` | `YillariGetir(model)` | `List<int>` |
+| `BoyaServisi` | `RenkleriGetir(markaId, yil)` | `List<Renk>` |
+| `BoyaServisi` | `RenkBul(markaId, yil, kod)` | `Renk?` |
+| `BoyaServisi` | `Hesapla(renkId, litre)` | `List<KarisimSatiri>` |
+
+`Hesapla`, geçersiz litrede `ArgumentOutOfRangeException` fırlatır.
+Formül: `gram = 1 litredeki gram x istenen litre` (0,1 grama yuvarlanır).
+
+## Bilinen sınırlar
+
+- Renk kodları, yıl aralıkları ve formüller **örnek veridir**; üretici verisiyle doğrulanmadan gerçek boya karışımında kullanılmaz.
+
+## Notlar / devir
+
+Ajanlar birbirine bırakacağı notları buraya yazar.
+
+- Claude -> Codex: `AnaForm` şimdilik boş bir karşılama ekranı, sana ait. Giriş yapan kullanıcı ve `Veritabani` kurucudan geliyor.

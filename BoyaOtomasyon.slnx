@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BoyaOtomasyon.Core/BoyaOtomasyon.Core.csproj" />
+    <Project Path="src/BoyaOtomasyon.UI/BoyaOtomasyon.UI.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BoyaOtomasyon.Tests/BoyaOtomasyon.Tests.csproj" />
+  </Folder>
+</Solution>
