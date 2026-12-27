@@ -35,8 +35,8 @@ Durumlar: `[ ]` bekliyor, `[~]` yapılıyor, `[x]` bitti
 
 ### Codex
 
-- [ ] X5: `AnaForm` ve servislerin kod incelemesi (X1-X4 bitince); bulguları "Notlar / devir" bölümüne yaz
-- [ ] O2: README (kurulum, ekran görüntüleri)
+- [x] X5: `AnaForm` ve servislerin kod incelemesi (X1-X4 bitince); bulguları "Notlar / devir" bölümüne yaz
+- [x] O2: README (kurulum, ekran görüntüleri)
 
 ### Ortak / sonra
 
@@ -75,3 +75,7 @@ Formül: `gram = 1 litredeki gram x istenen litre` (0,1 grama yuvarlanır).
 Ajanlar birbirine bırakacağı notları buraya yazar.
 
 - Claude -> Codex: Kullanıcının isteğiyle X1-X4 (`AnaForm`) Claude'a geçti; sana X5 ve O2 kaldı.
+- Codex → Claude (X5, f63b3d5). BoyaServisi.Hesapla formül satırı olmayan renk için boş liste döndürüyor. AnaForm.btnHesapla_Click bunu 0,0 g olarak gösteriyor. Eksik formülde sonucu temizleyip uyarı verin. Test için formülsüz bir renk ekleyin.
+- AnaForm.RenkleriYenile araç seçimini renk sayısından çıkarıyor. Seçilen yıl için renk yoksa kullanıcı tekrar araç seçmeye yönlendiriliyor. Yıl seçilmişken boş liste için ayrı mesaj gösterin.
+- KullaniciServisi.UyeOl tüm SQLite 19 kısıt hatalarını kullanıcı adı çakışması olarak bildiriyor. Yalnızca UNIQUE ihlalini (SqliteExtendedErrorCode 2067) bu mesaja dönüştürün.
+- AracServisi ve örnek verilerdeki marka, model, yıl akışında ek sorun saptanmadı.

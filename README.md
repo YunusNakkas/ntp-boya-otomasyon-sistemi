@@ -1,0 +1,41 @@
+﻿# Boya Otomasyon Sistemi
+
+Windows için geliştirilen bu uygulama, seçtiğiniz araç ve boya koduna göre karışımın her bileşeninden kaç gram gerektiğini hesaplar.
+
+> **Eğitim amaçlı örnek veriler** kullanılır. Renk kodlarını, yıl aralıklarını ve formülleri üretici verileriyle doğrulamadan gerçek boya hazırlamayın.
+
+## Kaynak koddan çalıştırma
+
+Windows üzerinde .NET 10 SDK ve x64 .NET 10 Desktop Runtime gerekir. Proje win-x64 hedefler. DevExpress.Win.Grid 26.1.5 paketine erişiminizi ve DevExpress lisansınızı yapılandırın. Lisans anahtarlarını depoya eklemeyin.
+
+Depoyu indirip çözümün bulunduğu klasörde PowerShell açın.
+
+```powershell
+dotnet restore BoyaOtomasyon.slnx
+dotnet build BoyaOtomasyon.slnx --no-restore
+dotnet run --project src/BoyaOtomasyon.UI --no-build
+```
+
+İlk açılışta uygulama SQLite veritabanını ve örnek kayıtları otomatik oluşturur. Kullanıcı hesapları da aynı bilgisayardaki `%LOCALAPPDATA%\BoyaOtomasyon\boya.db` dosyasında saklanır.
+
+## İlk hesaplama
+
+1. **Üye Ol** ile hesap oluşturun. Kullanıcı adı en az 3, parola en az 6 karakter olmalıdır. Ardından **Giriş Yap** ile oturum açın.
+
+![Giriş ve üyelik seçenekleri](docs/giris.png)
+
+2. Marka olarak **Toyota**, model olarak **Corolla**, yıl olarak **2020** seçin.
+3. Listeden **040 – Süper Beyaz** seçin veya kod alanına baştaki sıfırı koruyarak **040** yazın.
+4. Miktarı **2 litre** yapıp **Hesapla** düğmesine basın.
+
+![İki litre Süper Beyaz için bileşenler ve toplam gram](docs/karisim.png)
+
+Örnekte 1.670 g beyaz, 524 g bağlayıcı ve 6 g mavi kullanılır. Toplam **2.200 g** olur. Her bileşenin litre başına gram değeri miktarla çarpılır ve 0,1 grama yuvarlanır. Toplam, ekrandaki yuvarlanmış değerlerin toplamıdır.
+
+## Testler
+
+```powershell
+dotnet test tests/BoyaOtomasyon.Tests
+```
+
+Servis testleri geçici SQLite dosyalarıyla çalışır. Üyelik, giriş, araç ve renk filtreleme, formüller ve geçersiz miktarlar sınanır.
