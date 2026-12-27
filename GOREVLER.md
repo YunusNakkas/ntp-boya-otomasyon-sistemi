@@ -45,7 +45,7 @@ Durumlar: `[ ]` bekliyor, `[~]` yapılıyor, `[x]` bitti
 
 ### Ortak / sonra
 
-- [ ] O1: Uçtan uca deneme
+- [~] O1: Uçtan uca deneme
 
 ## Kullanıcının ek istekleri
 
