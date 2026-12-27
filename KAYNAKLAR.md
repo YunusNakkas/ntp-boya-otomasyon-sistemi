@@ -11,6 +11,10 @@ Son kontrol: 2026-12-27
 - [Kaynak adresleri ve kayıtlar](src/BoyaOtomasyon.Core/Veri/Katalog.txt) dosyasında her @ satırı marka, model, öneri aralığının sınırları ve bağlantıyı içerir. Sonraki satırlar kod, renk adı, ilk ve son yıl alanlarını taşır. Aralık uçları dahildir. Tekrarlanan model, yıl ve kodlarda tek satır gösterilir. Bazı alternatif adlar ve kodlar alınmamıştır. Renault kodlarında başlangıç yılını tekrarlayan /YY eki kaldırılmış, Volkswagen'in bazı üç karakterli kodları baştaki L ile eşleştirilmiştir.
 - Volkswagen Tungsten Silver için [Sherwin-Williams 2011–12](https://industrial.sherwin-williams.com/content/dam/pcg/sherwin-williams/automotive/na/us/en-us/pdfs/marketing-uploads/swaf-2011-2012_import_colorboo.pdf#page=76) belgesindeki LB7W kullanılmıştır. Toyota 8T7 için [2008 renk tablosu](https://industrial.sherwin-williams.com/content/dam/pcg/sherwin-williams/automotive/na/us/en-us/pdfs/marketing-uploads/swaf-2008_toyota_ccg.pdf#page=2) esas alınarak mavi örneğin eski gümüş kayıtlarıyla karışması önlenmiştir.
 
+## Renk adına göre genel örnek formüller
+
+Katalogdaki renklerin çoğu için kayıtlı formül yoktur. Uygulama bunlarda renk adındaki kelimelere (beyaz, gri, metalik, sedefli, koyu gibi) bakarak genel bir örnek üretir. Bu gramların **kaynağı yoktur**; koda özgü değildir ve gerçek boya karışımında kullanılamaz. Kurallar `AdaGoreFormul.cs` dosyasındadır.
+
 ## Eski 63 örnek renk ve formüller
 
 | Veri | Durum |

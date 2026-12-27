@@ -77,6 +77,7 @@ public class BoyaServisi
             renk.Ad = okuyucu.GetString(2);
             renk.HexRenk = okuyucu.GetString(3);
             renk.Kaynak = okuyucu.GetString(4);
+            renk.FormulAdaGore = renk.Id == 0 && AdaGoreFormul.Var(renk.Ad);
             renkler.Add(renk);
         }
         return renkler;
@@ -119,15 +120,84 @@ public class BoyaServisi
         return boyaMarkalari;
     }
 
-    /// <summary>İstenen litre için seçilen boya markasının hangi ürününden kaç gram konacağını hesaplar.</summary>
-    public List<KarisimSatiri> Hesapla(int renkId, int boyaMarkaId, decimal litre)
+    /// <summary>Koda ait formülü, yoksa renk adına göre üretilen genel örneği hesaplar.</summary>
+    public List<KarisimSatiri> Hesapla(Renk renk, int boyaMarkaId, decimal litre)
+    {
+        if (!renk.FormulAdaGore)
+        {
+            return Hesapla(renk.Id, boyaMarkaId, litre);
+        }
+
+        LitreyiDenetle(litre);
+        List<KarisimSatiri> satirlar = new List<KarisimSatiri>();
+        Dictionary<string, int>? formul = AdaGoreFormul.Uret(renk.Ad);
+        if (formul == null)
+        {
+            return satirlar;
+        }
+
+        Dictionary<string, string> urunler = UrunAdlariniOku(boyaMarkaId);
+        foreach (KeyValuePair<string, int> bilesen in formul)
+        {
+            foreach (string numara in OrnekVeri.UrunNumaralari(bilesen.Key))
+            {
+                if (urunler.TryGetValue(numara, out string? ad))
+                {
+                    KarisimSatiri satir = new KarisimSatiri();
+                    satir.UrunNumarasi = numara;
+                    satir.UrunAdi = ad;
+                    satir.Gram = GramHesapla(bilesen.Value, litre);
+                    satirlar.Add(satir);
+                }
+            }
+        }
+        satirlar.Sort(GramaGoreAzalan);
+        return satirlar;
+    }
+
+    private static int GramaGoreAzalan(KarisimSatiri sol, KarisimSatiri sag)
+    {
+        int sonuc = sag.Gram.CompareTo(sol.Gram);
+        if (sonuc == 0)
+        {
+            sonuc = string.CompareOrdinal(sol.UrunNumarasi, sag.UrunNumarasi);
+        }
+        return sonuc;
+    }
+
+    private Dictionary<string, string> UrunAdlariniOku(int boyaMarkaId)
+    {
+        Dictionary<string, string> urunler = new Dictionary<string, string>();
+        using SqliteConnection baglanti = _veritabani.BaglantiAc();
+        using SqliteCommand komut = baglanti.CreateCommand();
+        komut.CommandText = "SELECT Numara, Ad FROM BoyaUrunleri WHERE BoyaMarkaId = $boya";
+        komut.Parameters.AddWithValue("$boya", boyaMarkaId);
+        using SqliteDataReader okuyucu = komut.ExecuteReader();
+        while (okuyucu.Read())
+        {
+            urunler.Add(okuyucu.GetString(0), okuyucu.GetString(1));
+        }
+        return urunler;
+    }
+
+    private static decimal GramHesapla(int litreBasinaGram, decimal litre)
+    {
+        return Math.Round(litreBasinaGram * litre, 1, MidpointRounding.AwayFromZero);
+    }
+
+    private static void LitreyiDenetle(decimal litre)
     {
         if (litre < EnAzLitre || litre > EnFazlaLitre)
         {
             throw new ArgumentOutOfRangeException(
                 nameof(litre), "Litre " + EnAzLitre + " ile " + EnFazlaLitre + " arasında olmalıdır.");
         }
+    }
 
+    /// <summary>İstenen litre için seçilen boya markasının hangi ürününden kaç gram konacağını hesaplar.</summary>
+    public List<KarisimSatiri> Hesapla(int renkId, int boyaMarkaId, decimal litre)
+    {
+        LitreyiDenetle(litre);
         List<KarisimSatiri> satirlar = new List<KarisimSatiri>();
         using SqliteConnection baglanti = _veritabani.BaglantiAc();
         using SqliteCommand komut = baglanti.CreateCommand();
@@ -145,7 +215,7 @@ public class BoyaServisi
             KarisimSatiri satir = new KarisimSatiri();
             satir.UrunNumarasi = okuyucu.GetString(0);
             satir.UrunAdi = okuyucu.GetString(1);
-            satir.Gram = Math.Round(okuyucu.GetInt32(2) * litre, 1, MidpointRounding.AwayFromZero);
+            satir.Gram = GramHesapla(okuyucu.GetInt32(2), litre);
             satirlar.Add(satir);
         }
         return satirlar;

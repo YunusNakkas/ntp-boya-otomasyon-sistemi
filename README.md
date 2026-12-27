@@ -11,7 +11,7 @@ Katalogda 32 marka ve 611 model var. 597 modelde toplam 8.462 farklı kod metni 
 1. Marka ve modeli girin. Önerilerden kayıt bulunan bir yıl seçin. Liste açıkken **Tab** sonraki öneriye, **Shift+Tab** önceki öneriye gider. **Enter** seçimi onaylar. Liste kapalıyken **Tab** sonraki alana geçer.
 2. Kodu yazın veya satıra tıklayın. Örneğin 2020 Fiat Doblo için 356B kaydı vardır. Renk adının üzerinde bekleyerek kaynak adresini görebilirsiniz.
 3. Marka ve yıl genelindeki sonuçlar için **Tüm modellerde ara** kutusunu işaretleyin. Bu liste eski örnek renkleri de içerir. Araç üzerindeki etiketi kontrol edin.
-4. **Hesapla** yalnızca örnek formülü bulunan renklerde kullanılabilir. Yeni kodlar için gramaj veya ekran rengi tahmin edilmez.
+4. **Hesapla** iki tür örnek formül kullanır. Eski 63 rengin kendi örnek formülü vardır. Diğerlerinde yalnızca renk adına bakılarak **genel bir örnek** üretilir ve ekranda "Renk adına göre genel örnek" yazar; aynı ada benzeyen renkler aynı sonucu verir. Adından rengi anlaşılmayan kodlarda düğme kapalı kalır. Ekran rengi tahmin edilmez.
 
 ## Kaynak koddan çalıştırma
 

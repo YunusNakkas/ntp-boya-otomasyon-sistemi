@@ -31,11 +31,13 @@ public class AracModeli
 public class Renk
 {
     public string Kaynak { get; set; } = "";
+    /// <summary>Formül bu koda ait değil, yalnızca renk adına bakılarak üretilen genel örnektir.</summary>
+    public bool FormulAdaGore { get; set; }
+
     public bool OrnekFormulVar
     {
-        get { return Id > 0; }
+        get { return Id > 0 || FormulAdaGore; }
     }
-
     public int Id { get; set; }
     public string Kod { get; set; } = "";
     public string Ad { get; set; } = "";

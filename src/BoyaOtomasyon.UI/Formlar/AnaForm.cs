@@ -342,6 +342,9 @@ public partial class AnaForm : XtraForm
         }
         pnlOnizleme.Visible = _secilenRenk?.HexRenk.Length > 0;
         btnHesapla.Enabled = _secilenRenk?.OrnekFormulVar == true;
+        grpKarisim.Text = _secilenRenk?.FormulAdaGore == true
+            ? "3. Renk adına göre genel örnek · Gerçek boyada kullanmayın"
+            : "3. Örnek karışım · Gerçek boyada kullanmayın";
         SonucuTemizle();
     }
 
@@ -398,7 +401,7 @@ public partial class AnaForm : XtraForm
         List<KarisimSatiri> satirlar;
         try
         {
-            satirlar = _boyaServisi.Hesapla(_secilenRenk.Id, boyaMarkasi.Id, litre);
+            satirlar = _boyaServisi.Hesapla(_secilenRenk, boyaMarkasi.Id, litre);
         }
         catch (ArgumentOutOfRangeException)
         {

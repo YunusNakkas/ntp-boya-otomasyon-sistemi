@@ -122,7 +122,8 @@ public class ServisTestleri : IDisposable
             List<Renk> renkler = _boyalar.RenkleriGetir(marka.Id, 2012);
             foreach (Renk renk in renkler)
             {
-                if (!renk.OrnekFormulVar)
+                // Ada göre üretilenler AdaGoreFormulTestleri içinde sınanır.
+                if (renk.Id == 0)
                 {
                     continue;
                 }
@@ -164,7 +165,8 @@ public class ServisTestleri : IDisposable
         Renk? doblo = BoyaServisi.RenkBul(Liste("Fiat", "Doblo", 2020), " 356b ");
         Assert.NotNull(doblo);
         Assert.Contains("/2020/doblo/", doblo.Kaynak);
-        Assert.False(doblo.OrnekFormulVar);
+        Assert.Equal(0, doblo.Id);
+        Assert.True(doblo.FormulAdaGore);
         Assert.Empty(_boyalar.Hesapla(doblo.Id, 1, 1m));
         Assert.Null(BoyaServisi.RenkBul(egea, "417"));
         Assert.NotNull(BoyaServisi.RenkBul(Liste("Fiat", "Egea", 2023), "417"));
@@ -178,6 +180,7 @@ public class ServisTestleri : IDisposable
         Renk? beyaz = BoyaServisi.RenkBul(renkler, "040");
         Assert.NotNull(beyaz);
         Assert.True(beyaz.OrnekFormulVar);
+        Assert.False(beyaz.FormulAdaGore);
         Assert.NotEmpty(beyaz.Kaynak);
         Assert.NotEmpty(_boyalar.Hesapla(beyaz.Id, 1, 2m));
         Assert.NotNull(BoyaServisi.RenkBul(Liste("Renault", "Clio", 2020), "369"));
@@ -232,7 +235,7 @@ public class ServisTestleri : IDisposable
         Assert.Null(_boyalar.RenkBul(honda, 1993, "NH578"));
         Renk? yeni = _boyalar.RenkBul(honda, 2020, "NH578");
         Assert.NotNull(yeni);
-        Assert.False(yeni.OrnekFormulVar);
+        Assert.True(yeni.FormulAdaGore);
         Assert.Null(_boyalar.RenkBul(honda, 2010, "249"));
     }
 

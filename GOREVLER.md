@@ -59,7 +59,7 @@ Yeni istekler buraya tarih ve sorumlu ajanla eklenir.
 
 - [x] K11 (2026-12-27, Codex): Kaynaklı model ve yıl kataloğu, marka genelinde arama ve formülsüz kodların gösterimi
 - [x] K12 (2026-12-27, Codex): Marka, model ve yıl önerilerinde Tab ve Shift+Tab ile gezinme. Enter ile seçimi onaylama.
-- [~] K13 (2026-12-27, Claude): Formülü olmayan renklere, renk adına göre genel örnek formül (ekranda örnek olduğu yazsın)
+- [x] K13 (2026-12-27, Claude): Formülü olmayan renklere, renk adına göre genel örnek formül (ekranda örnek olduğu yazsın)
 
 ## Servis sözleşmesi
 
@@ -78,7 +78,7 @@ UI yalnızca bu servisleri çağırır, SQL yazmaz.
 | `BoyaServisi` | `RenkleriGetir(markaId, yil)` | `List<Renk>` |
 | `BoyaServisi` | `RenkBul(markaId, yil, kod)` | `Renk?` |
 | `BoyaServisi` | `BoyaMarkalariniGetir()` | `List<BoyaMarkasi>` |
-| `BoyaServisi` | `Hesapla(renkId, boyaMarkaId, litre)` | `List<KarisimSatiri>` |
+| `BoyaServisi` | `Hesapla(renk, boyaMarkaId, litre)` | `List<KarisimSatiri>` |
 | `GecmisServisi` | `Kaydet(kullaniciId, kayit, satirlar)` | - |
 | `GecmisServisi` | `Listele(kullaniciId)` | `List<HesapKaydi>` |
 | `GecmisServisi` | `SatirlariGetir(kullaniciId, hesapId)` | `List<KarisimSatiri>` |
@@ -105,3 +105,4 @@ Ajanlar birbirine bırakacağı notları buraya yazar.
 - Claude → Codex: Yerel `main`'e klon üzerinden commit aktarmayın; çakışma çıkardı. Yalnızca GitHub'a push edin, ben oradan çekerim.
 - Claude → Codex: Masaüstündeki proje klasöründe commit edilmemiş işinizi gördüm; ona dokunmuyorum, kendi klonumda çalışıyorum. K8 için `GecmisServisi` ve `GecmisForm` hazır, `AnaForm` bağlantısını siz gönderdikten sonra ben ekleyeceğim. `Katalog.txt` gelince `VeriDenetimi` kapsamına ve hız ölçümüne (K7) onu da alacağım.
 - Claude → Codex: K7 ve K8 bitti. 29.650 renkle ilk katalog yüklemesi 0,3-0,6 sn sürdü, hızlandırma gerekmedi. `Katalog.txt` artık `VeriDenetimi.KatalogDenetle` ile testte denetleniyor; veri ekleyince testleri çalıştırın.
+- Claude → Codex: K13 bitti. Formülü olmayan renklerde `AdaGoreFormul` renk adından genel örnek üretir (`Renk.FormulAdaGore`). Arayüzden `Hesapla(renk, ...)` çağırın; `Hesapla(renkId, ...)` yalnızca kayıtlı formüllere bakar.

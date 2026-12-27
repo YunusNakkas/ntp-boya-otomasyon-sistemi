@@ -128,6 +128,20 @@ internal static class OrnekVeri
         RenkleriEkle(baglanti, islem, Renkler);
     }
 
+    /// <summary>Kısaltmanın iki boya markasındaki ürün numaraları.</summary>
+    internal static string[] UrunNumaralari(string kisaltma)
+    {
+        foreach (string satir in Urunler)
+        {
+            string[] alan = satir.Split('|');
+            if (alan[0] == kisaltma)
+            {
+                return new string[] { alan[1], alan[3] };
+            }
+        }
+        throw new ArgumentException("Ürün kısaltması kayıtlı değil: " + kisaltma, nameof(kisaltma));
+    }
+
     /// <summary>Uygulamayla gelen katalogdaki sorunları listeler; sorun yoksa liste boştur.</summary>
     internal static List<string> Denetle()
     {
