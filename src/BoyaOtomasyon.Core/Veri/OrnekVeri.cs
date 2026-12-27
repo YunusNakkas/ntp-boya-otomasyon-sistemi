@@ -125,7 +125,24 @@ internal static class OrnekVeri
     {
         UrunleriEkle(baglanti, islem);
         ModelleriEkle(baglanti, islem);
-        RenkleriEkle(baglanti, islem);
+        RenkleriEkle(baglanti, islem, Renkler);
+    }
+
+    /// <summary>Uygulamayla gelen katalogdaki sorunları listeler; sorun yoksa liste boştur.</summary>
+    internal static List<string> Denetle()
+    {
+        return VeriDenetimi.Denetle(Urunler, Modeller, Renkler);
+    }
+
+    /// <summary>
+    /// INSERT ... SELECT aranan kaydı bulamazsa hata vermeden hiçbir şey eklemez; bunu hataya çevirir.
+    /// </summary>
+    private static void TekSatirOlmali(int eklenen, string kayit)
+    {
+        if (eklenen != 1)
+        {
+            throw new InvalidOperationException("Katalog kaydı eklenemedi: " + kayit);
+        }
     }
 
     private static void UrunleriEkle(SqliteConnection baglanti, SqliteTransaction islem)
@@ -174,7 +191,7 @@ internal static class OrnekVeri
         }
     }
 
-    private static void RenkleriEkle(SqliteConnection baglanti, SqliteTransaction islem)
+    internal static void RenkleriEkle(SqliteConnection baglanti, SqliteTransaction islem, string[] renkler)
     {
         Dictionary<string, string[]> urunler = new Dictionary<string, string[]>();
         foreach (string satir in Urunler)
@@ -183,21 +200,22 @@ internal static class OrnekVeri
             urunler.Add(alan[0], new string[] { alan[1], alan[3] });
         }
 
-        foreach (string satir in Renkler)
+        foreach (string satir in renkler)
         {
             string[] alan = satir.Split('|');
-            Veritabani.Calistir(baglanti, islem,
+            int eklenen = Veritabani.Calistir(baglanti, islem,
                 @"INSERT INTO Renkler (MarkaId, Kod, Ad, HexRenk, BaslangicYili, BitisYili)
                   SELECT Id, $kod, $ad, $hex, $bas, $bit FROM Markalar WHERE Ad = $marka",
                 ("$marka", alan[0]), ("$kod", alan[1]), ("$ad", alan[2]), ("$hex", alan[3]),
                 ("$bas", int.Parse(alan[4])), ("$bit", int.Parse(alan[5])));
+            TekSatirOlmali(eklenen, alan[0] + " " + alan[1]);
 
             foreach (string bilesen in alan[6].Split(','))
             {
                 string[] parca = bilesen.Split(':');
                 foreach (string numara in urunler[parca[0]])
                 {
-                    Veritabani.Calistir(baglanti, islem,
+                    eklenen = Veritabani.Calistir(baglanti, islem,
                         @"INSERT INTO FormulSatirlari (RenkId, UrunId, LitreBasinaGram)
                           SELECT r.Id, u.Id, $gram FROM Renkler r
                           JOIN Markalar m ON m.Id = r.MarkaId
@@ -205,6 +223,7 @@ internal static class OrnekVeri
                           WHERE m.Ad = $marka AND r.Kod = $kod",
                         ("$marka", alan[0]), ("$kod", alan[1]),
                         ("$numara", numara), ("$gram", int.Parse(parca[1])));
+                    TekSatirOlmali(eklenen, alan[0] + " " + alan[1] + " formülü, " + numara);
                 }
             }
         }

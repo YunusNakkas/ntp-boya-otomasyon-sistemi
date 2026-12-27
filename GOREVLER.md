@@ -51,7 +51,7 @@ Yeni istekler buraya tarih ve sorumlu ajanla eklenir.
 - [x] K3 (2026-12-27, Claude): Araç markaları ve modelleri çoğaltılsın
 - [x] K4 (2026-12-27, Claude): Karışımda genel renk adı yerine gerçek boya markası ve ürün numarası (Standox, Duxone) gösterilsin
 - [x] K5 (2026-12-27, Claude): Litre 0,1-100 dışındaysa sessizce sınıra çekmek yerine uyarı verilsin
-- [~] K6 (2026-12-27, Claude): Veri denetimi testleri: yıl aralığı, renk kodu, önizleme rengi, ürün numarası; marka adı eşleşmeyen renk sessizce atlanmasın
+- [x] K6 (2026-12-27, Claude): Veri denetimi testleri: yıl aralığı, renk kodu, önizleme rengi, ürün numarası; marka adı eşleşmeyen renk sessizce atlanmasın
 - [ ] K7 (2026-12-27, Claude): Binlerce renkle ilk açılış ve liste hızını dene, gerekirse hızlandır
 - [ ] K8 (2026-12-27, Claude): Hesap geçmişi: kullanıcının hesapları tarih, araç, renk, boya markası ve litreyle kaydedilsin, sonra tekrar açılabilsin
 - [ ] K9 (2026-12-27, Claude): Karışım fişini yazdırma veya PDF olarak kaydetme

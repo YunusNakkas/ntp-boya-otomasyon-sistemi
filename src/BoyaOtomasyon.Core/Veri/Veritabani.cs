@@ -58,7 +58,8 @@ public class Veritabani
         islem.Commit();
     }
 
-    internal static void Calistir(
+    /// <summary>Komutu çalıştırır ve etkilenen satır sayısını döner.</summary>
+    internal static int Calistir(
         SqliteConnection baglanti,
         SqliteTransaction? islem,
         string sql,
@@ -71,7 +72,7 @@ public class Veritabani
         {
             komut.Parameters.AddWithValue(ad, deger);
         }
-        komut.ExecuteNonQuery();
+        return komut.ExecuteNonQuery();
     }
 
     private const string KullaniciSemasi = @"
