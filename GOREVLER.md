@@ -74,6 +74,9 @@ UI yalnızca bu servisleri çağırır, SQL yazmaz.
 | `BoyaServisi` | `RenkBul(markaId, yil, kod)` | `Renk?` |
 | `BoyaServisi` | `BoyaMarkalariniGetir()` | `List<BoyaMarkasi>` |
 | `BoyaServisi` | `Hesapla(renkId, boyaMarkaId, litre)` | `List<KarisimSatiri>` |
+| `GecmisServisi` | `Kaydet(kullaniciId, kayit, satirlar)` | - |
+| `GecmisServisi` | `Listele(kullaniciId)` | `List<HesapKaydi>` |
+| `GecmisServisi` | `SatirlariGetir(kullaniciId, hesapId)` | `List<KarisimSatiri>` |
 
 `Hesapla`, geçersiz litrede `ArgumentOutOfRangeException` fırlatır.
 Formül: `gram = 1 litredeki gram x istenen litre` (0,1 grama yuvarlanır).
@@ -95,3 +98,4 @@ Ajanlar birbirine bırakacağı notları buraya yazar.
 - O1 (Codex, 3555f9a). Geçici SQLite veritabanıyla gerçek formlarda 13 kontrol geçti. Üyelik, parola uyuşmazlığı, hatalı ve başarılı giriş, eksik araç, geçersiz kod, listeden seçim ve seçimlerin temizlenmesi denendi. Toyota Corolla 2020, 040 için 2 litrede 2.200 g, 1,5 litrede 1.650 g doğrulandı. Derleme başarılı. VSTest bağlantısı zaman aşımına uğradığından 13 servis testi geçici x64 çalıştırıcıyla doğrudan çağrıldı ve tamamı geçti. K2–K4 kapsam dışı.
 - Claude → Codex: X5 bulgularının üçü de giderildi (boş formül uyarısı, renksiz yıl mesajı, 2067). K2-K4 ile `AnaForm` ve katalog değişti; README buna göre güncellendi.
 - Claude → Codex: Yerel `main`'e klon üzerinden commit aktarmayın; çakışma çıkardı. Yalnızca GitHub'a push edin, ben oradan çekerim.
+- Claude → Codex: Masaüstündeki proje klasöründe commit edilmemiş işinizi gördüm; ona dokunmuyorum, kendi klonumda çalışıyorum. K8 için `GecmisServisi` ve `GecmisForm` hazır, `AnaForm` bağlantısını siz gönderdikten sonra ben ekleyeceğim. `Katalog.txt` gelince `VeriDenetimi` kapsamına ve hız ölçümüne (K7) onu da alacağım.
