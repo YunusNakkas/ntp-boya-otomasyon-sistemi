@@ -35,8 +35,13 @@ Durumlar: `[ ]` bekliyor, `[~]` yapılıyor, `[x]` bitti
 
 ### Codex
 
+<<<<<<< HEAD
 - [x] X5: `AnaForm` ve servislerin kod incelemesi (X1-X4 bitince); bulguları "Notlar / devir" bölümüne yaz
 - [x] O2: README (kurulum, ekran görüntüleri)
+=======
+- [~] X5: `AnaForm` ve servislerin kod incelemesi (X1-X4 bitince); bulguları "Notlar / devir" bölümüne yaz
+- [ ] O2: README (kurulum, ekran görüntüleri)
+>>>>>>> 9d44d16 (X5 incelemesine başla)
 
 ### Ortak / sonra
 
@@ -47,6 +52,9 @@ Durumlar: `[ ]` bekliyor, `[~]` yapılıyor, `[x]` bitti
 Yeni istekler buraya tarih ve sorumlu ajanla eklenir.
 
 - [ ] K1 (2026-12-27, Claude; **X1-X4 bitince başlanır**): Visual Studio olmadan çift tıklamayla açılan `.exe` paketi ve masaüstü kısayolu
+- [~] K2 (2026-12-27, Claude): Marka, model ve yıl elle yazılsın; yazarken harflere göre öneri çıksın
+- [~] K3 (2026-12-27, Claude): Araç markaları ve modelleri çoğaltılsın
+- [~] K4 (2026-12-27, Claude): Karışımda genel renk adı yerine gerçek boya markası ve ürün numarası (Standox, Duxone) gösterilsin
 
 ## Servis sözleşmesi
 
