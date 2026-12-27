@@ -86,55 +86,110 @@ public class ServisTestleri : IDisposable
 
         _veritabani.Hazirla();
 
-        Assert.Equal(5, once);
+        Assert.Equal(13, once);
         Assert.Equal(once, _araclar.MarkalariGetir().Count);
     }
 
     [Fact]
-    public void HerAracYilindaBirdenFazlaRenkVeFormulVardir()
+    public void EskiKatalogYenilenirKullanicilarKorunur()
     {
+        _kullanicilar.UyeOl("Test Kişi", "deneme", "parola1");
+        using (SqliteConnection baglanti = _veritabani.BaglantiAc())
+        using (SqliteCommand komut = baglanti.CreateCommand())
+        {
+            // İlk sürümün katalog tablosu ve sürüm numarası.
+            komut.CommandText = @"CREATE TABLE Bilesenler (Kod TEXT PRIMARY KEY, Ad TEXT);
+                                  PRAGMA user_version = 0;";
+            komut.ExecuteNonQuery();
+        }
+
+        _veritabani.Hazirla();
+
+        Assert.NotNull(_kullanicilar.GirisYap("deneme", "parola1"));
+        Assert.Equal(13, _araclar.MarkalariGetir().Count);
+    }
+
+    [Fact]
+    public void HerRenginHerBoyaMarkasindaAyniToplamliFormuluVardir()
+    {
+        List<BoyaMarkasi> boyalar = _boyalar.BoyaMarkalariniGetir();
+        Assert.Equal(2, boyalar.Count);
+
         foreach (Marka marka in _araclar.MarkalariGetir())
         {
-            List<AracModeli> modeller = _araclar.ModelleriGetir(marka.Id);
-            Assert.NotEmpty(modeller);
-            foreach (AracModeli model in modeller)
+            Assert.True(_araclar.ModelleriGetir(marka.Id).Count >= 8, marka.Ad);
+            List<Renk> renkler = _boyalar.RenkleriGetir(marka.Id, 2012);
+            Assert.True(renkler.Count >= 3, marka.Ad);
+            foreach (Renk renk in renkler)
             {
-                foreach (int yil in _araclar.YillariGetir(model))
+                foreach (BoyaMarkasi boya in boyalar)
                 {
-                    Assert.True(_boyalar.RenkleriGetir(marka.Id, yil).Count > 1);
+                    decimal toplam = 0;
+                    foreach (KarisimSatiri satir in _boyalar.Hesapla(renk.Id, boya.Id, 1m))
+                    {
+                        toplam += satir.Gram;
+                    }
+                    Assert.True(toplam >= 990 && toplam <= 1110,
+                        marka.Ad + " " + renk.Kod + " " + boya.Ad + ": " + toplam);
                 }
             }
-            foreach (Renk renk in _boyalar.RenkleriGetir(marka.Id, 2020))
-            {
-                Assert.True(_boyalar.Hesapla(renk.Id, 1m).Count > 1);
-            }
         }
+    }
+
+    [Theory]
+    [InlineData("fiat", "Fiat")]
+    [InlineData(" FİAT ", "Fiat")]
+    [InlineData("FIAT", "Fiat")]
+    [InlineData("fıat", "Fiat")]
+    [InlineData("Citroën", "Citroen")]
+    [InlineData("fia", null)]
+    [InlineData("", null)]
+    public void ElleYazilanMarkaBulunur(string yazilan, string? beklenen)
+    {
+        Assert.Equal(beklenen, AracServisi.MarkaBul(_araclar.MarkalariGetir(), yazilan)?.Ad);
+    }
+
+    [Fact]
+    public void ElleYazilanModelBulunur()
+    {
+        List<AracModeli> modeller = _araclar.ModelleriGetir(MarkaId("Hyundai"));
+
+        Assert.Equal("i20", AracServisi.ModelBul(modeller, "İ20")?.Ad);
+        Assert.Null(AracServisi.ModelBul(modeller, "Egea"));
     }
 
     [Fact]
     public void RenkKoduYilaGoreSuzulurVeHarfDuyarsizBulunur()
     {
-        int volkswagen = MarkaId("Volkswagen");
+        int honda = MarkaId("Honda");
 
-        Assert.Equal("LH5X", _boyalar.RenkBul(volkswagen, 2020, " lh5x ")?.Kod);
-        Assert.Null(_boyalar.RenkBul(volkswagen, 2010, "LH5X"));
-        Assert.Null(_boyalar.RenkBul(volkswagen, 2020, "249"));
+        Assert.Equal("NH578", _boyalar.RenkBul(honda, 2010, " nh578 ")?.Kod);
+        Assert.Null(_boyalar.RenkBul(honda, 2020, "NH578"));
+        Assert.Null(_boyalar.RenkBul(honda, 2010, "249"));
     }
 
     [Fact]
-    public void GramlarLitreyeGoreHesaplanir()
+    public void GramlarLitreyeVeBoyaMarkasinaGoreHesaplanir()
     {
         Renk? renk = _boyalar.RenkBul(MarkaId("Fiat"), 2020, "249");
         Assert.NotNull(renk);
+        List<BoyaMarkasi> boyalar = _boyalar.BoyaMarkalariniGetir();
 
-        List<KarisimSatiri> satirlar = _boyalar.Hesapla(renk.Id, 2.5m);
+        List<KarisimSatiri> standox = _boyalar.Hesapla(renk.Id, boyalar[0].Id, 2.5m);
+        List<KarisimSatiri> duxone = _boyalar.Hesapla(renk.Id, boyalar[1].Id, 1m);
 
-        Assert.Equal(4, satirlar.Count);
-        Assert.Equal("BYZ", satirlar[0].BilesenKodu);
-        Assert.Equal(2050m, satirlar[0].Gram);
-        Assert.Equal(675m, satirlar[1].Gram);
-        Assert.Equal(15m, satirlar[2].Gram);
-        Assert.Equal(10m, satirlar[3].Gram);
+        Assert.Equal(4, standox.Count);
+        Assert.Equal("MIX 151", standox[0].UrunNumarasi);
+        Assert.Equal(2050m, standox[0].Gram);
+        Assert.Equal(10m, standox[3].Gram);
+        Assert.Equal("DX701", duxone[0].UrunNumarasi);
+        Assert.Equal(820m, duxone[0].Gram);
+    }
+
+    [Fact]
+    public void FormulYoksaBosListeDoner()
+    {
+        Assert.Empty(_boyalar.Hesapla(999999, 1, 1m));
     }
 
     [Theory]
@@ -145,7 +200,7 @@ public class ServisTestleri : IDisposable
     {
         void Hesapla()
         {
-            _boyalar.Hesapla(1, litre);
+            _boyalar.Hesapla(1, 1, litre);
         }
 
         Assert.Throws<ArgumentOutOfRangeException>(Hesapla);

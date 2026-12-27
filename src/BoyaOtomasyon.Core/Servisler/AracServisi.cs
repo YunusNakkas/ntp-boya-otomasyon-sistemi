@@ -1,3 +1,5 @@
+using System.Globalization;
+using System.Text;
 using BoyaOtomasyon.Core.Modeller;
 using BoyaOtomasyon.Core.Veri;
 using Microsoft.Data.Sqlite;
@@ -63,5 +65,47 @@ public class AracServisi
             yillar.Add(yil);
         }
         return yillar;
+    }
+
+    /// <summary>Elle yazılan marka adını bulur; harf büyüklüğü, ı/i farkı ve aksanlar önemsizdir.</summary>
+    public static Marka? MarkaBul(List<Marka> markalar, string ad)
+    {
+        string aranan = Sadelestir(ad);
+        foreach (Marka marka in markalar)
+        {
+            if (Sadelestir(marka.Ad) == aranan)
+            {
+                return marka;
+            }
+        }
+        return null;
+    }
+
+    /// <summary>Elle yazılan model adını MarkaBul ile aynı kurallarla bulur.</summary>
+    public static AracModeli? ModelBul(List<AracModeli> modeller, string ad)
+    {
+        string aranan = Sadelestir(ad);
+        foreach (AracModeli model in modeller)
+        {
+            if (Sadelestir(model.Ad) == aranan)
+            {
+                return model;
+            }
+        }
+        return null;
+    }
+
+    private static string Sadelestir(string metin)
+    {
+        string ayrik = (metin ?? "").Trim().Replace('ı', 'i').Normalize(NormalizationForm.FormD);
+        StringBuilder sonuc = new StringBuilder();
+        foreach (char harf in ayrik)
+        {
+            if (CharUnicodeInfo.GetUnicodeCategory(harf) != UnicodeCategory.NonSpacingMark)
+            {
+                sonuc.Append(char.ToLowerInvariant(harf));
+            }
+        }
+        return sonuc.ToString();
     }
 }

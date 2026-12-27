@@ -4,6 +4,10 @@ namespace BoyaOtomasyon.Core.Veri;
 
 public class Veritabani
 {
+    // Araç/renk/boya kataloğu değiştiğinde artırılır; eski katalog silinip yeniden yüklenir.
+    // Kullanıcılar bundan etkilenmez.
+    private const int KatalogSurumu = 2;
+
     private readonly string _baglantiMetni;
 
     public Veritabani(string dosyaYolu)
@@ -30,22 +34,25 @@ public class Veritabani
         return baglanti;
     }
 
-    /// <summary>Tabloları oluşturur; veritabanı boşsa örnek verileri ekler.</summary>
+    /// <summary>Tabloları oluşturur; katalog yoksa veya eskiyse örnek verileri yükler.</summary>
     public void Hazirla()
     {
         using SqliteConnection baglanti = BaglantiAc();
         using SqliteTransaction islem = baglanti.BeginTransaction();
 
-        Calistir(baglanti, islem, Sema);
+        Calistir(baglanti, islem, KullaniciSemasi);
 
-        using SqliteCommand sayac = baglanti.CreateCommand();
-        sayac.Transaction = islem;
-        sayac.CommandText = "SELECT COUNT(*) FROM Markalar";
-        long markaSayisi = Convert.ToInt64(sayac.ExecuteScalar());
+        using SqliteCommand surumKomutu = baglanti.CreateCommand();
+        surumKomutu.Transaction = islem;
+        surumKomutu.CommandText = "PRAGMA user_version";
+        long surum = Convert.ToInt64(surumKomutu.ExecuteScalar());
 
-        if (markaSayisi == 0)
+        if (surum < KatalogSurumu)
         {
+            Calistir(baglanti, islem, KatalogSilme);
+            Calistir(baglanti, islem, KatalogSemasi);
             OrnekVeri.Ekle(baglanti, islem);
+            Calistir(baglanti, islem, "PRAGMA user_version = " + KatalogSurumu);
         }
 
         islem.Commit();
@@ -67,19 +74,30 @@ public class Veritabani
         komut.ExecuteNonQuery();
     }
 
-    private const string Sema = @"
+    private const string KullaniciSemasi = @"
 CREATE TABLE IF NOT EXISTS Kullanicilar (
     Id INTEGER PRIMARY KEY,
     AdSoyad TEXT NOT NULL,
     KullaniciAdi TEXT NOT NULL UNIQUE,
     ParolaOzeti BLOB NOT NULL,
     ParolaTuzu BLOB NOT NULL
-);
-CREATE TABLE IF NOT EXISTS Markalar (
+);";
+
+    private const string KatalogSilme = @"
+DROP TABLE IF EXISTS FormulSatirlari;
+DROP TABLE IF EXISTS Bilesenler;
+DROP TABLE IF EXISTS BoyaUrunleri;
+DROP TABLE IF EXISTS BoyaMarkalari;
+DROP TABLE IF EXISTS Renkler;
+DROP TABLE IF EXISTS AracModelleri;
+DROP TABLE IF EXISTS Markalar;";
+
+    private const string KatalogSemasi = @"
+CREATE TABLE Markalar (
     Id INTEGER PRIMARY KEY,
     Ad TEXT NOT NULL UNIQUE
 );
-CREATE TABLE IF NOT EXISTS AracModelleri (
+CREATE TABLE AracModelleri (
     Id INTEGER PRIMARY KEY,
     MarkaId INTEGER NOT NULL REFERENCES Markalar(Id),
     Ad TEXT NOT NULL,
@@ -87,7 +105,7 @@ CREATE TABLE IF NOT EXISTS AracModelleri (
     BitisYili INTEGER NOT NULL,
     UNIQUE (MarkaId, Ad)
 );
-CREATE TABLE IF NOT EXISTS Renkler (
+CREATE TABLE Renkler (
     Id INTEGER PRIMARY KEY,
     MarkaId INTEGER NOT NULL REFERENCES Markalar(Id),
     Kod TEXT NOT NULL,
@@ -97,14 +115,21 @@ CREATE TABLE IF NOT EXISTS Renkler (
     BitisYili INTEGER NOT NULL,
     UNIQUE (MarkaId, Kod)
 );
-CREATE TABLE IF NOT EXISTS Bilesenler (
-    Kod TEXT PRIMARY KEY,
-    Ad TEXT NOT NULL
+CREATE TABLE BoyaMarkalari (
+    Id INTEGER PRIMARY KEY,
+    Ad TEXT NOT NULL UNIQUE
 );
-CREATE TABLE IF NOT EXISTS FormulSatirlari (
+CREATE TABLE BoyaUrunleri (
+    Id INTEGER PRIMARY KEY,
+    BoyaMarkaId INTEGER NOT NULL REFERENCES BoyaMarkalari(Id),
+    Numara TEXT NOT NULL,
+    Ad TEXT NOT NULL,
+    UNIQUE (BoyaMarkaId, Numara)
+);
+CREATE TABLE FormulSatirlari (
     RenkId INTEGER NOT NULL REFERENCES Renkler(Id),
-    BilesenKodu TEXT NOT NULL REFERENCES Bilesenler(Kod),
+    UrunId INTEGER NOT NULL REFERENCES BoyaUrunleri(Id),
     LitreBasinaGram INTEGER NOT NULL CHECK (LitreBasinaGram > 0),
-    PRIMARY KEY (RenkId, BilesenKodu)
+    PRIMARY KEY (RenkId, UrunId)
 );";
 }

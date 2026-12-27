@@ -11,7 +11,7 @@ public class KullaniciServisi
 
     private const int TekrarSayisi = 210000;
     private const int OzetUzunlugu = 32;
-    private const int BenzersizlikHatasi = 19;
+    private const int BenzersizlikHatasi = 2067;
 
     private readonly Veritabani _veritabani;
 
@@ -50,7 +50,7 @@ public class KullaniciServisi
                 ("$adSoyad", temizAdSoyad), ("$kullaniciAdi", temizKullaniciAdi),
                 ("$ozet", ozet), ("$tuz", tuz));
         }
-        catch (SqliteException hata) when (hata.SqliteErrorCode == BenzersizlikHatasi)
+        catch (SqliteException hata) when (hata.SqliteExtendedErrorCode == BenzersizlikHatasi)
         {
             return Sonuc(false, "Bu kullanıcı adı zaten alınmış.");
         }

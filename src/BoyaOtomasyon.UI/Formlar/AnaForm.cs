@@ -2,22 +2,29 @@ using BoyaOtomasyon.Core.Modeller;
 using BoyaOtomasyon.Core.Servisler;
 using BoyaOtomasyon.Core.Veri;
 using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Base;
+using DevExpress.XtraGrid.Views.Grid;
 
 namespace BoyaOtomasyon.UI.Formlar;
 
 public partial class AnaForm : XtraForm
 {
+    private const int EnEskiYil = 1990;
+
     private readonly AracServisi _aracServisi;
     private readonly BoyaServisi _boyaServisi;
 
+    private List<Marka> _markalar = new List<Marka>();
     private List<AracModeli> _modeller = new List<AracModeli>();
     private List<Renk> _renkler = new List<Renk>();
+    private Marka? _marka;
     private Renk? _secilenRenk;
 
     // Kod, tabloyu değiştirirken tablonun olayı kod alanını geri değiştirmesin diye kullanılır.
     private bool _tabloGuncelleniyor;
+    private bool _onerilerYukleniyor;
 
     public AnaForm(Veritabani veritabani, Kullanici kullanici)
     {
@@ -30,82 +37,173 @@ public partial class AnaForm : XtraForm
 
     private void AnaForm_Load(object? sender, EventArgs e)
     {
-        lkpMarka.Properties.DataSource = _aracServisi.MarkalariGetir();
-        RenkleriYenile();
-    }
-
-    private void lkpMarka_EditValueChanged(object? sender, EventArgs e)
-    {
-        _modeller = new List<AracModeli>();
-        if (lkpMarka.EditValue is int markaId)
+        _markalar = _aracServisi.MarkalariGetir();
+        List<string> oneriler = new List<string>();
+        foreach (Marka marka in _markalar)
         {
-            _modeller = _aracServisi.ModelleriGetir(markaId);
+            oneriler.Add(marka.Ad);
         }
+        OnerileriDoldur(mruMarka, oneriler);
 
-        lkpModel.EditValue = null;
-        lkpModel.Properties.DataSource = _modeller;
-        lkpModel.Enabled = _modeller.Count > 0;
-        YillariYenile();
-    }
+        foreach (BoyaMarkasi boyaMarkasi in _boyaServisi.BoyaMarkalariniGetir())
+        {
+            cmbBoyaMarkasi.Properties.Items.Add(boyaMarkasi);
+        }
+        cmbBoyaMarkasi.SelectedIndex = 0;
 
-    private void lkpModel_EditValueChanged(object? sender, EventArgs e)
-    {
-        YillariYenile();
-    }
-
-    private void cmbYil_EditValueChanged(object? sender, EventArgs e)
-    {
         RenkleriYenile();
     }
 
-    private void YillariYenile()
+    private void mruMarka_EditValueChanged(object? sender, EventArgs e)
     {
-        cmbYil.EditValue = null;
-        cmbYil.Properties.Items.Clear();
+        Marka? yeniMarka = AracServisi.MarkaBul(_markalar, mruMarka.Text);
+        int? eskiId = _marka?.Id;
+        _marka = yeniMarka;
 
-        AracModeli? model = SecilenModel();
+        if (yeniMarka?.Id != eskiId)
+        {
+            _modeller = new List<AracModeli>();
+            if (yeniMarka != null)
+            {
+                _modeller = _aracServisi.ModelleriGetir(yeniMarka.Id);
+            }
+
+            List<string> oneriler = new List<string>();
+            foreach (AracModeli model in _modeller)
+            {
+                oneriler.Add(model.Ad);
+            }
+            OnerileriDoldur(mruModel, oneriler);
+            mruModel.Text = "";
+            mruYil.Text = "";
+        }
+        RenkleriYenile();
+    }
+
+    private void mruModel_EditValueChanged(object? sender, EventArgs e)
+    {
+        List<string> oneriler = new List<string>();
+        AracModeli? model = AracServisi.ModelBul(_modeller, mruModel.Text);
         if (model != null)
         {
-            cmbYil.Properties.Items.AddRange(_aracServisi.YillariGetir(model));
+            foreach (int yil in _aracServisi.YillariGetir(model))
+            {
+                oneriler.Add(yil.ToString());
+            }
         }
-        cmbYil.Enabled = model != null;
+        OnerileriDoldur(mruYil, oneriler);
         RenkleriYenile();
     }
 
-    private AracModeli? SecilenModel()
+    private void mruYil_EditValueChanged(object? sender, EventArgs e)
     {
-        foreach (AracModeli model in _modeller)
+        RenkleriYenile();
+        if (YazilanYil() != null)
         {
-            if (lkpModel.EditValue is int modelId && model.Id == modelId)
-            {
-                return model;
-            }
+            // Yıl tamamlanınca öneri listesi açık kalırsa renk tablosuna ilk tıklamayı yutar.
+            BeginInvoke(new MethodInvoker(mruYil.ClosePopup));
+        }
+    }
+
+    private void OnerileriDoldur(MRUEdit alan, List<string> oneriler)
+    {
+        _onerilerYukleniyor = true;
+        alan.Properties.Items.Clear();
+        alan.Properties.Items.AddRange(oneriler.ToArray());
+        _onerilerYukleniyor = false;
+    }
+
+    /// <summary>Öneri listesi yalnızca katalogdan gelir; kullanıcının yazdıkları listeye eklenmez.</summary>
+    private void OneriListesi_AddingMRUItem(object? sender, AddingMRUItemEventArgs e)
+    {
+        e.Cancel = !_onerilerYukleniyor;
+    }
+
+    private int? YazilanYil()
+    {
+        if (int.TryParse(mruYil.Text.Trim(), out int yil) && yil >= EnEskiYil && yil <= DateTime.Today.Year + 1)
+        {
+            return yil;
         }
         return null;
     }
 
+    /// <summary>Araç bilgisi eksik veya hatalıysa ne yapılacağını, tamsa boş metin verir.</summary>
+    private string AracEksigi()
+    {
+        if (mruMarka.Text.Trim().Length == 0)
+        {
+            return "Markayı yazın";
+        }
+        if (_marka == null)
+        {
+            return "Bu marka kayıtlı değil";
+        }
+        if (mruModel.Text.Trim().Length == 0)
+        {
+            return "Modeli yazın";
+        }
+        if (YazilanYil() == null)
+        {
+            return "Yılı yazın (" + EnEskiYil + "-" + (DateTime.Today.Year + 1) + ")";
+        }
+        return "";
+    }
+
+    /// <summary>Hesabı engellemeyen, yalnızca kullanıcıyı uyaran model/yıl notu.</summary>
+    private string AracNotu()
+    {
+        AracModeli? model = AracServisi.ModelBul(_modeller, mruModel.Text);
+        if (model == null)
+        {
+            return "Model kayıtlı değil, markanın kodları gösteriliyor";
+        }
+        int? yil = YazilanYil();
+        if (yil < model.BaslangicYili || yil > model.BitisYili)
+        {
+            return "Kayıtlarda " + model.Ad + " " + model.BaslangicYili + "-" + model.BitisYili + " arası";
+        }
+        return "";
+    }
+
     private void RenkleriYenile()
     {
+        string eksik = AracEksigi();
+        int? yil = YazilanYil();
         _renkler = new List<Renk>();
-        if (lkpMarka.EditValue is int markaId && cmbYil.EditValue is int yil)
+        if (eksik.Length == 0 && _marka != null && yil != null)
         {
-            _renkler = _boyaServisi.RenkleriGetir(markaId, yil);
+            _renkler = _boyaServisi.RenkleriGetir(_marka.Id, yil.Value);
+            lblAracDurum.Text = AracNotu();
+        }
+        else
+        {
+            lblAracDurum.Text = eksik;
         }
 
         _tabloGuncelleniyor = true;
         grdRenkler.DataSource = _renkler;
         _tabloGuncelleniyor = false;
 
-        bool aracSecildi = _renkler.Count > 0;
+        bool renkVar = _renkler.Count > 0;
         txtKod.Text = "";
-        txtKod.Enabled = aracSecildi;
-        grdRenkler.Enabled = aracSecildi;
+        txtKod.Enabled = renkVar;
+        grdRenkler.Enabled = renkVar;
         RenkSeciminiGuncelle();
     }
 
     private void gvwRenkler_FocusedRowChanged(object? sender, FocusedRowChangedEventArgs e)
     {
         if (!_tabloGuncelleniyor && gvwRenkler.GetRow(e.FocusedRowHandle) is Renk renk)
+        {
+            txtKod.Text = renk.Kod;
+        }
+    }
+
+    /// <summary>Zaten odakta olan satıra tıklanınca FocusedRowChanged oluşmadığı için gereklidir.</summary>
+    private void gvwRenkler_RowClick(object? sender, RowClickEventArgs e)
+    {
+        if (gvwRenkler.GetRow(e.RowHandle) is Renk renk)
         {
             txtKod.Text = renk.Kod;
         }
@@ -120,9 +218,10 @@ public partial class AnaForm : XtraForm
     private void RenkSeciminiGuncelle()
     {
         _secilenRenk = null;
-        if (lkpMarka.EditValue is int markaId && cmbYil.EditValue is int yil)
+        int? yil = YazilanYil();
+        if (_renkler.Count > 0 && _marka != null && yil != null)
         {
-            _secilenRenk = _boyaServisi.RenkBul(markaId, yil, txtKod.Text);
+            _secilenRenk = _boyaServisi.RenkBul(_marka.Id, yil.Value, txtKod.Text);
         }
 
         int satir = GridControl.InvalidRowHandle;
@@ -135,6 +234,7 @@ public partial class AnaForm : XtraForm
         }
         _tabloGuncelleniyor = true;
         gvwRenkler.FocusedRowHandle = satir;
+        gvwRenkler.OptionsSelection.EnableAppearanceFocusedRow = _secilenRenk != null;
         _tabloGuncelleniyor = false;
 
         if (_secilenRenk != null)
@@ -150,15 +250,19 @@ public partial class AnaForm : XtraForm
         {
             lblRenkAdi.Text = "Listeden seçin veya kod yazın";
         }
+        else if (AracEksigi().Length == 0)
+        {
+            lblRenkAdi.Text = "Bu yıl için kayıtlı renk yok";
+        }
         else
         {
-            lblRenkAdi.Text = "Önce aracı seçin";
+            lblRenkAdi.Text = "Önce aracı yazın";
         }
         pnlOnizleme.Visible = _secilenRenk != null;
         SonucuTemizle();
     }
 
-    private void spnLitre_EditValueChanged(object? sender, EventArgs e)
+    private void Karisim_EditValueChanged(object? sender, EventArgs e)
     {
         SonucuTemizle();
     }
@@ -171,9 +275,15 @@ public partial class AnaForm : XtraForm
 
     private void btnHesapla_Click(object? sender, EventArgs e)
     {
-        if (cmbYil.EditValue == null)
+        string eksik = AracEksigi();
+        if (eksik.Length > 0)
         {
-            Uyar("Önce aracın markasını, modelini ve yılını seçin.");
+            Uyar(eksik + ".");
+            return;
+        }
+        if (_renkler.Count == 0)
+        {
+            Uyar("Bu yıl için kayıtlı renk yok.");
             return;
         }
         if (_secilenRenk == null)
@@ -181,7 +291,7 @@ public partial class AnaForm : XtraForm
             Uyar("Listeden bir boya kodu seçin veya geçerli bir kod yazın.");
             return;
         }
-        if (!spnLitre.DoValidate())
+        if (cmbBoyaMarkasi.SelectedItem is not BoyaMarkasi boyaMarkasi || !spnLitre.DoValidate())
         {
             return;
         }
@@ -190,11 +300,17 @@ public partial class AnaForm : XtraForm
         List<KarisimSatiri> satirlar;
         try
         {
-            satirlar = _boyaServisi.Hesapla(_secilenRenk.Id, litre);
+            satirlar = _boyaServisi.Hesapla(_secilenRenk.Id, boyaMarkasi.Id, litre);
         }
         catch (ArgumentOutOfRangeException)
         {
             Uyar("Litre 0'dan büyük, en fazla " + BoyaServisi.EnFazlaLitre + " olmalıdır.");
+            return;
+        }
+        if (satirlar.Count == 0)
+        {
+            SonucuTemizle();
+            Uyar("Bu renk için " + boyaMarkasi.Ad + " formülü kayıtlı değil.");
             return;
         }
 

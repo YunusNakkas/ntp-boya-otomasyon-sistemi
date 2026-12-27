@@ -1,8 +1,8 @@
-﻿# Boya Otomasyon Sistemi
+# Boya Otomasyon Sistemi
 
 Windows için geliştirilen bu uygulama, seçtiğiniz araç ve boya koduna göre karışımın her bileşeninden kaç gram gerektiğini hesaplar.
 
-> **Eğitim amaçlı örnek veriler** kullanılır. Renk kodlarını, yıl aralıklarını ve formülleri üretici verileriyle doğrulamadan gerçek boya hazırlamayın.
+> Boya ürün numaraları üretici belgelerinden alınmıştır, ancak **formül gramları eğitim amaçlı örnektir**. Bu değerlerle gerçek boya hazırlamayın. Kaynaklar: [KAYNAKLAR.md](KAYNAKLAR.md)
 
 ## Kaynak koddan çalıştırma
 
@@ -24,13 +24,13 @@ dotnet run --project src/BoyaOtomasyon.UI --no-build
 
 ![Giriş ve üyelik seçenekleri](docs/giris.png)
 
-2. Marka olarak **Toyota**, model olarak **Corolla**, yıl olarak **2020** seçin.
-3. Listeden **040 – Süper Beyaz** seçin veya kod alanına baştaki sıfırı koruyarak **040** yazın.
-4. Miktarı **2 litre** yapıp **Hesapla** düğmesine basın.
+2. Marka alanına **Toyota**, model alanına **Corolla**, yıl alanına **2020** yazın. Yazdıkça uygun öneriler açılır.
+3. Listeden **040 – Super White** seçin veya kod alanına baştaki sıfırı koruyarak **040** yazın.
+4. Boya markasını (**Standox Standoblue** veya **Duxone Basecoat**) seçin, miktarı **2 litre** yapıp **Hesapla** düğmesine basın.
 
-![İki litre Süper Beyaz için bileşenler ve toplam gram](docs/karisim.png)
+![İki litre Super White için bileşenler ve toplam gram](docs/karisim.png)
 
-Örnekte 1.670 g beyaz, 524 g bağlayıcı ve 6 g mavi kullanılır. Toplam **2.200 g** olur. Her bileşenin litre başına gram değeri miktarla çarpılır ve 0,1 grama yuvarlanır. Toplam, ekrandaki yuvarlanmış değerlerin toplamıdır.
+Örnekte 1.670 g MIX 151 White, 524 g MIX 191 Transparent ve 6 g MIX 172 Blue kullanılır. Toplam **2.200 g** olur. Her bileşenin litre başına gram değeri miktarla çarpılır ve 0,1 grama yuvarlanır. Toplam, ekrandaki yuvarlanmış değerlerin toplamıdır.
 
 ## Testler
 

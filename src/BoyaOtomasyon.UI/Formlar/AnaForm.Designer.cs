@@ -18,11 +18,12 @@ partial class AnaForm
         lblKarsilama = new DevExpress.XtraEditors.LabelControl();
         grpArac = new DevExpress.XtraEditors.GroupControl();
         lblMarka = new DevExpress.XtraEditors.LabelControl();
-        lkpMarka = new DevExpress.XtraEditors.LookUpEdit();
+        mruMarka = new DevExpress.XtraEditors.MRUEdit();
         lblModel = new DevExpress.XtraEditors.LabelControl();
-        lkpModel = new DevExpress.XtraEditors.LookUpEdit();
+        mruModel = new DevExpress.XtraEditors.MRUEdit();
         lblYil = new DevExpress.XtraEditors.LabelControl();
-        cmbYil = new DevExpress.XtraEditors.ComboBoxEdit();
+        mruYil = new DevExpress.XtraEditors.MRUEdit();
+        lblAracDurum = new DevExpress.XtraEditors.LabelControl();
         grpRenk = new DevExpress.XtraEditors.GroupControl();
         lblKod = new DevExpress.XtraEditors.LabelControl();
         txtKod = new DevExpress.XtraEditors.TextEdit();
@@ -33,20 +34,22 @@ partial class AnaForm
         colRenkKod = new DevExpress.XtraGrid.Columns.GridColumn();
         colRenkAd = new DevExpress.XtraGrid.Columns.GridColumn();
         grpKarisim = new DevExpress.XtraEditors.GroupControl();
+        lblBoyaMarkasi = new DevExpress.XtraEditors.LabelControl();
+        cmbBoyaMarkasi = new DevExpress.XtraEditors.ComboBoxEdit();
         lblLitre = new DevExpress.XtraEditors.LabelControl();
         spnLitre = new DevExpress.XtraEditors.SpinEdit();
         btnHesapla = new DevExpress.XtraEditors.SimpleButton();
         grdKarisim = new DevExpress.XtraGrid.GridControl();
         gvwKarisim = new DevExpress.XtraGrid.Views.Grid.GridView();
-        colBilesenKodu = new DevExpress.XtraGrid.Columns.GridColumn();
-        colBilesenAdi = new DevExpress.XtraGrid.Columns.GridColumn();
+        colUrunNumarasi = new DevExpress.XtraGrid.Columns.GridColumn();
+        colUrunAdi = new DevExpress.XtraGrid.Columns.GridColumn();
         colGram = new DevExpress.XtraGrid.Columns.GridColumn();
         lblToplam = new DevExpress.XtraEditors.LabelControl();
         ((System.ComponentModel.ISupportInitialize)grpArac).BeginInit();
         grpArac.SuspendLayout();
-        ((System.ComponentModel.ISupportInitialize)lkpMarka.Properties).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)lkpModel.Properties).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)cmbYil.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)mruMarka.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)mruModel.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)mruYil.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)grpRenk).BeginInit();
         grpRenk.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)txtKod.Properties).BeginInit();
@@ -54,6 +57,7 @@ partial class AnaForm
         ((System.ComponentModel.ISupportInitialize)gvwRenkler).BeginInit();
         ((System.ComponentModel.ISupportInitialize)grpKarisim).BeginInit();
         grpKarisim.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)cmbBoyaMarkasi.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)spnLitre.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)grdKarisim).BeginInit();
         ((System.ComponentModel.ISupportInitialize)gvwKarisim).BeginInit();
@@ -72,11 +76,12 @@ partial class AnaForm
         //
         grpArac.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
         grpArac.Controls.Add(lblMarka);
-        grpArac.Controls.Add(lkpMarka);
+        grpArac.Controls.Add(mruMarka);
         grpArac.Controls.Add(lblModel);
-        grpArac.Controls.Add(lkpModel);
+        grpArac.Controls.Add(mruModel);
         grpArac.Controls.Add(lblYil);
-        grpArac.Controls.Add(cmbYil);
+        grpArac.Controls.Add(mruYil);
+        grpArac.Controls.Add(lblAracDurum);
         grpArac.Location = new System.Drawing.Point(24, 56);
         grpArac.Name = "grpArac";
         grpArac.Size = new System.Drawing.Size(952, 108);
@@ -90,62 +95,69 @@ partial class AnaForm
         lblMarka.TabIndex = 0;
         lblMarka.Text = "Marka";
         //
-        // lkpMarka
+        // mruMarka
         //
-        lkpMarka.Location = new System.Drawing.Point(16, 60);
-        lkpMarka.Name = "lkpMarka";
-        lkpMarka.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-        lkpMarka.Properties.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] { new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Ad", "Marka") });
-        lkpMarka.Properties.DisplayMember = "Ad";
-        lkpMarka.Properties.NullText = "Seçiniz";
-        lkpMarka.Properties.ShowFooter = false;
-        lkpMarka.Properties.ShowHeader = false;
-        lkpMarka.Properties.ValueMember = "Id";
-        lkpMarka.Size = new System.Drawing.Size(290, 30);
-        lkpMarka.TabIndex = 1;
-        lkpMarka.EditValueChanged += lkpMarka_EditValueChanged;
+        mruMarka.Location = new System.Drawing.Point(16, 60);
+        mruMarka.Name = "mruMarka";
+        mruMarka.Properties.AllowRemoveMRUItems = false;
+        mruMarka.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+        mruMarka.Properties.ImmediatePopup = true;
+        mruMarka.Properties.MaxItemCount = 100;
+        mruMarka.Properties.MaxLength = 50;
+        mruMarka.Size = new System.Drawing.Size(250, 30);
+        mruMarka.TabIndex = 1;
+        mruMarka.AddingMRUItem += OneriListesi_AddingMRUItem;
+        mruMarka.EditValueChanged += mruMarka_EditValueChanged;
         //
         // lblModel
         //
-        lblModel.Location = new System.Drawing.Point(330, 40);
+        lblModel.Location = new System.Drawing.Point(282, 40);
         lblModel.Name = "lblModel";
         lblModel.TabIndex = 2;
         lblModel.Text = "Model";
         //
-        // lkpModel
+        // mruModel
         //
-        lkpModel.Enabled = false;
-        lkpModel.Location = new System.Drawing.Point(330, 60);
-        lkpModel.Name = "lkpModel";
-        lkpModel.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-        lkpModel.Properties.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] { new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Ad", "Model") });
-        lkpModel.Properties.DisplayMember = "Ad";
-        lkpModel.Properties.NullText = "Seçiniz";
-        lkpModel.Properties.ShowFooter = false;
-        lkpModel.Properties.ShowHeader = false;
-        lkpModel.Properties.ValueMember = "Id";
-        lkpModel.Size = new System.Drawing.Size(290, 30);
-        lkpModel.TabIndex = 3;
-        lkpModel.EditValueChanged += lkpModel_EditValueChanged;
+        mruModel.Location = new System.Drawing.Point(282, 60);
+        mruModel.Name = "mruModel";
+        mruModel.Properties.AllowRemoveMRUItems = false;
+        mruModel.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+        mruModel.Properties.ImmediatePopup = true;
+        mruModel.Properties.MaxItemCount = 100;
+        mruModel.Properties.MaxLength = 50;
+        mruModel.Size = new System.Drawing.Size(250, 30);
+        mruModel.TabIndex = 3;
+        mruModel.AddingMRUItem += OneriListesi_AddingMRUItem;
+        mruModel.EditValueChanged += mruModel_EditValueChanged;
         //
         // lblYil
         //
-        lblYil.Location = new System.Drawing.Point(644, 40);
+        lblYil.Location = new System.Drawing.Point(548, 40);
         lblYil.Name = "lblYil";
         lblYil.TabIndex = 4;
         lblYil.Text = "Yıl";
         //
-        // cmbYil
+        // mruYil
         //
-        cmbYil.Enabled = false;
-        cmbYil.Location = new System.Drawing.Point(644, 60);
-        cmbYil.Name = "cmbYil";
-        cmbYil.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-        cmbYil.Properties.NullText = "Seçiniz";
-        cmbYil.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
-        cmbYil.Size = new System.Drawing.Size(160, 30);
-        cmbYil.TabIndex = 5;
-        cmbYil.EditValueChanged += cmbYil_EditValueChanged;
+        mruYil.Location = new System.Drawing.Point(548, 60);
+        mruYil.Name = "mruYil";
+        mruYil.Properties.AllowRemoveMRUItems = false;
+        mruYil.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+        mruYil.Properties.ImmediatePopup = true;
+        mruYil.Properties.MaxItemCount = 100;
+        mruYil.Properties.MaxLength = 4;
+        mruYil.Size = new System.Drawing.Size(120, 30);
+        mruYil.TabIndex = 5;
+        mruYil.AddingMRUItem += OneriListesi_AddingMRUItem;
+        mruYil.EditValueChanged += mruYil_EditValueChanged;
+        //
+        // lblAracDurum
+        //
+        lblAracDurum.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Vertical;
+        lblAracDurum.Location = new System.Drawing.Point(684, 60);
+        lblAracDurum.Name = "lblAracDurum";
+        lblAracDurum.Size = new System.Drawing.Size(220, 16);
+        lblAracDurum.TabIndex = 6;
         //
         // grpRenk
         //
@@ -213,6 +225,7 @@ partial class AnaForm
         gvwRenkler.OptionsSelection.EnableAppearanceFocusedCell = false;
         gvwRenkler.OptionsView.ShowGroupPanel = false;
         gvwRenkler.OptionsView.ShowIndicator = false;
+        gvwRenkler.RowClick += gvwRenkler_RowClick;
         gvwRenkler.FocusedRowChanged += gvwRenkler_FocusedRowChanged;
         //
         // colRenkKod
@@ -236,6 +249,8 @@ partial class AnaForm
         // grpKarisim
         //
         grpKarisim.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+        grpKarisim.Controls.Add(lblBoyaMarkasi);
+        grpKarisim.Controls.Add(cmbBoyaMarkasi);
         grpKarisim.Controls.Add(lblLitre);
         grpKarisim.Controls.Add(spnLitre);
         grpKarisim.Controls.Add(btnHesapla);
@@ -247,9 +262,26 @@ partial class AnaForm
         grpKarisim.TabIndex = 3;
         grpKarisim.Text = "3. Miktar ve karışım";
         //
+        // lblBoyaMarkasi
+        //
+        lblBoyaMarkasi.Location = new System.Drawing.Point(16, 40);
+        lblBoyaMarkasi.Name = "lblBoyaMarkasi";
+        lblBoyaMarkasi.TabIndex = 5;
+        lblBoyaMarkasi.Text = "Boya markası";
+        //
+        // cmbBoyaMarkasi
+        //
+        cmbBoyaMarkasi.Location = new System.Drawing.Point(16, 60);
+        cmbBoyaMarkasi.Name = "cmbBoyaMarkasi";
+        cmbBoyaMarkasi.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+        cmbBoyaMarkasi.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+        cmbBoyaMarkasi.Size = new System.Drawing.Size(180, 30);
+        cmbBoyaMarkasi.TabIndex = 0;
+        cmbBoyaMarkasi.EditValueChanged += Karisim_EditValueChanged;
+        //
         // lblLitre
         //
-        lblLitre.Location = new System.Drawing.Point(16, 40);
+        lblLitre.Location = new System.Drawing.Point(208, 40);
         lblLitre.Name = "lblLitre";
         lblLitre.TabIndex = 0;
         lblLitre.Text = "Kaç litre?";
@@ -257,22 +289,22 @@ partial class AnaForm
         // spnLitre
         //
         spnLitre.EditValue = new decimal(new int[] { 1, 0, 0, 0 });
-        spnLitre.Location = new System.Drawing.Point(16, 60);
+        spnLitre.Location = new System.Drawing.Point(208, 60);
         spnLitre.Name = "spnLitre";
         spnLitre.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
         spnLitre.Properties.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
         spnLitre.Properties.MaskSettings.Set("mask", "n2");
         spnLitre.Properties.MaxValue = new decimal(new int[] { 100, 0, 0, 0 });
         spnLitre.Properties.MinValue = new decimal(new int[] { 1, 0, 0, 65536 });
-        spnLitre.Size = new System.Drawing.Size(150, 30);
+        spnLitre.Size = new System.Drawing.Size(90, 30);
         spnLitre.TabIndex = 1;
-        spnLitre.EditValueChanged += spnLitre_EditValueChanged;
+        spnLitre.EditValueChanged += Karisim_EditValueChanged;
         //
         // btnHesapla
         //
-        btnHesapla.Location = new System.Drawing.Point(182, 57);
+        btnHesapla.Location = new System.Drawing.Point(310, 57);
         btnHesapla.Name = "btnHesapla";
-        btnHesapla.Size = new System.Drawing.Size(140, 32);
+        btnHesapla.Size = new System.Drawing.Size(110, 32);
         btnHesapla.TabIndex = 2;
         btnHesapla.Text = "Hesapla";
         btnHesapla.Click += btnHesapla_Click;
@@ -289,7 +321,7 @@ partial class AnaForm
         //
         // gvwKarisim
         //
-        gvwKarisim.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colBilesenKodu, colBilesenAdi, colGram });
+        gvwKarisim.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colUrunNumarasi, colUrunAdi, colGram });
         gvwKarisim.GridControl = grdKarisim;
         gvwKarisim.Name = "gvwKarisim";
         gvwKarisim.OptionsBehavior.Editable = false;
@@ -298,23 +330,23 @@ partial class AnaForm
         gvwKarisim.OptionsView.ShowGroupPanel = false;
         gvwKarisim.OptionsView.ShowIndicator = false;
         //
-        // colBilesenKodu
+        // colUrunNumarasi
         //
-        colBilesenKodu.Caption = "Kod";
-        colBilesenKodu.FieldName = "BilesenKodu";
-        colBilesenKodu.Name = "colBilesenKodu";
-        colBilesenKodu.Visible = true;
-        colBilesenKodu.VisibleIndex = 0;
-        colBilesenKodu.Width = 90;
+        colUrunNumarasi.Caption = "Boya no";
+        colUrunNumarasi.FieldName = "UrunNumarasi";
+        colUrunNumarasi.Name = "colUrunNumarasi";
+        colUrunNumarasi.Visible = true;
+        colUrunNumarasi.VisibleIndex = 0;
+        colUrunNumarasi.Width = 90;
         //
-        // colBilesenAdi
+        // colUrunAdi
         //
-        colBilesenAdi.Caption = "Boya";
-        colBilesenAdi.FieldName = "BilesenAdi";
-        colBilesenAdi.Name = "colBilesenAdi";
-        colBilesenAdi.Visible = true;
-        colBilesenAdi.VisibleIndex = 1;
-        colBilesenAdi.Width = 210;
+        colUrunAdi.Caption = "Boya adı";
+        colUrunAdi.FieldName = "UrunAdi";
+        colUrunAdi.Name = "colUrunAdi";
+        colUrunAdi.Visible = true;
+        colUrunAdi.VisibleIndex = 1;
+        colUrunAdi.Width = 210;
         //
         // colGram
         //
@@ -354,9 +386,9 @@ partial class AnaForm
         ((System.ComponentModel.ISupportInitialize)grpArac).EndInit();
         grpArac.ResumeLayout(false);
         grpArac.PerformLayout();
-        ((System.ComponentModel.ISupportInitialize)lkpMarka.Properties).EndInit();
-        ((System.ComponentModel.ISupportInitialize)lkpModel.Properties).EndInit();
-        ((System.ComponentModel.ISupportInitialize)cmbYil.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)mruMarka.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)mruModel.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)mruYil.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)grpRenk).EndInit();
         grpRenk.ResumeLayout(false);
         grpRenk.PerformLayout();
@@ -366,6 +398,7 @@ partial class AnaForm
         ((System.ComponentModel.ISupportInitialize)grpKarisim).EndInit();
         grpKarisim.ResumeLayout(false);
         grpKarisim.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)cmbBoyaMarkasi.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)spnLitre.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)grdKarisim).EndInit();
         ((System.ComponentModel.ISupportInitialize)gvwKarisim).EndInit();
@@ -376,11 +409,12 @@ partial class AnaForm
     private DevExpress.XtraEditors.LabelControl lblKarsilama;
     private DevExpress.XtraEditors.GroupControl grpArac;
     private DevExpress.XtraEditors.LabelControl lblMarka;
-    private DevExpress.XtraEditors.LookUpEdit lkpMarka;
+    private DevExpress.XtraEditors.MRUEdit mruMarka;
     private DevExpress.XtraEditors.LabelControl lblModel;
-    private DevExpress.XtraEditors.LookUpEdit lkpModel;
+    private DevExpress.XtraEditors.MRUEdit mruModel;
     private DevExpress.XtraEditors.LabelControl lblYil;
-    private DevExpress.XtraEditors.ComboBoxEdit cmbYil;
+    private DevExpress.XtraEditors.MRUEdit mruYil;
+    private DevExpress.XtraEditors.LabelControl lblAracDurum;
     private DevExpress.XtraEditors.GroupControl grpRenk;
     private DevExpress.XtraEditors.LabelControl lblKod;
     private DevExpress.XtraEditors.TextEdit txtKod;
@@ -391,13 +425,15 @@ partial class AnaForm
     private DevExpress.XtraGrid.Columns.GridColumn colRenkKod;
     private DevExpress.XtraGrid.Columns.GridColumn colRenkAd;
     private DevExpress.XtraEditors.GroupControl grpKarisim;
+    private DevExpress.XtraEditors.LabelControl lblBoyaMarkasi;
+    private DevExpress.XtraEditors.ComboBoxEdit cmbBoyaMarkasi;
     private DevExpress.XtraEditors.LabelControl lblLitre;
     private DevExpress.XtraEditors.SpinEdit spnLitre;
     private DevExpress.XtraEditors.SimpleButton btnHesapla;
     private DevExpress.XtraGrid.GridControl grdKarisim;
     private DevExpress.XtraGrid.Views.Grid.GridView gvwKarisim;
-    private DevExpress.XtraGrid.Columns.GridColumn colBilesenKodu;
-    private DevExpress.XtraGrid.Columns.GridColumn colBilesenAdi;
+    private DevExpress.XtraGrid.Columns.GridColumn colUrunNumarasi;
+    private DevExpress.XtraGrid.Columns.GridColumn colUrunAdi;
     private DevExpress.XtraGrid.Columns.GridColumn colGram;
     private DevExpress.XtraEditors.LabelControl lblToplam;
 }

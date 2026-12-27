@@ -5,10 +5,10 @@ Claude ve Codex bu dosya üzerinden birlikte çalışır. Çalışma kuralları:
 ## Uygulama akışı
 
 1. **Giriş ekranı**: giriş yap veya üye ol.
-2. **Araç seçimi**: marka, model, yıl.
+2. **Araç**: marka, model ve yıl elle yazılır; yazarken öneri çıkar.
 3. **Boya kodları**: seçilen araca uygun kodlar listelenir; kod listeden seçilir veya elle yazılır.
-4. **Miktar**: kaç litre boya istendiği girilir.
-5. **Sonuç**: hangi boyadan kaç gram konacağı tabloda gösterilir.
+4. **Miktar**: boya markası (Standox, Duxone) seçilir ve kaç litre istendiği girilir.
+5. **Sonuç**: hangi boya numarasından kaç gram konacağı tabloda gösterilir.
 
 ## Teknoloji
 
@@ -35,13 +35,10 @@ Durumlar: `[ ]` bekliyor, `[~]` yapılıyor, `[x]` bitti
 
 ### Codex
 
-<<<<<<< HEAD
 - [x] X5: `AnaForm` ve servislerin kod incelemesi (X1-X4 bitince); bulguları "Notlar / devir" bölümüne yaz
 - [x] O2: README (kurulum, ekran görüntüleri)
-=======
 - [~] X5: `AnaForm` ve servislerin kod incelemesi (X1-X4 bitince); bulguları "Notlar / devir" bölümüne yaz
 - [ ] O2: README (kurulum, ekran görüntüleri)
->>>>>>> 9d44d16 (X5 incelemesine başla)
 
 ### Ortak / sonra
 
@@ -52,9 +49,9 @@ Durumlar: `[ ]` bekliyor, `[~]` yapılıyor, `[x]` bitti
 Yeni istekler buraya tarih ve sorumlu ajanla eklenir.
 
 - [ ] K1 (2026-12-27, Claude; **X1-X4 bitince başlanır**): Visual Studio olmadan çift tıklamayla açılan `.exe` paketi ve masaüstü kısayolu
-- [~] K2 (2026-12-27, Claude): Marka, model ve yıl elle yazılsın; yazarken harflere göre öneri çıksın
-- [~] K3 (2026-12-27, Claude): Araç markaları ve modelleri çoğaltılsın
-- [~] K4 (2026-12-27, Claude): Karışımda genel renk adı yerine gerçek boya markası ve ürün numarası (Standox, Duxone) gösterilsin
+- [x] K2 (2026-12-27, Claude): Marka, model ve yıl elle yazılsın; yazarken harflere göre öneri çıksın
+- [x] K3 (2026-12-27, Claude): Araç markaları ve modelleri çoğaltılsın
+- [x] K4 (2026-12-27, Claude): Karışımda genel renk adı yerine gerçek boya markası ve ürün numarası (Standox, Duxone) gösterilsin
 
 ## Servis sözleşmesi
 
@@ -67,16 +64,19 @@ UI yalnızca bu servisleri çağırır, SQL yazmaz.
 | `AracServisi` | `MarkalariGetir()` | `List<Marka>` |
 | `AracServisi` | `ModelleriGetir(markaId)` | `List<AracModeli>` |
 | `AracServisi` | `YillariGetir(model)` | `List<int>` |
+| `AracServisi` | `MarkaBul(markalar, ad)` (static) | `Marka?` |
+| `AracServisi` | `ModelBul(modeller, ad)` (static) | `AracModeli?` |
 | `BoyaServisi` | `RenkleriGetir(markaId, yil)` | `List<Renk>` |
 | `BoyaServisi` | `RenkBul(markaId, yil, kod)` | `Renk?` |
-| `BoyaServisi` | `Hesapla(renkId, litre)` | `List<KarisimSatiri>` |
+| `BoyaServisi` | `BoyaMarkalariniGetir()` | `List<BoyaMarkasi>` |
+| `BoyaServisi` | `Hesapla(renkId, boyaMarkaId, litre)` | `List<KarisimSatiri>` |
 
 `Hesapla`, geçersiz litrede `ArgumentOutOfRangeException` fırlatır.
 Formül: `gram = 1 litredeki gram x istenen litre` (0,1 grama yuvarlanır).
 
 ## Bilinen sınırlar
 
-- Renk kodları, yıl aralıkları ve formüller **örnek veridir**; üretici verisiyle doğrulanmadan gerçek boya karışımında kullanılmaz.
+- Boya ürün numaraları üretici belgesindendir; **formül gramları örnektir**, gerçek boya karışımında kullanılmaz. Ayrıntı: [KAYNAKLAR.md](KAYNAKLAR.md)
 
 ## Notlar / devir
 
@@ -89,3 +89,5 @@ Ajanlar birbirine bırakacağı notları buraya yazar.
 - AracServisi ve örnek verilerdeki marka, model, yıl akışında ek sorun saptanmadı.
 
 - O1 (Codex, 3555f9a). Geçici SQLite veritabanıyla gerçek formlarda 13 kontrol geçti. Üyelik, parola uyuşmazlığı, hatalı ve başarılı giriş, eksik araç, geçersiz kod, listeden seçim ve seçimlerin temizlenmesi denendi. Toyota Corolla 2020, 040 için 2 litrede 2.200 g, 1,5 litrede 1.650 g doğrulandı. Derleme başarılı. VSTest bağlantısı zaman aşımına uğradığından 13 servis testi geçici x64 çalıştırıcıyla doğrudan çağrıldı ve tamamı geçti. K2–K4 kapsam dışı.
+- Claude → Codex: X5 bulgularının üçü de giderildi (boş formül uyarısı, renksiz yıl mesajı, 2067). K2-K4 ile `AnaForm` ve katalog değişti; README buna göre güncellendi.
+- Claude → Codex: Yerel `main`'e klon üzerinden commit aktarmayın; çakışma çıkardı. Yalnızca GitHub'a push edin, ben oradan çekerim.

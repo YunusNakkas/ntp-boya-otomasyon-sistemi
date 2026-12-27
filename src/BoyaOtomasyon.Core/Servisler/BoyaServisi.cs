@@ -54,8 +54,26 @@ public class BoyaServisi
         return null;
     }
 
-    /// <summary>İstenen litre için her bileşenden kaç gram konacağını hesaplar.</summary>
-    public List<KarisimSatiri> Hesapla(int renkId, decimal litre)
+    public List<BoyaMarkasi> BoyaMarkalariniGetir()
+    {
+        List<BoyaMarkasi> boyaMarkalari = new List<BoyaMarkasi>();
+        using SqliteConnection baglanti = _veritabani.BaglantiAc();
+        using SqliteCommand komut = baglanti.CreateCommand();
+        komut.CommandText = "SELECT Id, Ad FROM BoyaMarkalari ORDER BY Id";
+
+        using SqliteDataReader okuyucu = komut.ExecuteReader();
+        while (okuyucu.Read())
+        {
+            BoyaMarkasi boyaMarkasi = new BoyaMarkasi();
+            boyaMarkasi.Id = okuyucu.GetInt32(0);
+            boyaMarkasi.Ad = okuyucu.GetString(1);
+            boyaMarkalari.Add(boyaMarkasi);
+        }
+        return boyaMarkalari;
+    }
+
+    /// <summary>İstenen litre için seçilen boya markasının hangi ürününden kaç gram konacağını hesaplar.</summary>
+    public List<KarisimSatiri> Hesapla(int renkId, int boyaMarkaId, decimal litre)
     {
         if (litre <= 0 || litre > EnFazlaLitre)
         {
@@ -67,18 +85,19 @@ public class BoyaServisi
         using SqliteConnection baglanti = _veritabani.BaglantiAc();
         using SqliteCommand komut = baglanti.CreateCommand();
         komut.CommandText =
-            @"SELECT b.Kod, b.Ad, f.LitreBasinaGram FROM FormulSatirlari f
-              JOIN Bilesenler b ON b.Kod = f.BilesenKodu
-              WHERE f.RenkId = $renk
-              ORDER BY f.LitreBasinaGram DESC";
+            @"SELECT u.Numara, u.Ad, f.LitreBasinaGram FROM FormulSatirlari f
+              JOIN BoyaUrunleri u ON u.Id = f.UrunId
+              WHERE f.RenkId = $renk AND u.BoyaMarkaId = $boya
+              ORDER BY f.LitreBasinaGram DESC, u.Numara";
         komut.Parameters.AddWithValue("$renk", renkId);
+        komut.Parameters.AddWithValue("$boya", boyaMarkaId);
 
         using SqliteDataReader okuyucu = komut.ExecuteReader();
         while (okuyucu.Read())
         {
             KarisimSatiri satir = new KarisimSatiri();
-            satir.BilesenKodu = okuyucu.GetString(0);
-            satir.BilesenAdi = okuyucu.GetString(1);
+            satir.UrunNumarasi = okuyucu.GetString(0);
+            satir.UrunAdi = okuyucu.GetString(1);
             satir.Gram = Math.Round(okuyucu.GetInt32(2) * litre, 1, MidpointRounding.AwayFromZero);
             satirlar.Add(satir);
         }

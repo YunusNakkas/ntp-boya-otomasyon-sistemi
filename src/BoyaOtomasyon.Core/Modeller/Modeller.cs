@@ -38,9 +38,22 @@ public class Renk
     public string HexRenk { get; set; } = "";
 }
 
+/// <summary>Karışımın yapılacağı boya sistemi, örn. Standox Standoblue.</summary>
+public class BoyaMarkasi
+{
+    public int Id { get; set; }
+    public string Ad { get; set; } = "";
+
+    public override string ToString()
+    {
+        return Ad;
+    }
+}
+
 public class KarisimSatiri
 {
-    public string BilesenKodu { get; set; } = "";
-    public string BilesenAdi { get; set; } = "";
+    /// <summary>Üreticinin ürün numarası, örn. MIX 151 veya DX701.</summary>
+    public string UrunNumarasi { get; set; } = "";
+    public string UrunAdi { get; set; } = "";
     public decimal Gram { get; set; }
 }
