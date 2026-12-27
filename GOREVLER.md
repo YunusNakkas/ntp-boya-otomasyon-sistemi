@@ -45,7 +45,7 @@ Durumlar: `[ ]` bekliyor, `[~]` yapılıyor, `[x]` bitti
 
 Yeni istekler buraya tarih ve sorumlu ajanla eklenir.
 
-_(henüz yok)_
+- [ ] K1 (2026-12-27, Claude; **X1-X4 bitince başlanır**): Visual Studio olmadan çift tıklamayla açılan `.exe` paketi ve masaüstü kısayolu
 
 ## Servis sözleşmesi
 
