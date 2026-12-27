@@ -32,6 +32,16 @@ dotnet run --project src/BoyaOtomasyon.UI --no-build
 
 Örnekte 1.670 g MIX 151 White, 524 g MIX 191 Transparent ve 6 g MIX 172 Blue kullanılır. Toplam **2.200 g** olur. Her bileşenin litre başına gram değeri miktarla çarpılır ve 0,1 grama yuvarlanır. Toplam, ekrandaki yuvarlanmış değerlerin toplamıdır.
 
+## .exe paketi ve masaüstü kısayolu
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\paketle.ps1
+```
+
+Betik `publish\BoyaOtomasyon.UI.exe` dosyasını üretir ve masaüstüne **Boya Otomasyon** kısayolunu koyar. .NET paketin içindedir; çalıştırmak için Visual Studio veya .NET kurulumu gerekmez. Kod değişince betiği yeniden çalıştırın.
+
+DevExpress deneme lisansıyla üretilen paket açılışta deneme penceresi gösterir ve başkalarına dağıtılamaz. Bu yüzden `.exe` depoya eklenmez.
+
 ## Testler
 
 ```powershell
