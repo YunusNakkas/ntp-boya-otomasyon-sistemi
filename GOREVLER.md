@@ -37,8 +37,6 @@ Durumlar: `[ ]` bekliyor, `[~]` yapılıyor, `[x]` bitti
 
 - [x] X5: `AnaForm` ve servislerin kod incelemesi (X1-X4 bitince); bulguları "Notlar / devir" bölümüne yaz
 - [x] O2: README (kurulum, ekran görüntüleri)
-- [~] X5: `AnaForm` ve servislerin kod incelemesi (X1-X4 bitince); bulguları "Notlar / devir" bölümüne yaz
-- [ ] O2: README (kurulum, ekran görüntüleri)
 
 ### Ortak / sonra
 
