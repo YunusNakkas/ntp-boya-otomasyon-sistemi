@@ -53,6 +53,12 @@ Betik `publish\BoyaOtomasyon.UI.exe` dosyasını üretir ve masaüstüne **Boya 
 
 DevExpress deneme lisansıyla üretilen paket bazı açılışlarda deneme penceresi gösterir ve başkalarına dağıtılamaz. Bu yüzden `.exe` depoya eklenmez.
 
+## Kendi tarifiniz
+
+Elinizde gerçek bir tarif varsa **Tarifimi gir** ile boya koduna 1 litrelik gramlarını yazın. O kod ve boya markası için artık örnek formül yerine sizin tarifiniz kullanılır; ekranda "Kendi tarifiniz kullanılıyor" yazar ve fişteki örnek uyarısı kalkar. Listede olmayan bir kodu da ekleyebilirsiniz. Tarifler bu bilgisayardaki bütün kullanıcılar için ortaktır ve katalog yenilenince silinmez. Tarifin doğruluğundan giren kişi sorumludur.
+
+![Kendi tarifini girme ekranı](docs/tarif.png)
+
 ## Hesap geçmişi ve karışım fişi
 
 Her yeni hesap, oturum açan kullanıcının geçmişine kaydedilir. Sağ üstteki **Hesap geçmişi** ile eski hesapları görebilir, birini **Ana ekranda aç** ile yeniden açabilir, **PDF kaydet** veya **Yazdır** ile fişini alabilirsiniz.
@@ -63,10 +69,16 @@ Sağ üstteki **Profilim** ile görev, telefon ve e-posta gibi kişisel bilgiler
 
 ![Profil ekranı](docs/profil.png)
 
+## Yedekleme ve destek
+
+**Profilim** ekranındaki **Yedekle** bütün kullanıcıları, geçmişi ve tarifleri tek dosyaya yazar. **Geri yükle** seçilen yedeği denetler, mevcut verilerin yedeğini alır ve uygulamayı yeniden başlatır. Yedek dosyası kişisel bilgi içerir; güvenli yerde saklayın.
+
+Beklenmeyen hatalar `%LOCALAPPDATA%\BoyaOtomasyon\hata.log` dosyasına kişisel bilgi olmadan yazılır. **Hakkında** ekranında sürüm numarası ve veri klasörünü açan düğme vardır.
+
 ## Testler
 
 ```powershell
 dotnet test tests/BoyaOtomasyon.Tests
 ```
 
-Servis testleri geçici SQLite dosyalarıyla çalışır. Üyelik, giriş, araç ve renk filtreleme, formüller ve geçersiz miktarlar sınanır.
+Servis testleri geçici SQLite dosyalarıyla çalışır. Üyelik, giriş, araç ve renk filtreleme, formüller, kendi tarifleriniz, yedekleme ve geçersiz miktarlar sınanır.

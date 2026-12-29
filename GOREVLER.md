@@ -157,7 +157,7 @@ Kullanıcının isteği: tarifi olmayan boyaların doldurulabilenleri doldurulsu
 - [x] T6 (Codex): Hata kaydı ve hakkında
   - Yakalanmayan hatalarda anlaşılır Türkçe mesaj ve `%LOCALAPPDATA%\BoyaOtomasyon\hata.log`. Günlüğe parola, vergi no, telefon veya e-posta yazılmaz; dosya 1 MB'ı geçince yenilenir.
   - Sürüm 1.0.0, ürün adı ve açıklama `csproj` içinde. `HakkindaForm`: sürüm, veri klasörünü açma, örnek formül uyarısı, marka adlarının sahiplerine ait olduğu notu.
-- [ ] T7 (Claude): Son denetim ve paket
+- [x] T7 (Claude): Son denetim ve paket
 
 **Kod ile çözülemeyenler (satıştan önce kullanıcının yapması gerekir):** DevExpress lisansı, üreticiden gerçek formül verisi veya bayinin kendi tarifleri, renk kataloğu kaynaklarının ticari kullanım izni, KVKK aydınlatma metni.
 
