@@ -1,4 +1,5 @@
 using System.Data.Common;
+using System.Globalization;
 using BoyaOtomasyon.Core.Modeller;
 using BoyaOtomasyon.Core.Servisler;
 using BoyaOtomasyon.Core.Veri;
@@ -19,6 +20,8 @@ public partial class AnaForm : XtraForm
     private readonly AracServisi _aracServisi;
     private readonly BoyaServisi _boyaServisi;
     private readonly GecmisServisi _gecmisServisi;
+    private readonly KullaniciServisi _kullaniciServisi;
+    private readonly ProfilServisi _profilServisi;
     private readonly int _kullaniciId;
 
     private List<Marka> _markalar = new List<Marka>();
@@ -26,6 +29,7 @@ public partial class AnaForm : XtraForm
     private List<Renk> _renkler = new List<Renk>();
     private Marka? _marka;
     private Renk? _secilenRenk;
+    private Profil _profil = new Profil();
 
     // Kod, tabloyu değiştirirken tablonun olayı kod alanını geri değiştirmesin diye kullanılır.
     private bool _tabloGuncelleniyor;
@@ -40,8 +44,10 @@ public partial class AnaForm : XtraForm
         _gecmisServisi = new GecmisServisi(veritabani);
         _kullaniciId = kullanici.Id;
         InitializeComponent();
-        lblKarsilama.Text = kullanici.AdSoyad;
+        _kullaniciServisi = new KullaniciServisi(veritabani);
+        _profilServisi = new ProfilServisi(veritabani);
         GorunumuUygula();
+        ProfiliYenile();
     }
 
     private void GorunumuUygula()
@@ -50,6 +56,8 @@ public partial class AnaForm : XtraForm
         Tema.UstSerit(pnlUst, lblUygulama);
         Tema.Etiket(lblKarsilama, Tema.Govde, Tema.Cizgi);
         lblKarsilama.Appearance.TextOptions.HAlignment = HorzAlignment.Far;
+        lblKarsilama.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        Tema.SeritDugmesi(btnProfil);
         Tema.SeritDugmesi(btnKodAra);
         Tema.SeritDugmesi(btnGecmis);
 
@@ -427,6 +435,31 @@ public partial class AnaForm : XtraForm
         e.Handled = true;
     }
 
+    /// <summary>Nokta da virgül gibi ondalık ayırıcıdır; Türkçe ayarda 1.5 yoksa 15 okunurdu.</summary>
+    private void spnLitre_ParseEditValue(object? sender, ConvertEditValueEventArgs e)
+    {
+        if (e.Value is not string metin)
+        {
+            return;
+        }
+        string duzgun = metin.Trim().Replace(',', '.');
+        if (decimal.TryParse(duzgun, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out decimal litre))
+        {
+            e.Value = litre;
+        }
+        else
+        {
+            e.Value = 0m;
+        }
+        e.Handled = true;
+    }
+
+    /// <summary>Alana gelince sayı seçilir; tıklama imleci yerleştirdikten sonra çalışması için ertelenir.</summary>
+    private void spnLitre_Enter(object? sender, EventArgs e)
+    {
+        BeginInvoke(new MethodInvoker(spnLitre.SelectAll));
+    }
+
     private void SonucuTemizle()
     {
         grdKarisim.DataSource = null;
@@ -517,6 +550,30 @@ public partial class AnaForm : XtraForm
         {
             XtraMessageBox.Show(this, "Hesap yapıldı ama geçmişe kaydedilemedi.\n" + hata.Message, "Geçmiş",
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+    }
+
+    private void ProfiliYenile()
+    {
+        _profil = _profilServisi.Getir(_kullaniciId);
+        lblKarsilama.Text = _profil.AdSoyad;
+        if (_profil.BayiAdi.Length > 0)
+        {
+            lblKarsilama.Text = _profil.AdSoyad + Environment.NewLine + _profil.BayiAdi;
+        }
+    }
+
+    private void btnProfil_Click(object? sender, EventArgs e)
+    {
+        List<string> markalar = new List<string>();
+        foreach (BoyaMarkasi marka in _boyaServisi.BoyaMarkalariniGetir())
+        {
+            markalar.Add(marka.Ad);
+        }
+        using ProfilForm form = new ProfilForm(_profilServisi, _kullaniciServisi, _kullaniciId, markalar);
+        if (form.ShowDialog(this) == DialogResult.OK)
+        {
+            ProfiliYenile();
         }
     }
 

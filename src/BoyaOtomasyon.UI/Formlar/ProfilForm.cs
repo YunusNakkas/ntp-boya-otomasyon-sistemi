@@ -1,0 +1,101 @@
+using BoyaOtomasyon.Core.Modeller;
+using BoyaOtomasyon.Core.Servisler;
+using DevExpress.XtraEditors;
+
+namespace BoyaOtomasyon.UI.Formlar;
+
+public partial class ProfilForm : XtraForm
+{
+    private readonly ProfilServisi _profilServisi;
+    private readonly KullaniciServisi _kullaniciServisi;
+    private readonly int _kullaniciId;
+
+    public ProfilForm(ProfilServisi profilServisi, KullaniciServisi kullaniciServisi, int kullaniciId, List<string> boyaMarkalari)
+    {
+        _profilServisi = profilServisi;
+        _kullaniciServisi = kullaniciServisi;
+        _kullaniciId = kullaniciId;
+        InitializeComponent();
+        cmbBayiMarkasi.Properties.Items.AddRange(boyaMarkalari.ToArray());
+        cmbIl.Properties.Items.AddRange(Iller);
+        GorunumuUygula();
+        Doldur(_profilServisi.Getir(_kullaniciId));
+    }
+
+    private void GorunumuUygula()
+    {
+        Tema.FormuHazirla(this);
+        Tema.Etiket(lblBaslik, Tema.Baslik, Tema.Murekkep);
+        Tema.Yuzey(pnlKisisel);
+        Tema.Yuzey(pnlBayi);
+        Tema.Etiket(lblKisisel, Tema.Bolum, Tema.Murekkep);
+        Tema.Etiket(lblBayi, Tema.Bolum, Tema.Murekkep);
+        foreach (LabelControl etiket in new[] { lblAdSoyad, lblKullaniciAdi, lblGorev, lblTelefon, lblEposta,
+            lblBayiAdi, lblBayiKodu, lblBayiMarkasi, lblVergiDairesi, lblVergiNo, lblIl, lblIlce, lblAdres })
+        {
+            Tema.Etiket(etiket, Tema.Govde, Tema.Soluk);
+        }
+        Tema.BirincilDugme(btnKaydet);
+    }
+
+    private void Doldur(Profil profil)
+    {
+        txtAdSoyad.Text = profil.AdSoyad;
+        txtKullaniciAdi.Text = profil.KullaniciAdi;
+        txtGorev.Text = profil.Gorev;
+        txtTelefon.Text = profil.Telefon;
+        txtEposta.Text = profil.Eposta;
+        txtBayiAdi.Text = profil.BayiAdi;
+        txtBayiKodu.Text = profil.BayiKodu;
+        cmbBayiMarkasi.Text = profil.BayiMarkasi;
+        txtVergiDairesi.Text = profil.VergiDairesi;
+        txtVergiNo.Text = profil.VergiNo;
+        cmbIl.Text = profil.Il;
+        txtIlce.Text = profil.Ilce;
+        memAdres.Text = profil.Adres;
+    }
+
+    private void btnKaydet_Click(object? sender, EventArgs e)
+    {
+        Profil profil = new Profil();
+        profil.AdSoyad = txtAdSoyad.Text;
+        profil.Gorev = txtGorev.Text;
+        profil.Telefon = txtTelefon.Text;
+        profil.Eposta = txtEposta.Text;
+        profil.BayiAdi = txtBayiAdi.Text;
+        profil.BayiKodu = txtBayiKodu.Text;
+        profil.BayiMarkasi = cmbBayiMarkasi.Text;
+        profil.VergiDairesi = txtVergiDairesi.Text;
+        profil.VergiNo = txtVergiNo.Text;
+        profil.Il = cmbIl.Text;
+        profil.Ilce = txtIlce.Text;
+        profil.Adres = memAdres.Text;
+
+        IslemSonucu sonuc = _profilServisi.Kaydet(_kullaniciId, profil);
+        if (!sonuc.Basarili)
+        {
+            XtraMessageBox.Show(this, sonuc.Mesaj, "Profil kaydedilemedi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+        DialogResult = DialogResult.OK;
+    }
+
+    private void btnParola_Click(object? sender, EventArgs e)
+    {
+        using ParolaDegistirForm form = new ParolaDegistirForm(_kullaniciServisi, _kullaniciId);
+        form.ShowDialog(this);
+    }
+
+    private static readonly string[] Iller =
+    {
+        "Adana", "Adıyaman", "Afyonkarahisar", "Ağrı", "Aksaray", "Amasya", "Ankara", "Antalya", "Ardahan", "Artvin",
+        "Aydın", "Balıkesir", "Bartın", "Batman", "Bayburt", "Bilecik", "Bingöl", "Bitlis", "Bolu", "Burdur",
+        "Bursa", "Çanakkale", "Çankırı", "Çorum", "Denizli", "Diyarbakır", "Düzce", "Edirne", "Elazığ", "Erzincan",
+        "Erzurum", "Eskişehir", "Gaziantep", "Giresun", "Gümüşhane", "Hakkâri", "Hatay", "Iğdır", "Isparta", "İstanbul",
+        "İzmir", "Kahramanmaraş", "Karabük", "Karaman", "Kars", "Kastamonu", "Kayseri", "Kırıkkale", "Kırklareli", "Kırşehir",
+        "Kilis", "Kocaeli", "Konya", "Kütahya", "Malatya", "Manisa", "Mardin", "Mersin", "Muğla", "Muş",
+        "Nevşehir", "Niğde", "Ordu", "Osmaniye", "Rize", "Sakarya", "Samsun", "Siirt", "Sinop", "Sivas",
+        "Şanlıurfa", "Şırnak", "Tekirdağ", "Tokat", "Trabzon", "Tunceli", "Uşak", "Van", "Yalova", "Yozgat",
+        "Zonguldak"
+    };
+}

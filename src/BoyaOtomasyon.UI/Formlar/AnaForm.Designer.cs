@@ -19,6 +19,7 @@ partial class AnaForm
         lblUygulama = new DevExpress.XtraEditors.LabelControl();
         lblKarsilama = new DevExpress.XtraEditors.LabelControl();
         btnKodAra = new DevExpress.XtraEditors.SimpleButton();
+        btnProfil = new DevExpress.XtraEditors.SimpleButton();
         lblRenkBaslik = new DevExpress.XtraEditors.LabelControl();
         kartela = new BoyaOtomasyon.UI.RenkKartelasi();
         colOnizleme = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -80,6 +81,7 @@ partial class AnaForm
         pnlUst.Controls.Add(lblUygulama);
         pnlUst.Controls.Add(lblKarsilama);
         pnlUst.Controls.Add(btnKodAra);
+        pnlUst.Controls.Add(btnProfil);
         pnlUst.Controls.Add(btnGecmis);
         pnlUst.Dock = System.Windows.Forms.DockStyle.Top;
         pnlUst.Name = "pnlUst";
@@ -102,8 +104,18 @@ partial class AnaForm
         lblKarsilama.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
         lblKarsilama.Location = new System.Drawing.Point(360, 8);
         lblKarsilama.Name = "lblKarsilama";
-        lblKarsilama.Size = new System.Drawing.Size(460, 40);
+        lblKarsilama.Size = new System.Drawing.Size(352, 40);
         lblKarsilama.TabIndex = 1;
+        //
+        // btnProfil
+        //
+        btnProfil.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+        btnProfil.Location = new System.Drawing.Point(724, 10);
+        btnProfil.Name = "btnProfil";
+        btnProfil.Size = new System.Drawing.Size(104, 36);
+        btnProfil.TabIndex = 2;
+        btnProfil.Text = "Profilim";
+        btnProfil.Click += btnProfil_Click;
         //
         // btnKodAra
         //
@@ -111,7 +123,7 @@ partial class AnaForm
         btnKodAra.Location = new System.Drawing.Point(840, 10);
         btnKodAra.Name = "btnKodAra";
         btnKodAra.Size = new System.Drawing.Size(160, 36);
-        btnKodAra.TabIndex = 2;
+        btnKodAra.TabIndex = 3;
         btnKodAra.Text = "Boya koduyla ara";
         btnKodAra.Click += btnKodAra_Click;
         //
@@ -121,7 +133,7 @@ partial class AnaForm
         btnGecmis.Location = new System.Drawing.Point(1012, 10);
         btnGecmis.Name = "btnGecmis";
         btnGecmis.Size = new System.Drawing.Size(144, 36);
-        btnGecmis.TabIndex = 3;
+        btnGecmis.TabIndex = 4;
         btnGecmis.Text = "Hesap geçmişi";
         btnGecmis.Click += btnGecmis_Click;
         //
@@ -391,7 +403,16 @@ partial class AnaForm
         spnLitre.Name = "spnLitre";
         spnLitre.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
         spnLitre.Properties.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
-        spnLitre.Properties.MaskSettings.Set("mask", "n2");
+        spnLitre.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.RegEx;
+        spnLitre.Properties.Mask.EditMask = @"\d{0,3}([.,]\d{0,2})?";
+        spnLitre.Properties.Mask.ShowPlaceHolders = false;
+        spnLitre.Properties.Mask.UseMaskAsDisplayFormat = false;
+        spnLitre.Properties.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+        spnLitre.Properties.DisplayFormat.FormatString = "0.##";
+        spnLitre.Properties.EditFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+        spnLitre.Properties.EditFormat.FormatString = "0.##";
+        spnLitre.ParseEditValue += spnLitre_ParseEditValue;
+        spnLitre.Enter += spnLitre_Enter;
         spnLitre.Size = new System.Drawing.Size(100, 32);
         spnLitre.TabIndex = 1;
         spnLitre.Spin += spnLitre_Spin;
@@ -527,6 +548,7 @@ partial class AnaForm
     private DevExpress.XtraEditors.LabelControl lblToplamGram;
     private DevExpress.XtraEditors.LabelControl lblOrnekUyari;
     private DevExpress.XtraEditors.SimpleButton btnKodAra;
+    private DevExpress.XtraEditors.SimpleButton btnProfil;
     private DevExpress.XtraEditors.SimpleButton btnGecmis;
     private DevExpress.XtraEditors.PanelControl pnlArac;
     private DevExpress.XtraEditors.LabelControl lblMarka;
