@@ -230,10 +230,10 @@ Kullanıcının isteği: arayüz, örnek gösterdiği iki öğrenci projesinin t
 
 - [~] G1 (Claude): Sözleşme ve ortak görünüm. `ISayfa.cs` ve `Ozet.cs` hazır, G3 ve G4 başlayabilir.
 - [~] G2 (Claude): Sol menü ve sayfa geçişi
-- [~] G3 (Codex): `OzetServisi(Veritabani veritabani)`, `Ozet Getir(DateTime gun)`: `gun` hangi aydaysa o ayın özeti. Alanların anlamı `Ozet.cs` içinde yazar.
+- [x] G3 (Codex): `OzetServisi(Veritabani veritabani)`, `Ozet Getir(DateTime gun)`: `gun` hangi aydaysa o ayın özeti. Alanların anlamı `Ozet.cs` içinde yazar.
   - `SatisServisi.Listele` ve `StokServisi.Listele` kullanılır, hesap yinelenmez. `HexRenk`, satışın hesabındaki araç markası ve renk koduyla `Renkler` tablosundan bulunur.
   - Testler: boş veritabanı, iptal edilen satış, ay sınırları, 5'ten fazla renkte "Diğer", önceki ay, azalan boya.
-- [ ] G4 (Codex): Üç form `ISayfa` uygular ve ayrı pencere olarak da çalışmaya devam eder (`SatisForm`, `MusterilerForm`'u hâlâ `ShowDialog` ile açar).
+- [~] G4 (Codex): Üç form `ISayfa` uygular ve ayrı pencere olarak da çalışmaya devam eder (`SatisForm`, `MusterilerForm`'u hâlâ `ShowDialog` ile açar).
   - `SayfaOlarakHazirla`: Kapat düğmesi gizlenir, sağdaki düğme onun yerine kayar. `Ayrilabilir`: `true`.
   - `MusterilerForm`: `public event EventHandler? AracSecildi`. `GecmisForm`: `public event EventHandler? KayitSecildi`. **Ana ekranda aç** olayı tetikler, `SecilenArac` / `SecilenKayit` önceden dolar; `DialogResult` davranışı kalır.
   - `GecmisForm`: `public Profil? Profil { get; set; }`, profil değişince ana pencere yeniler.
