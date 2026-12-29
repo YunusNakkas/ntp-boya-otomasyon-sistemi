@@ -56,7 +56,8 @@ public partial class AnaForm : XtraForm
         Tema.UstSerit(pnlUst, lblUygulama);
         Tema.Etiket(lblKarsilama, Tema.Govde, Tema.Cizgi);
         lblKarsilama.Appearance.TextOptions.HAlignment = HorzAlignment.Far;
-        lblKarsilama.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+        lblKarsilama.Appearance.TextOptions.WordWrap = WordWrap.NoWrap;
+        lblKarsilama.Appearance.TextOptions.Trimming = Trimming.EllipsisCharacter;
         Tema.SeritDugmesi(btnProfil);
         Tema.SeritDugmesi(btnKodAra);
         Tema.SeritDugmesi(btnGecmis);
@@ -435,23 +436,13 @@ public partial class AnaForm : XtraForm
         e.Handled = true;
     }
 
-    /// <summary>Nokta da virgül gibi ondalık ayırıcıdır; Türkçe ayarda 1.5 yoksa 15 okunurdu.</summary>
-    private void spnLitre_ParseEditValue(object? sender, ConvertEditValueEventArgs e)
+    /// <summary>Nokta, yazılırken ondalık ayırıcıya çevrilir; Türkçe ayarda 1.5 yoksa 15 okunurdu.</summary>
+    private void spnLitre_KeyPress(object? sender, KeyPressEventArgs e)
     {
-        if (e.Value is not string metin)
+        if (e.KeyChar == '.' || e.KeyChar == ',')
         {
-            return;
+            e.KeyChar = CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator[0];
         }
-        string duzgun = metin.Trim().Replace(',', '.');
-        if (decimal.TryParse(duzgun, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out decimal litre))
-        {
-            e.Value = litre;
-        }
-        else
-        {
-            e.Value = 0m;
-        }
-        e.Handled = true;
     }
 
     /// <summary>Alana gelince sayı seçilir; tıklama imleci yerleştirdikten sonra çalışması için ertelenir.</summary>

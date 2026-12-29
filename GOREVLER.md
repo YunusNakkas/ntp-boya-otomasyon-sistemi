@@ -107,12 +107,12 @@ Kullanıcının isteği: litreyi virgüllü yazmak zor, düzeltilsin. Kişisel b
 | S5 | Codex | `KarisimFisi.cs`, `GecmisForm.*` | S2 |
 | S6 | Claude | Son denetim, README, `docs/`, `.exe` paketi | S1-S5 |
 
-- [~] S1 (Claude): Litre alanı
+- [x] S1 (Claude): Litre alanı
   - `1,5` ve `1.5` aynı sonucu verir. Nokta binlik ayırıcı sayılmaz (yoksa `1.5` sessizce 15 olur).
   - Alana gelince içindeki sayı seçilir, yazınca eskisinin yerine geçer. `1` yazınca `1,00` diye araya girmez.
   - Harf ve ikinci virgül yazılamaz. En çok iki ondalık. Sınır uyarısı (0,1-100) aynen kalır.
 - [x] S2 (Claude): Profil verisi (gönderildi, S5 başlayabilir). Mevcut `boya.db` dosyaları bozulmadan yeni tablo eklenir; eski kullanıcıların profili boş gelir.
-- [~] S3 (Claude): Profil ekranı
+- [x] S3 (Claude): Profil ekranı
   - Kişisel: ad soyad, kullanıcı adı (salt okunur), görev, telefon, e-posta
   - Bayi: bayi adı, bayi kodu, bayisi olduğu marka, vergi dairesi, vergi no, il, ilçe, adres
   - Ana ekranın üst şeridinde ad soyad ve bayi adı görünür, `Profilim` düğmesi ekranı açar.
@@ -123,7 +123,7 @@ Kullanıcının isteği: litreyi virgüllü yazmak zor, düzeltilsin. Kişisel b
 - [x] S5 (Codex): Fişte bayi bilgisi
   - `KarisimFisi` ve `GecmisForm` kurucularına sona `Profil? profil = null` eklenir; böylece mevcut çağrılar derlenmeye devam eder. `AnaForm`'dan profili Claude geçirir.
   - Fişin üstünde bayi adı, telefon, il/ilçe ve hazırlayanın adı yazar. Boş alan için satır basılmaz. Vergi no ve e-posta fişe yazılmaz.
-- [ ] S6 (Claude): Son denetim ve paket
+- [~] S6 (Claude): Son denetim ve paket
 
 **Sözleşme (S2):** `BoyaOtomasyon.Core.Modeller.Profil`, hepsi `string` ve boşsa `""`: `AdSoyad`, `KullaniciAdi`, `Gorev`, `Telefon`, `Eposta`, `BayiAdi`, `BayiKodu`, `BayiMarkasi`, `VergiDairesi`, `VergiNo`, `Il`, `Ilce`, `Adres`.
 `ProfilServisi.Getir(int kullaniciId)` → `Profil`, `ProfilServisi.Kaydet(int kullaniciId, Profil profil)` → `IslemSonucu`.

@@ -404,14 +404,14 @@ partial class AnaForm
         spnLitre.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
         spnLitre.Properties.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
         spnLitre.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.RegEx;
-        spnLitre.Properties.Mask.EditMask = @"\d{0,3}([.,]\d{0,2})?";
+        spnLitre.Properties.Mask.EditMask = @"\d{0,3}(\R.\d{0,2})?";
         spnLitre.Properties.Mask.ShowPlaceHolders = false;
         spnLitre.Properties.Mask.UseMaskAsDisplayFormat = false;
         spnLitre.Properties.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
         spnLitre.Properties.DisplayFormat.FormatString = "0.##";
         spnLitre.Properties.EditFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
         spnLitre.Properties.EditFormat.FormatString = "0.##";
-        spnLitre.ParseEditValue += spnLitre_ParseEditValue;
+        spnLitre.KeyPress += spnLitre_KeyPress;
         spnLitre.Enter += spnLitre_Enter;
         spnLitre.Size = new System.Drawing.Size(100, 32);
         spnLitre.TabIndex = 1;
