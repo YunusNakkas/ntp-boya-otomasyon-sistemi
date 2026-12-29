@@ -32,6 +32,10 @@ public class AdaGoreFormulTestleri : IDisposable
     [InlineData("BLEU NACRÉ", "MAV")]
     [InlineData("GRAPHITGRUEN MET.", "OKM")]
     [InlineData("BEIGE", "BYZ")]
+    [InlineData("Caviar Metallic", "KSY")]
+    [InlineData("DUNKELVIOLET", "MAV")]
+    [InlineData("NOCCIOLA UNI", "OKR")]
+    [InlineData("PINK", "BYZ")]
     public void AnaPigmentRenkAdinaUyar(string ad, string beklenen)
     {
         Dictionary<string, int>? formul = AdaGoreFormul.Uret(ad);
@@ -54,6 +58,7 @@ public class AdaGoreFormulTestleri : IDisposable
     [InlineData("")]
     [InlineData("OP-79U/OP-20R")]
     [InlineData("STARDUST MET.")]
+    [InlineData("HYUNDAI YK / HYUNDAI SG")]
     [InlineData("INFRARED PRL.")]
     [InlineData("CARROT")]
     public void RengiAnlasilmayanAdaFormulUretilmez(string ad)
@@ -96,6 +101,26 @@ public class AdaGoreFormulTestleri : IDisposable
             Assert.True(gram == 1000, ad + ": " + gram);
         }
         Assert.True(formullu > toplamSatir * 9 / 10, formullu + "/" + toplamSatir);
+    }
+
+    [Fact]
+    public void YuklenenHerRenginTarifiVardir()
+    {
+        Veritabani veritabani = new Veritabani(_dosya);
+        AracServisi araclar = new AracServisi(veritabani);
+        int renkSayisi = 0;
+        foreach (Marka marka in araclar.MarkalariGetir())
+        {
+            for (int yil = 1990; yil <= DateTime.Today.Year; yil++)
+            {
+                foreach (Renk renk in _boyalar.RenkleriGetir(marka.Id, yil))
+                {
+                    renkSayisi++;
+                    Assert.True(renk.OrnekFormulVar, marka.Ad + " " + yil + " " + renk.Kod + " " + renk.Ad);
+                }
+            }
+        }
+        Assert.True(renkSayisi > 0);
     }
 
     [Fact]

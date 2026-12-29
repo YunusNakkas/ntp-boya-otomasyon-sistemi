@@ -2,9 +2,9 @@
 
 Son kontrol: 2026-12-27
 
-## Model kataloğu (sürüm 3)
+## Model kataloğu (sürüm 4)
 
-32 marka, model bazlı kaydı olan 597 model ve 8.462 farklı kod metni bulunur. Bir kod birden fazla araçta veya yılda görülebilir. Aynı kod farklı markalarda farklı renkleri gösterebilir.
+32 marka, model bazlı kaydı olan 597 model ve 7.574 farklı kod metni yüklenir. `Katalog.txt` içindeki 29.650 kaydın 1.603'ü yüklenmez: çift renk kombinasyonları ve STARDUST gibi rengi anlaşılmayan adlar için tarif üretilemez. Bir kod birden fazla araçta veya yılda görülebilir. Aynı kod farklı markalarda farklı renkleri gösterebilir.
 
 - [PaintColourChart](https://www.paintcolourchart.com/cars/060/clio.html) ve [NuancierPeinture](https://www.nuancierpeinture.fr/voiture/120/duster.html) model sayfalarındaki renklerin katalog yılları, model için tanımlı yaklaşık yıl aralığıyla kesiştirilmiştir. Bu tarihler o modelin her pazarda o renkle satıldığını kanıtlamaz. Jant ve tampon olarak işaretlenen kayıtlar mümkün olduğunca elenmiştir.
 - [AutomotiveTouchup](https://www.automotivetouchup.com/touch-up-paint/fiat/2020/egea/) ve [VerniciSpray](https://carpaintcode.vernicispray.co.uk/2-en-578-2020-skoda-octavia-2020.jsp) yıl sayfaları yalnızca belirtilen yıl için kullanılmıştır. Kataloglar kısmi olup ülkeye ve donanıma göre farklılık gösterebilir. Kod yazarak ararken araç etiketindeki numarayı kullanın.
@@ -13,7 +13,7 @@ Son kontrol: 2026-12-27
 
 ## Renk adına göre genel örnek formüller
 
-Katalogdaki renklerin çoğu için kayıtlı formül yoktur. Uygulama bunlarda renk adındaki kelimelere (beyaz, gri, metalik, sedefli, koyu gibi) bakarak genel bir örnek üretir. Bu gramların **kaynağı yoktur**; koda özgü değildir ve gerçek boya karışımında kullanılamaz. Kurallar `AdaGoreFormul.cs` dosyasındadır.
+Katalogdaki renklerin çoğu için kayıtlı formül yoktur. Uygulama bunlarda renk adındaki kelimelere (beyaz, gri, metalik, sedefli, koyu gibi) bakarak genel bir örnek üretir. Renk kelimesi yoksa tek bir rengi anlatan adlar (caviar siyah, espresso kahverengi gibi) kullanılır; bu eşleme bir tahmindir. Bu gramların **kaynağı yoktur**; koda özgü değildir ve gerçek boya karışımında kullanılamaz. Kurallar `AdaGoreFormul.cs` dosyasındadır.
 
 ## Eski 63 örnek renk ve formüller
 

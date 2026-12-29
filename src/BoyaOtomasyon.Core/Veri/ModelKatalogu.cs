@@ -4,6 +4,7 @@ namespace BoyaOtomasyon.Core.Veri;
 
 internal static class ModelKatalogu
 {
+    // Adından rengi anlaşılmayan ve kayıtlı tarifi olmayan kodlar (çift renkler, STARDUST gibi adlar) yüklenmez.
     // @Marka|Model|İlk yıl|Son yıl|Kaynak satırını kod|ad|ilk yıl|son yıl izler.
     public static void Yukle(SqliteConnection baglanti, SqliteTransaction islem)
     {
@@ -21,6 +22,12 @@ internal static class ModelKatalogu
         SqliteParameter son = ekle.Parameters.Add("$son", SqliteType.Integer);
         SqliteParameter adres = ekle.Parameters.Add("$kaynak", SqliteType.Text);
         ekle.Prepare();
+        using SqliteCommand tarif = baglanti.CreateCommand();
+        tarif.Transaction = islem;
+        tarif.CommandText = @"SELECT EXISTS (SELECT 1 FROM Renkler r
+                                JOIN AracModelleri a ON a.MarkaId = r.MarkaId
+                                WHERE a.Id = $model AND r.Kod = $kod
+                                  AND r.BaslangicYili <= $ilk AND r.BitisYili >= $son)";
         string? satir;
         while ((satir = okuyucu.ReadLine()) != null)
         {
@@ -36,6 +43,18 @@ internal static class ModelKatalogu
             ad.Value = alan[1];
             ilk.Value = int.Parse(alan[2]);
             son.Value = int.Parse(alan[3]);
+            if (!AdaGoreFormul.Var(alan[1]))
+            {
+                tarif.Parameters.Clear();
+                tarif.Parameters.AddWithValue("$model", model.Value);
+                tarif.Parameters.AddWithValue("$kod", alan[0]);
+                tarif.Parameters.AddWithValue("$ilk", ilk.Value);
+                tarif.Parameters.AddWithValue("$son", son.Value);
+                if (Convert.ToInt64(tarif.ExecuteScalar()) == 0)
+                {
+                    continue;
+                }
+            }
             ekle.ExecuteNonQuery();
         }
     }

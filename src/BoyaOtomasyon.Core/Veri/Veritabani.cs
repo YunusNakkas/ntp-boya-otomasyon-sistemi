@@ -6,7 +6,7 @@ public class Veritabani
 {
     // Araç/renk/boya kataloğu değiştiğinde artırılır; eski katalog silinip yeniden yüklenir.
     // Kullanıcılar bundan etkilenmez.
-    private const int KatalogSurumu = 3;
+    private const int KatalogSurumu = 4;
 
     private readonly string _baglantiMetni;
 

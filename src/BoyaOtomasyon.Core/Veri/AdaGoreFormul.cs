@@ -30,7 +30,8 @@ internal static class AdaGoreFormul
         "Altin|OKR:200,SAR:60,SYH:20",
         "Sari|SAR:420,BYZ:60",
         "Turuncu|PKR:210,SAR:230",
-        "Mor|MAV:200,BRD:150,SYH:15"
+        "Mor|MAV:200,BRD:150,SYH:15",
+        "Pembe|BYZ:480,PKR:130"
     };
 
     // Renk | tek başına geçen kelimeler | kelimenin sonunda da geçebilenler (TORNADOROT, SHADOWBLUE)
@@ -68,6 +69,28 @@ internal static class AdaGoreFormul
         "Mor|AMETHYST,AMETHIST,LILAC,LAVENDER|"
     };
 
+    // En son bakılır: rengi söylemeyen ama tek bir rengi anlatan taş, bitki ve maden adları.
+    // Dağ, şehir, hız gibi renk bildirmeyen adlar (DOLOMITES, STARDUST) bilerek eklenmez.
+    private static readonly string[] CagrisimKelimeleri =
+    {
+        "Beyaz|GLACIER,ARCTIC,SNOWFLAKE,WHITEWATER,BLANK,GYPSE,GIVRE,SEASHELL|",
+        "Siyah|CAVIAR,EBONY,OBSIDIAN,ONYX,PANTHERA,BLACKISH|",
+        "Gri|CERAMIC,SLATE,ANVIL,PEWTER,STEEL,GUN,BATTLESHIP,TANK,HEMATITE,GALENA,STONE,MOONDUST,MICASTONE,SMOKESTONE,GRANNIT,TITANIO,TITAN,GREYISH|",
+        "Gumus|BILLET,INGOT,STERLING,PALADIO,CHROMIUM,IRIDIUM,SILVERSTONE,SILVERESSENCE,SILBERBIRD,PRECIOUS METAL,POLISHED METAL,HEAVY METAL,SATIN METAL|",
+        "Kirmizi|REDLINE,HOTCHILLIRED,CANYONRED,REDFIRE,IMPERIALRED,FIREPEPPER,VERMILLION,CARMINE,TOMATO,CAYENNE,LAVA|",
+        "Bordo|SANGRIA,BURGUNDER,AMARANTE,CRANBERRY,BRANDYWINE,BELLADONNA,ROSEWOODRED|RUBIN",
+        "Mavi|BLUISH,BLUEWATER,BLUESTONE,BLEUGRAPHIT,BLUEBERRY,MLUEBERRY,BLAUANTHRAZIT,CYAN,INDIGO,PERVINCA,LAGUNA,AZZ|",
+        "Turkuaz|TURCHESE,PETROLIO,PETROL,PETROLMICA,AQUAMARINE,CARIBBEAN|",
+        "Yesil|OLIVIN,OLIVINE,KHAKI,LIME,PISTACHE,GUACAMOLE,EUCALYPTUS,FERN,SPRUCE,SAGE,SAGEBRUSH,CHARTREUSE,GECKO,MINT,MINTY,GRASSHOPER,SHERWOOD,MATCHA,GIADA,FOREST,GRENN,GREN|OLIV,OLIVE",
+        "Kahve|NOCCIOLA,PLANITBRONZE,VERMONTBRONZE,BRONZIT,CANELLE,OAK,ROSENHOLZ,MAHAGONI,CHESTNUT,WALNUT,COFFEE,ESPRESSO,CAFFE,CARAMEL,COCONUT,HAVANA,CHOCOLAT,CUIVRE,COBRE,COPPERTINO,SEPIA,AUBURN,BROWNSTONE,BRANDY,TRUFFLE,CARIBOU,HNEDA,MARROM,TERRA,TERRE D.OMBRE,ROSEWOOD,BRUNE,BROON,TAUPE|",
+        "Bej|SANDSTONE,SABBIA,DUNE,GOBI,VANILLA,CASHMERE,AVORIO,CREME,CREMA,MATIVOIRE,FLAXEN,SANDAL,NUDE,BEZOVA|FENBEIN",
+        "Altin|GOLDEN,BRASS|",
+        "Sari|SUNFLOWER,GOLDYELLOW,LEMON,CITRUS,MUSTARD,OCRA,YELL,YELLOOW,AMARILOO,CALENDULA,SULFUR,SAFFRAN|",
+        "Turuncu|MANGO,MANDARIN,MANDARINA,TANGERINE,PAPAYA,APRICOT,APRIKOT,PEACH,ORANGEBURST,ORANGEFLAME,AMBER,AMBRA|",
+        "Mor|AUBERGINE,AUBER,PRUGNA,PRUNE,PLUM,PLUMMIST,MULBERRY,GRAPE,ULTRAVIOLET,AMETRIN,AMETYSTE,AMETISTA,LOBELIA,LILACK,IRIS|VIOLET",
+        "Pembe|PINK,ROSE,MAGENTA,FUCHSIA,RASPBERRY,ROSEBUD,CERISE,CORALLO,CORAL,KORAL|"
+    };
+
     private static readonly Regex Metalik = new Regex(
         @"\b(MET|METAL|METALLIC|METALIC|METALIK|METALLIQUE|METALLIZZATO|METALIZADO|MICA|M\.)", RegexOptions.CultureInvariant);
     private static readonly Regex Sedefli = new Regex(
@@ -79,6 +102,7 @@ internal static class AdaGoreFormul
 
     private static readonly List<(string Renk, Regex Desen)> Ana = Derle(AnaKelimeler);
     private static readonly List<(string Renk, Regex Desen)> Yardimci = Derle(YardimciKelimeler);
+    private static readonly List<(string Renk, Regex Desen)> Cagrisim = Derle(CagrisimKelimeleri);
 
     public static bool Var(string renkAdi)
     {
@@ -143,6 +167,10 @@ internal static class AdaGoreFormul
         {
             bulunan = SonRenk(ad, Yardimci);
         }
+        if (bulunan.Length == 0)
+        {
+            bulunan = SonRenk(ad, Cagrisim);
+        }
         return bulunan;
     }
 
@@ -187,7 +215,7 @@ internal static class AdaGoreFormul
         {
             return "SDM";
         }
-        if (renk == "Kirmizi" || renk == "Bordo" || renk == "Turuncu" || renk == "Kahve")
+        if (renk == "Kirmizi" || renk == "Bordo" || renk == "Turuncu" || renk == "Kahve" || renk == "Pembe")
         {
             return "SDK";
         }
