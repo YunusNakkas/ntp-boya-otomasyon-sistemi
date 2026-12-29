@@ -67,6 +67,7 @@ Yeni istekler buraya tarih ve sorumlu ajanla eklenir.
 
 - [x] K16 (2026-12-29, Claude): Stoka ekle ve çıkar penceresinde boya seçimi; katalogda olmayan **yeni boya** ekleme (kendi tariflerde de kullanılır, `TumUrunler` görünümü)
 
+- [x] K18 (2026-12-29, Claude): Seçilen ile göre ilçe önerisi (`Ilceler.txt`: 81 il, 973 ilçe)
 - [x] K17 (2026-12-29, Claude): Profilde il yazarken öneri, birden fazla boya markası seçimi (`Profil.BayiMarkasi` içinde virgülle ayrılır) ve **Çıkış yap**
 
 ## Arayüz yenileme (2026-12-29, kullanıcı isteği)

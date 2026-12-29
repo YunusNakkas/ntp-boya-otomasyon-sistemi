@@ -47,7 +47,7 @@ partial class ProfilForm
         lblIl = new DevExpress.XtraEditors.LabelControl();
         mruIl = new DevExpress.XtraEditors.MRUEdit();
         lblIlce = new DevExpress.XtraEditors.LabelControl();
-        txtIlce = new DevExpress.XtraEditors.TextEdit();
+        mruIlce = new DevExpress.XtraEditors.MRUEdit();
         lblAdres = new DevExpress.XtraEditors.LabelControl();
         memAdres = new DevExpress.XtraEditors.MemoEdit();
         ((System.ComponentModel.ISupportInitialize)pnlKisisel).BeginInit();
@@ -65,7 +65,7 @@ partial class ProfilForm
         ((System.ComponentModel.ISupportInitialize)txtVergiDairesi.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)txtVergiNo.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)mruIl.Properties).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)txtIlce.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)mruIlce.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)memAdres.Properties).BeginInit();
         SuspendLayout();
         //
@@ -235,17 +235,22 @@ partial class ProfilForm
         mruIl.Properties.MaxItemCount = 100;
         mruIl.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
         //
-        // txtIlce
+        // mruIlce
         //
         lblIlce.Location = new System.Drawing.Point(268, 260);
         lblIlce.Name = "lblIlce";
         lblIlce.Text = "İlçe";
-        txtIlce.Properties.AutoHeight = false;
-        txtIlce.Location = new System.Drawing.Point(268, 282);
-        txtIlce.Name = "txtIlce";
-        txtIlce.Properties.MaxLength = 40;
-        txtIlce.Size = new System.Drawing.Size(228, 32);
-        txtIlce.TabIndex = 13;
+        mruIlce.Properties.AutoHeight = false;
+        mruIlce.Location = new System.Drawing.Point(268, 282);
+        mruIlce.Name = "mruIlce";
+        mruIlce.Properties.MaxLength = 40;
+        mruIlce.Size = new System.Drawing.Size(228, 32);
+        mruIlce.TabIndex = 13;
+        mruIlce.ToolTip = "Önce ili seçin; o ilin ilçeleri önerilir";
+        mruIlce.Properties.ImmediatePopup = true;
+        mruIlce.Properties.AllowRemoveMRUItems = false;
+        mruIlce.Properties.MaxItemCount = 100;
+        mruIlce.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
         //
         // memAdres
         //
@@ -280,7 +285,7 @@ partial class ProfilForm
         pnlBayi.Controls.Add(lblIl);
         pnlBayi.Controls.Add(mruIl);
         pnlBayi.Controls.Add(lblIlce);
-        pnlBayi.Controls.Add(txtIlce);
+        pnlBayi.Controls.Add(mruIlce);
         pnlBayi.Controls.Add(lblAdres);
         pnlBayi.Controls.Add(memAdres);
         //
@@ -376,7 +381,7 @@ partial class ProfilForm
         ((System.ComponentModel.ISupportInitialize)txtVergiDairesi.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)txtVergiNo.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)mruIl.Properties).EndInit();
-        ((System.ComponentModel.ISupportInitialize)txtIlce.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)mruIlce.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)memAdres.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)pnlKisisel).EndInit();
         pnlKisisel.ResumeLayout(false);
@@ -420,7 +425,7 @@ partial class ProfilForm
     private DevExpress.XtraEditors.LabelControl lblIl;
     private DevExpress.XtraEditors.MRUEdit mruIl;
     private DevExpress.XtraEditors.LabelControl lblIlce;
-    private DevExpress.XtraEditors.TextEdit txtIlce;
+    private DevExpress.XtraEditors.MRUEdit mruIlce;
     private DevExpress.XtraEditors.LabelControl lblAdres;
     private DevExpress.XtraEditors.MemoEdit memAdres;
 }

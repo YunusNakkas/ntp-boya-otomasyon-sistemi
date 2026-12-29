@@ -49,3 +49,7 @@ Gerçek karışım için Standox veya Duxone'un kendi formül yazılımı kullan
 - Honda: [AutomotiveTouchup, Civic](https://automotivetouchup.com/touch-up-paint/honda/2024/civic), [Autobarn NH578](https://www.autobarn.net/taffeta-white-nh578.html)
 
 Nissan ve Seat kayıtları model kataloğunda yer alır. Bunlara karışım formülü eklenmedi.
+
+## İl ve ilçe listesi
+
+Profil ekranındaki 81 il ve 973 ilçe adı 29 Aralık 2026'da [TurkiyeAPI](https://api.turkiyeapi.dev/v1/provinces) üzerinden alınmıştır.

@@ -80,7 +80,7 @@ Her yeni hesap, oturum açan kullanıcının geçmişine kaydedilir. Menüdeki *
 
 ## Profil
 
-Menünün altındaki **Profilim** ile görev, telefon ve e-posta gibi kişisel bilgilerinizi; bayi adı, bayi kodu, bayisi olduğunuz markalar (birden fazla seçilebilir), vergi ve adres bilgilerinizi kaydedebilirsiniz. Bayi adı menüde; bayi adı, telefon, il/ilçe ve hazırlayanın adı karışım fişinde görünür. **Parola değiştir** ve giriş ekranına dönen **Çıkış yap** düğmeleri de bu ekrandadır. Bilgiler yalnızca bu bilgisayardaki veritabanında saklanır.
+Menünün altındaki **Profilim** ile görev, telefon ve e-posta gibi kişisel bilgilerinizi; bayi adı, bayi kodu, bayisi olduğunuz markalar (birden fazla seçilebilir), vergi ve adres bilgilerinizi kaydedebilirsiniz. İl ve ilçe yazarken öneri çıkar. Bayi adı menüde; bayi adı, telefon, il/ilçe ve hazırlayanın adı karışım fişinde görünür. **Parola değiştir** ve giriş ekranına dönen **Çıkış yap** düğmeleri de bu ekrandadır. Bilgiler yalnızca bu bilgisayardaki veritabanında saklanır.
 
 ![Profil ekranı](docs/profil.png)
 

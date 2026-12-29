@@ -11,6 +11,9 @@ public partial class ProfilForm : XtraForm
     private readonly ProfilServisi _profilServisi;
     private readonly KullaniciServisi _kullaniciServisi;
     private readonly int _kullaniciId;
+    private readonly Dictionary<string, string[]> _iller = IlceleriOku();
+    private string[] _ilceler = Array.Empty<string>();
+    private bool _onerilerYukleniyor;
     private readonly List<CheckEdit> _markalar = new List<CheckEdit>();
 
     /// <summary>Kullanıcı oturumu kapatmak istedi.</summary>
@@ -23,8 +26,10 @@ public partial class ProfilForm : XtraForm
         _kullaniciId = kullaniciId;
         InitializeComponent();
         MarkaKutulariniEkle(boyaMarkalari);
-        mruIl.Properties.Items.AddRange(Iller);
-        mruIl.AddingMRUItem += mruIl_AddingMRUItem;
+        OnerileriDoldur(mruIl, _iller.Keys.ToArray());
+        mruIl.AddingMRUItem += OneriListesi_AddingMRUItem;
+        mruIlce.AddingMRUItem += OneriListesi_AddingMRUItem;
+        mruIl.EditValueChanged += mruIl_EditValueChanged;
         GorunumuUygula();
         Doldur(_profilServisi.Getir(_kullaniciId));
     }
@@ -87,10 +92,36 @@ public partial class ProfilForm : XtraForm
         return string.Join(", ", secilen);
     }
 
-    /// <summary>Öneriler yalnızca illerden oluşur; yazılanlar listeye eklenmez.</summary>
-    private void mruIl_AddingMRUItem(object? sender, AddingMRUItemEventArgs e)
+    private void OnerileriDoldur(MRUEdit alan, string[] oneriler)
     {
-        e.Cancel = true;
+        _onerilerYukleniyor = true;
+        alan.Properties.Items.Clear();
+        alan.Properties.Items.AddRange(oneriler);
+        _onerilerYukleniyor = false;
+    }
+
+    /// <summary>Öneriler yalnızca hazır listeden gelir; yazılanlar listeye eklenmez.</summary>
+    private void OneriListesi_AddingMRUItem(object? sender, AddingMRUItemEventArgs e)
+    {
+        e.Cancel = !_onerilerYukleniyor;
+    }
+
+    /// <summary>Seçilen ilin ilçelerini önerir; il değişince eski ilin ilçesini temizler.</summary>
+    private void mruIl_EditValueChanged(object? sender, EventArgs e)
+    {
+        if (!_iller.TryGetValue(mruIl.Text.Trim(), out string[]? ilceler))
+        {
+            OnerileriDoldur(mruIlce, Array.Empty<string>());
+            return;
+        }
+        OnerileriDoldur(mruIlce, ilceler);
+        string yazili = mruIlce.Text.Trim();
+        if (_ilceler.Contains(yazili, StringComparer.CurrentCultureIgnoreCase)
+            && !ilceler.Contains(yazili, StringComparer.CurrentCultureIgnoreCase))
+        {
+            mruIlce.Text = "";
+        }
+        _ilceler = ilceler;
     }
 
     private void btnCikis_Click(object? sender, EventArgs e)
@@ -132,7 +163,7 @@ public partial class ProfilForm : XtraForm
         txtVergiDairesi.Text = profil.VergiDairesi;
         txtVergiNo.Text = profil.VergiNo;
         mruIl.Text = profil.Il;
-        txtIlce.Text = profil.Ilce;
+        mruIlce.Text = profil.Ilce;
         memAdres.Text = profil.Adres;
     }
 
@@ -149,7 +180,7 @@ public partial class ProfilForm : XtraForm
         profil.VergiDairesi = txtVergiDairesi.Text;
         profil.VergiNo = txtVergiNo.Text;
         profil.Il = mruIl.Text;
-        profil.Ilce = txtIlce.Text;
+        profil.Ilce = mruIlce.Text;
         profil.Adres = memAdres.Text;
 
         IslemSonucu sonuc = _profilServisi.Kaydet(_kullaniciId, profil);
@@ -216,16 +247,17 @@ public partial class ProfilForm : XtraForm
         form.ShowDialog(this);
     }
 
-    private static readonly string[] Iller =
+    /// <summary>İl adlarını ve ilçelerini gömülü listeden okur.</summary>
+    private static Dictionary<string, string[]> IlceleriOku()
     {
-        "Adana", "Adıyaman", "Afyonkarahisar", "Ağrı", "Aksaray", "Amasya", "Ankara", "Antalya", "Ardahan", "Artvin",
-        "Aydın", "Balıkesir", "Bartın", "Batman", "Bayburt", "Bilecik", "Bingöl", "Bitlis", "Bolu", "Burdur",
-        "Bursa", "Çanakkale", "Çankırı", "Çorum", "Denizli", "Diyarbakır", "Düzce", "Edirne", "Elazığ", "Erzincan",
-        "Erzurum", "Eskişehir", "Gaziantep", "Giresun", "Gümüşhane", "Hakkâri", "Hatay", "Iğdır", "Isparta", "İstanbul",
-        "İzmir", "Kahramanmaraş", "Karabük", "Karaman", "Kars", "Kastamonu", "Kayseri", "Kırıkkale", "Kırklareli", "Kırşehir",
-        "Kilis", "Kocaeli", "Konya", "Kütahya", "Malatya", "Manisa", "Mardin", "Mersin", "Muğla", "Muş",
-        "Nevşehir", "Niğde", "Ordu", "Osmaniye", "Rize", "Sakarya", "Samsun", "Siirt", "Sinop", "Sivas",
-        "Şanlıurfa", "Şırnak", "Tekirdağ", "Tokat", "Trabzon", "Tunceli", "Uşak", "Van", "Yalova", "Yozgat",
-        "Zonguldak"
-    };
+        Dictionary<string, string[]> iller = new Dictionary<string, string[]>(StringComparer.CurrentCultureIgnoreCase);
+        using Stream kaynak = typeof(ProfilForm).Assembly.GetManifestResourceStream("Ilceler.txt")!;
+        using StreamReader okuyucu = new StreamReader(kaynak);
+        while (okuyucu.ReadLine() is string satir)
+        {
+            int ayirac = satir.IndexOf(':');
+            iller.Add(satir.Substring(0, ayirac), satir.Substring(ayirac + 1).Split(','));
+        }
+        return iller;
+    }
 }

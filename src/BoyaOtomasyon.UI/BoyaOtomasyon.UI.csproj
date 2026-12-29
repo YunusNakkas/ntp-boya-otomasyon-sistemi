@@ -30,4 +30,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="Ilceler.txt" LogicalName="Ilceler.txt" />
+  </ItemGroup>
+
 </Project>
