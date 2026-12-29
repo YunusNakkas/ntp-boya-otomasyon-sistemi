@@ -616,6 +616,7 @@ partial class AnaForm
         StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
         Text = "Boya Otomasyon Sistemi";
         Load += AnaForm_Load;
+        Shown += AnaForm_Shown;
         FormClosing += AnaForm_FormClosing;
         ((System.ComponentModel.ISupportInitialize)pnlMenu).EndInit();
         pnlMenu.ResumeLayout(false);

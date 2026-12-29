@@ -31,7 +31,7 @@ dotnet build BoyaOtomasyon.slnx --no-restore
 dotnet run --project src/BoyaOtomasyon.UI --no-build
 ```
 
-İlk açılışta uygulama SQLite veritabanını ve örnek kayıtları otomatik oluşturur. Kullanıcı hesapları da aynı bilgisayardaki `%LOCALAPPDATA%\BoyaOtomasyon\boya.db` dosyasında saklanır.
+İlk açılışta uygulama SQLite veritabanını ve boya kataloğunu otomatik oluşturur. İlk girişte **Örnek veriler yüklensin mi?** sorusuna **Evet** derseniz uydurma stok, müşteri ve satışlar eklenir; Özet, Stok, Müşteriler, Satışlar ve Geçmiş sayfaları dolu gelir. Kullanıcı hesapları da aynı bilgisayardaki `%LOCALAPPDATA%\BoyaOtomasyon\boya.db` dosyasında saklanır.
 
 ## İlk hesaplama
 

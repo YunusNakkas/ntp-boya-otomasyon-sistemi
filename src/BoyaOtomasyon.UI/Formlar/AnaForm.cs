@@ -27,6 +27,7 @@ public partial class AnaForm : XtraForm
     private readonly SatisServisi _satisServisi;
     private readonly MusteriServisi _musteriServisi;
     private readonly OzetServisi _ozetServisi;
+    private readonly OrnekKayitServisi _ornekKayitlar;
     private readonly Dictionary<SimpleButton, XtraForm> _sayfalar = new Dictionary<SimpleButton, XtraForm>();
     private readonly int _kullaniciId;
 
@@ -61,6 +62,7 @@ public partial class AnaForm : XtraForm
         _satisServisi = new SatisServisi(veritabani);
         _musteriServisi = new MusteriServisi(veritabani);
         _ozetServisi = new OzetServisi(veritabani);
+        _ornekKayitlar = new OrnekKayitServisi(veritabani);
         InitializeComponent();
         _kullaniciServisi = new KullaniciServisi(veritabani);
         _profilServisi = new ProfilServisi(veritabani);
@@ -144,6 +146,38 @@ public partial class AnaForm : XtraForm
 
         RenkleriYenile();
         SayfaAc(btnOzet);
+    }
+
+    /// <summary>Program boşsa örnek verileri önerir; kayıt girildikten sonra bir daha sormaz.</summary>
+    private void AnaForm_Shown(object? sender, EventArgs e)
+    {
+        if (!_ornekKayitlar.Bos())
+        {
+            return;
+        }
+        string soru = "Stok, müşteri ve satış kaydı yok. Programı tanımak için örnek veriler yüklensin mi?" +
+            Environment.NewLine + Environment.NewLine +
+            "Örneklerin hepsi uydurmadır. Programı gerçek işinizde kullanacaksanız Hayır deyin.";
+        if (XtraMessageBox.Show(this, soru, "Örnek veriler", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+        {
+            return;
+        }
+        Cursor = Cursors.WaitCursor;
+        IslemSonucu sonuc;
+        try
+        {
+            sonuc = _ornekKayitlar.Yukle(_kullaniciId, DateTime.Now);
+        }
+        finally
+        {
+            Cursor = Cursors.Default;
+        }
+        if (!sonuc.Basarili)
+        {
+            XtraMessageBox.Show(this, sonuc.Mesaj, "Örnek veriler", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+        ((ISayfa)_sayfalar[btnOzet]).Yenile();
+        StokUyarisiniYenile();
     }
 
     private void Menu_Click(object? sender, EventArgs e)
