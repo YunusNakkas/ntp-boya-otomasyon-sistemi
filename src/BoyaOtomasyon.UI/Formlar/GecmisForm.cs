@@ -9,14 +9,16 @@ public partial class GecmisForm : XtraForm
 {
     private readonly GecmisServisi _gecmisServisi;
     private readonly int _kullaniciId;
+    private readonly Profil? _profil;
 
     /// <summary>"Ana ekranda aç" ile seçilen kayıt.</summary>
     public HesapKaydi? SecilenKayit { get; private set; }
 
-    public GecmisForm(GecmisServisi gecmisServisi, int kullaniciId)
+    public GecmisForm(GecmisServisi gecmisServisi, int kullaniciId, Profil? profil = null)
     {
         _gecmisServisi = gecmisServisi;
         _kullaniciId = kullaniciId;
+        _profil = profil;
         InitializeComponent();
         Tema.FormuHazirla(this);
         Tema.Tablo(gvwHesaplar);
@@ -83,7 +85,7 @@ public partial class GecmisForm : XtraForm
 
         try
         {
-            using KarisimFisi fis = new KarisimFisi(kayit, grdSatirlar);
+            using KarisimFisi fis = new KarisimFisi(kayit, grdSatirlar, _profil);
             fis.PdfKaydet(pencere.FileName);
         }
         catch (Exception hata) when (hata is IOException || hata is UnauthorizedAccessException)
@@ -102,7 +104,7 @@ public partial class GecmisForm : XtraForm
         {
             // Yazıcı penceresinin ilk açılışı birkaç saniye sürebilir.
             Cursor.Current = Cursors.WaitCursor;
-            using KarisimFisi fis = new KarisimFisi(kayit, grdSatirlar);
+            using KarisimFisi fis = new KarisimFisi(kayit, grdSatirlar, _profil);
             fis.Yazdir();
         }
     }

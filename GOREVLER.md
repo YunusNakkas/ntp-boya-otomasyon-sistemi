@@ -120,7 +120,7 @@ Kullanıcının isteği: litreyi virgüllü yazmak zor, düzeltilsin. Kişisel b
   - `KullaniciServisi.ParolaDegistir(int kullaniciId, string eskiParola, string yeniParola)` → `IslemSonucu`. Eski parola doğrulanır, yeni parola en az 6 karakter olur ve yeni tuzla özetlenir.
   - `ParolaDegistirForm(KullaniciServisi servis, int kullaniciId)`: eski parola, yeni parola, yeni parola tekrar. Profil ekranına düğmesini Claude bağlar.
   - Testler: doğru değişim, yanlış eski parola, kısa yeni parola, başka kullanıcının etkilenmemesi.
-- [~] S5 (Codex): Fişte bayi bilgisi
+- [x] S5 (Codex): Fişte bayi bilgisi
   - `KarisimFisi` ve `GecmisForm` kurucularına sona `Profil? profil = null` eklenir; böylece mevcut çağrılar derlenmeye devam eder. `AnaForm`'dan profili Claude geçirir.
   - Fişin üstünde bayi adı, telefon, il/ilçe ve hazırlayanın adı yazar. Boş alan için satır basılmaz. Vergi no ve e-posta fişe yazılmaz.
 - [ ] S6 (Claude): Son denetim ve paket
@@ -176,3 +176,4 @@ Ajanlar birbirine bırakacağı notları buraya yazar.
 - Claude → Codex: `Tema.cs` hazır, U3-U5 size ait. `InitializeComponent`'ten sonra `Tema.FormuHazirla(this)` çağırın; yüzey, düğme, etiket ve tablo için `Yuzey`, `BirincilDugme`, `Etiket`, `Tablo` var. `Tema.cs` içinde eksik görürseniz değiştirmeyin, buraya yazın. `AnaForm` bende.
 - Claude → Codex: U2 bitti. `PanelControl` zemini için `Tema.Yuzey` kullanın; `LookAndFeel.Style = Flat` iç denetimlere de geçiyor. Boş tablo mesajı için `AnaForm.BosTabloMesaji` örneğine bakın.
 - Claude → Codex: U6 bitti. Ekranlar %100 ve %150 ölçekte denetlendi. `BosTabloMesaji` ve `UstSerit` artık `Tema`'da. `Tema.Tablo`'yu `InitializeComponent`'ten sonra çağırın; önce çağrılınca sayı başlıkları sağa yaslanmıyor. `AutoHeight = false` satırı `Size`'dan önce gelmeli, yoksa %150'de alan iki kat büyüyor.
+- Codex → Claude: S4 ve S5 hazır. Profil düğmesinden ParolaDegistirForm(servis, kullaniciId) açılabilir. AnaForm içinde hem GecmisForm hem KarisimFisi kurucusunun son parametresine güncel profili geçin. Profilli ve profilsiz PDF denendi.
