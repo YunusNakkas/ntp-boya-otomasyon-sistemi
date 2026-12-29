@@ -14,6 +14,15 @@ public class GecmisServisi
         _veritabani = veritabani;
         using SqliteConnection baglanti = _veritabani.BaglantiAc();
         Veritabani.Calistir(baglanti, null, Sema);
+
+        // Eski veritabanlarında bu sütun yoktur; oradaki hesapların hepsi örnek formülle yapılmıştır.
+        using SqliteCommand sutun = baglanti.CreateCommand();
+        sutun.CommandText = "SELECT COUNT(*) FROM pragma_table_info('Hesaplar') WHERE name = 'KendiTarifi'";
+        if (Convert.ToInt64(sutun.ExecuteScalar()) == 0)
+        {
+            Veritabani.Calistir(baglanti, null,
+                "ALTER TABLE Hesaplar ADD COLUMN KendiTarifi INTEGER NOT NULL DEFAULT 0");
+        }
     }
 
     /// <summary>Hesabı bileşenleriyle kaydeder; kaydın Id ve ToplamGram değerlerini doldurur.</summary>
@@ -36,8 +45,8 @@ public class GecmisServisi
         komut.Transaction = islem;
         komut.CommandText =
             @"INSERT INTO Hesaplar
-                (KullaniciId, Tarih, Marka, Model, Yil, RenkKodu, RenkAdi, BoyaMarkasi, Litre, ToplamGram)
-              VALUES ($kullanici, $tarih, $marka, $model, $yil, $kod, $renk, $boya, $litre, $toplam)
+                (KullaniciId, Tarih, Marka, Model, Yil, RenkKodu, RenkAdi, BoyaMarkasi, Litre, ToplamGram, KendiTarifi)
+              VALUES ($kullanici, $tarih, $marka, $model, $yil, $kod, $renk, $boya, $litre, $toplam, $kendi)
               RETURNING Id";
         komut.Parameters.AddWithValue("$kullanici", kullaniciId);
         komut.Parameters.AddWithValue("$tarih", kayit.Tarih);
@@ -49,6 +58,7 @@ public class GecmisServisi
         komut.Parameters.AddWithValue("$boya", kayit.BoyaMarkasi);
         komut.Parameters.AddWithValue("$litre", kayit.Litre);
         komut.Parameters.AddWithValue("$toplam", toplam);
+        komut.Parameters.AddWithValue("$kendi", kayit.KendiTarifi);
         int id = Convert.ToInt32(komut.ExecuteScalar());
 
         for (int i = 0; i < satirlar.Count; i++)
@@ -72,7 +82,7 @@ public class GecmisServisi
         using SqliteConnection baglanti = _veritabani.BaglantiAc();
         using SqliteCommand komut = baglanti.CreateCommand();
         komut.CommandText =
-            @"SELECT Id, Tarih, Marka, Model, Yil, RenkKodu, RenkAdi, BoyaMarkasi, Litre, ToplamGram
+            @"SELECT Id, Tarih, Marka, Model, Yil, RenkKodu, RenkAdi, BoyaMarkasi, Litre, ToplamGram, KendiTarifi
               FROM Hesaplar WHERE KullaniciId = $kullanici ORDER BY Tarih DESC, Id DESC";
         komut.Parameters.AddWithValue("$kullanici", kullaniciId);
 
@@ -90,6 +100,7 @@ public class GecmisServisi
             kayit.BoyaMarkasi = okuyucu.GetString(7);
             kayit.Litre = okuyucu.GetDecimal(8);
             kayit.ToplamGram = okuyucu.GetDecimal(9);
+            kayit.KendiTarifi = okuyucu.GetBoolean(10);
             kayitlar.Add(kayit);
         }
         return kayitlar;

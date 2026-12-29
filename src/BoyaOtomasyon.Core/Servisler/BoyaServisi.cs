@@ -40,8 +40,20 @@ public class BoyaServisi
               AND NOT EXISTS (SELECT 1 FROM ModelRenkleri k
                   JOIN AracModelleri a ON a.Id = k.ModelId
                   WHERE a.MarkaId = r.MarkaId AND k.Kod = r.Kod)
+            UNION ALL
+            SELECT t.Kod, MIN(t.Ad), t.Marka, '', $ilk, $son
+            FROM Tarifler t JOIN Markalar m ON m.Ad = t.Marka
+            WHERE t.Kod = $kod
+              AND NOT EXISTS (SELECT 1 FROM ModelRenkleri k
+                  JOIN AracModelleri a ON a.Id = k.ModelId
+                  WHERE a.MarkaId = m.Id AND k.Kod = t.Kod)
+              AND NOT EXISTS (SELECT 1 FROM Renkler r
+                  WHERE r.MarkaId = m.Id AND r.Kod = t.Kod COLLATE NOCASE)
+            GROUP BY t.Marka, t.Kod
             ORDER BY 3, 4, 5 DESC";
         komut.Parameters.AddWithValue("$kod", aranan);
+        komut.Parameters.AddWithValue("$ilk", 1990);
+        komut.Parameters.AddWithValue("$son", DateTime.Today.Year);
         using SqliteDataReader satir = komut.ExecuteReader();
         while (satir.Read())
         {
@@ -119,7 +131,30 @@ public class BoyaServisi
             renk.FormulAdaGore = renk.Id == 0 && AdaGoreFormul.Var(renk.Ad);
             renkler.Add(renk);
         }
+        KendiKodlariniEkle(baglanti, markaId, renkler);
         return renkler;
+    }
+
+    /// <summary>Katalogda bu araç için olmayan ama bayinin tarif girdiği kodları listenin başına ekler.</summary>
+    private static void KendiKodlariniEkle(SqliteConnection baglanti, int markaId, List<Renk> renkler)
+    {
+        using SqliteCommand komut = baglanti.CreateCommand();
+        komut.CommandText = @"SELECT t.Kod, MIN(t.Ad) FROM Tarifler t JOIN Markalar m ON m.Ad = t.Marka
+                              WHERE m.Id = $marka GROUP BY t.Kod ORDER BY t.Kod DESC";
+        komut.Parameters.AddWithValue("$marka", markaId);
+        using SqliteDataReader okuyucu = komut.ExecuteReader();
+        while (okuyucu.Read())
+        {
+            string kod = okuyucu.GetString(0);
+            if (RenkBul(renkler, kod) == null)
+            {
+                Renk renk = new Renk();
+                renk.Kod = kod;
+                renk.Ad = okuyucu.GetString(1);
+                renk.Kaynak = "Kendi tarifiniz";
+                renkler.Insert(0, renk);
+            }
+        }
     }
 
     /// <summary>Elle yazılan kodu arar; büyük/küçük harf ve baştaki/sondaki boşluk önemsizdir.</summary>
@@ -194,7 +229,7 @@ public class BoyaServisi
         return satirlar;
     }
 
-    private static int GramaGoreAzalan(KarisimSatiri sol, KarisimSatiri sag)
+    internal static int GramaGoreAzalan(KarisimSatiri sol, KarisimSatiri sag)
     {
         int sonuc = sag.Gram.CompareTo(sol.Gram);
         if (sonuc == 0)
@@ -219,12 +254,12 @@ public class BoyaServisi
         return urunler;
     }
 
-    private static decimal GramHesapla(int litreBasinaGram, decimal litre)
+    internal static decimal GramHesapla(decimal litreBasinaGram, decimal litre)
     {
         return Math.Round(litreBasinaGram * litre, 1, MidpointRounding.AwayFromZero);
     }
 
-    private static void LitreyiDenetle(decimal litre)
+    internal static void LitreyiDenetle(decimal litre)
     {
         if (litre < EnAzLitre || litre > EnFazlaLitre)
         {

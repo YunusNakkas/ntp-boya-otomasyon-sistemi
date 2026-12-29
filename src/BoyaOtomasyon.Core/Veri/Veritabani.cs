@@ -97,6 +97,20 @@ CREATE TABLE IF NOT EXISTS Profiller (
     Il TEXT NOT NULL,
     Ilce TEXT NOT NULL,
     Adres TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS Tarifler (
+    Id INTEGER PRIMARY KEY,
+    Marka TEXT NOT NULL,
+    Kod TEXT NOT NULL COLLATE NOCASE,
+    Ad TEXT NOT NULL,
+    BoyaMarkasi TEXT NOT NULL,
+    UNIQUE (Marka, Kod, BoyaMarkasi)
+);
+CREATE TABLE IF NOT EXISTS TarifSatirlari (
+    TarifId INTEGER NOT NULL REFERENCES Tarifler(Id) ON DELETE CASCADE,
+    UrunNumarasi TEXT NOT NULL,
+    LitreBasinaGram TEXT NOT NULL,
+    PRIMARY KEY (TarifId, UrunNumarasi)
 );";
 
     private const string KatalogSilme = @"

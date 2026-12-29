@@ -17,6 +17,8 @@ public class HesapKaydi
     public string BoyaMarkasi { get; set; } = "";
     public decimal Litre { get; set; }
     public decimal ToplamGram { get; set; }
+    /// <summary>Örnek formülle değil, bayinin kendi tarifiyle hesaplandı.</summary>
+    public bool KendiTarifi { get; set; }
 
     public string Arac
     {

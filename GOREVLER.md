@@ -148,7 +148,7 @@ Kullanıcının isteği: tarifi olmayan boyaların doldurulabilenleri doldurulsu
 
 - [x] T1 (Claude): Adından rengi anlaşılan tarifsiz renklere örnek tarif (yeni kelimeler: yabancı dilde renk adları, renk çağrıştıran taş, bitki ve maden adları)
 - [x] T2 (Claude): Hâlâ tarifsiz kalan kodlar kataloğa yüklenmez. `Katalog.txt` değişmez, böylece kelime eklenince kod geri gelir. Kullanıcı hesapları, geçmiş ve profil korunur.
-- [~] T3 (Claude): Bayinin kendi tarifi. Marka, kod ve boya markası için gramlar kaydedilir; varsa örnek tarifin yerine kullanılır.
+- [x] T3 (Claude): Bayinin kendi tarifi. Marka, kod ve boya markası için gramlar kaydedilir; varsa örnek tarifin yerine kullanılır.
 - [~] T4 (Claude): Tarif düzenleme ekranı. Kendi tarifinde "Örnek formül" uyarısı yerine "Kendi tarifiniz" yazar.
 - [ ] T5 (Codex): Yedekleme ve geri yükleme
   - `YedekServisi(Veritabani)`: `Yedekle(string dosyaYolu)` ve `GeriYukle(string dosyaYolu)` → `IslemSonucu`. SQLite'ın `BackupDatabase` yöntemi kullanılır, dosya kopyalanmaz.
@@ -185,6 +185,11 @@ UI yalnızca bu servisleri çağırır, SQL yazmaz.
 | `GecmisServisi` | `Kaydet(kullaniciId, kayit, satirlar)` | - |
 | `GecmisServisi` | `Listele(kullaniciId)` | `List<HesapKaydi>` |
 | `GecmisServisi` | `SatirlariGetir(kullaniciId, hesapId)` | `List<KarisimSatiri>` |
+| `TarifServisi` | `Getir(marka, kod, boyaMarkasi)` | `Tarif?` |
+| `TarifServisi` | `UrunleriGetir(boyaMarkasi)` | `List<KarisimSatiri>` |
+| `TarifServisi` | `Kaydet(tarif)` | `IslemSonucu` |
+| `TarifServisi` | `Sil(marka, kod, boyaMarkasi)` | `bool` |
+| `TarifServisi` | `Hesapla(tarif, litre)` (static) | `List<KarisimSatiri>` |
 
 `Hesapla`, geçersiz litrede `ArgumentOutOfRangeException` fırlatır.
 Formül: `gram = 1 litredeki gram x istenen litre` (0,1 grama yuvarlanır).
