@@ -172,7 +172,7 @@ Kullanıcının isteği: stok takibi, maliyet ve satış, plaka ve müşteri kay
 | Görev | Sorumlu | Dosyalar | Bekler |
 |---|---|---|---|
 | V1 | Claude | `Modeller/{Stok,Musteri,Satis}.cs`, `Veritabani.cs`, sözleşme | - |
-| V2 | Claude | `StokServisi.cs`, `SatisServisi.cs`, `StokTestleri.cs`, `SatisTestleri.cs` | V1 |
+| V2 | Claude | `StokServisi.cs`, `SatisServisi.cs`, `StokSatisTestleri.cs` | V1 |
 | V3 | Codex | yeni `MusteriServisi.cs`, `MusteriTestleri.cs`, `MusterilerForm.*` | V1 |
 | V4 | Claude | yeni `StokForm.*`, `SatisForm.*`, `AnaForm.*` | V2, V3 |
 | V5 | Codex | yeni `SatislarForm.*` | V2 |
