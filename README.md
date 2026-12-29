@@ -61,7 +61,7 @@ Elinizde gerçek bir tarif varsa **Tarifimi gir** ile boya koduna 1 litrelik gra
 
 ## Stok, müşteri ve satış
 
-1. **Stok** ekranında her boyanın elinizdeki gramını, KDV hariç kilo fiyatını ve uyarı sınırını yazın. Yeni aldığınız boyayı **Gelen (g)** sütununa yazınca stoka eklenir. Azalan boya kırmızı görünür ve üst şeritteki düğmede sayısı yazar: `Stok (2)`.
+1. **Stok** ekranında her boyanın elinizdeki gramını, KDV hariç kilo fiyatını ve uyarı sınırını yazın. Yeni aldığınız boya için satırı seçip **Stoka ekle**, dökülen veya satış dışı kullanılan boya için **Stoktan çıkar** düğmesine basın. Azalan boya kırmızı görünür ve üst şeritteki düğmede sayısı yazar: `Stok (2)`.
 2. **Müşteriler** ekranında müşteriyi plakası, telefonu ve araç rengiyle kaydedin. **Ana ekranda aç** aracı ve boya kodunu ana ekrana taşır.
 3. Karışımı hesaplayıp **Satışı kaydet** düğmesine basın. Maliyet stok fiyatlarından gelir; kâr ve KDV oranıyla fiyat önerilir, fiyatı elle de değiştirebilirsiniz. Boyalar yalnızca satış kaydedilince stoktan düşer.
 4. **Satışlar** ekranı seçilen tarihler için satış, maliyet ve kârı gösterir. İptal edilen satışın boyaları stoka geri eklenir.

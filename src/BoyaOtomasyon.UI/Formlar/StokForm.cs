@@ -28,6 +28,7 @@ public partial class StokForm : XtraForm
         Tema.FormuHazirla(this);
         Tema.Etiket(lblBaslik, Tema.Baslik, Tema.Murekkep);
         Tema.Etiket(lblBoyaMarkasi, Tema.Govde, Tema.Soluk);
+        Tema.Etiket(lblIpucu, Tema.Govde, Tema.Soluk);
         Tema.Etiket(lblOzet, Tema.GovdeKalin, Tema.Murekkep);
         Tema.Yuzey(pnlStok);
         Tema.BirincilDugme(btnKaydet);
@@ -118,8 +119,39 @@ public partial class StokForm : XtraForm
     {
         if (TabloyuBitir() && Kaydet())
         {
-            // Gelen gramlar stoka eklendi; tablo yeni değerleri göstersin.
+            OzetiYenile();
+        }
+    }
+
+    private void btnEkle_Click(object? sender, EventArgs e)
+    {
+        HareketAc(false);
+    }
+
+    private void btnCikar_Click(object? sender, EventArgs e)
+    {
+        HareketAc(true);
+    }
+
+    private void HareketAc(bool cikar)
+    {
+        // Ekleme ve çıkarma hemen kaydedilir; tablodaki yarım değişiklikler önce sorulur.
+        if (!DegisiklikSorusu() || gvwStok.GetFocusedRow() is not StokKalemi secilen)
+        {
+            return;
+        }
+        string numara = secilen.UrunNumarasi;
+        Yukle();
+        gvwStok.FocusedRowHandle = gvwStok.LocateByValue("UrunNumarasi", numara);
+        if (gvwStok.GetFocusedRow() is not StokKalemi kalem)
+        {
+            return;
+        }
+        using StokHareketForm form = new StokHareketForm(_stokServisi, kalem, cikar);
+        if (form.ShowDialog(this) == DialogResult.OK)
+        {
             Yukle();
+            gvwStok.FocusedRowHandle = gvwStok.LocateByValue("UrunNumarasi", numara);
         }
     }
 

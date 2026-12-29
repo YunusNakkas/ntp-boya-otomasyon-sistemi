@@ -7,8 +7,6 @@ public class StokKalemi
     public string UrunNumarasi { get; set; } = "";
     public string UrunAdi { get; set; } = "";
     public decimal Gram { get; set; }
-    /// <summary>Kaydedilince stoka eklenen miktar; veritabanında tutulmaz.</summary>
-    public decimal GelenGram { get; set; }
     /// <summary>KDV hariç alış fiyatı, TL.</summary>
     public decimal KiloFiyati { get; set; }
     /// <summary>Stok bu miktara inince uyarılır; 0 ise uyarı yoktur.</summary>

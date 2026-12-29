@@ -18,11 +18,13 @@ partial class StokForm
     private readonly GridColumn colNumara = new GridColumn();
     private readonly GridColumn colAd = new GridColumn();
     private readonly GridColumn colGram = new GridColumn();
-    private readonly GridColumn colGelen = new GridColumn();
     private readonly GridColumn colFiyat = new GridColumn();
     private readonly GridColumn colUyari = new GridColumn();
     private readonly RepositoryItemTextEdit txtSayi = new RepositoryItemTextEdit();
     private readonly LabelControl lblOzet = new LabelControl();
+    private readonly LabelControl lblIpucu = new LabelControl();
+    private readonly SimpleButton btnEkle = new SimpleButton();
+    private readonly SimpleButton btnCikar = new SimpleButton();
     private readonly SimpleButton btnKaydet = new SimpleButton();
     private readonly SimpleButton btnKapat = new SimpleButton();
 
@@ -60,15 +62,13 @@ partial class StokForm
         SutunHazirla(colNumara, "Boya no", "UrunNumarasi", 0, 100, false);
         SutunHazirla(colAd, "Boya adı", "UrunAdi", 1, 210, false);
         SutunHazirla(colGram, "Stok (g)", "Gram", 2, 110, true);
-        SutunHazirla(colGelen, "Gelen (g)", "GelenGram", 3, 110, true);
-        SutunHazirla(colFiyat, "Kilo fiyatı (TL)", "KiloFiyati", 4, 130, true);
-        SutunHazirla(colUyari, "Uyarı sınırı (g)", "UyariGram", 5, 130, true);
-        colGelen.ToolTip = "Yeni alınan boya. Kaydedince stoka eklenir.";
+        SutunHazirla(colFiyat, "Kilo fiyatı (TL)", "KiloFiyati", 3, 130, true);
+        SutunHazirla(colUyari, "Uyarı sınırı (g)", "UyariGram", 4, 130, true);
         colFiyat.ToolTip = "KDV hariç alış fiyatı";
         colUyari.ToolTip = "Stok bu miktara inince uyarılır. 0 ise uyarı yoktur.";
 
         gvwStok.GridControl = grdStok;
-        gvwStok.Columns.AddRange(new GridColumn[] { colNumara, colAd, colGram, colGelen, colFiyat, colUyari });
+        gvwStok.Columns.AddRange(new GridColumn[] { colNumara, colAd, colGram, colFiyat, colUyari });
         gvwStok.OptionsMenu.EnableColumnMenu = false;
         gvwStok.OptionsCustomization.AllowSort = false;
         gvwStok.OptionsCustomization.AllowFilter = false;
@@ -79,13 +79,26 @@ partial class StokForm
         grdStok.MainView = gvwStok;
         grdStok.ViewCollection.Add(gvwStok);
         grdStok.RepositoryItems.Add(txtSayi);
-        grdStok.Location = new Point(16, 16);
-        grdStok.Size = new Size(780, 420);
+        grdStok.Location = new Point(16, 64);
+        grdStok.Size = new Size(780, 372);
         grdStok.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        btnEkle.Text = "Stoka ekle";
+        btnEkle.Location = new Point(16, 16);
+        btnEkle.Size = new Size(128, 36);
+        btnEkle.TabIndex = 0;
+        btnEkle.Click += btnEkle_Click;
+        btnCikar.Text = "Stoktan çıkar";
+        btnCikar.Location = new Point(156, 16);
+        btnCikar.Size = new Size(128, 36);
+        btnCikar.TabIndex = 1;
+        btnCikar.Click += btnCikar_Click;
+        grdStok.TabIndex = 2;
+        lblIpucu.Text = "Boyayı seçip ekleyin veya çıkarın. Fiyatı ve sınırı tabloya yazın.";
+        lblIpucu.Location = new Point(300, 26);
         lblOzet.Location = new Point(16, 450);
         lblOzet.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
 
-        btnKaydet.Text = "Stoku kaydet";
+        btnKaydet.Text = "Tabloyu kaydet";
         btnKaydet.Location = new Point(24, 580);
         btnKaydet.Size = new Size(152, 36);
         btnKaydet.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
@@ -100,6 +113,9 @@ partial class StokForm
 
         pnlStok.Controls.Add(grdStok);
         pnlStok.Controls.Add(lblOzet);
+        pnlStok.Controls.Add(btnEkle);
+        pnlStok.Controls.Add(btnCikar);
+        pnlStok.Controls.Add(lblIpucu);
         Controls.Add(lblBaslik);
         Controls.Add(lblBoyaMarkasi);
         Controls.Add(cmbBoyaMarkasi);

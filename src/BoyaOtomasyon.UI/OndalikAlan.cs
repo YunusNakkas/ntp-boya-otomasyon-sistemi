@@ -1,4 +1,5 @@
 using System.Globalization;
+using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraEditors.Mask;
 using DevExpress.XtraEditors.Repository;
@@ -20,6 +21,28 @@ public static class OndalikAlan
         alan.EditFormat.FormatString = "0.##";
         alan.KeyPress += Alan_KeyPress;
         alan.ParseEditValue += Alan_ParseEditValue;
+        alan.Enter += Alan_Enter;
+    }
+
+    /// <summary>Alandaki sayı. Yazarken değer henüz metindir; o da okunur.</summary>
+    public static decimal Sayi(TextEdit alan)
+    {
+        if (alan.EditValue is decimal sayi)
+        {
+            return sayi;
+        }
+        decimal.TryParse(alan.EditValue as string, NumberStyles.AllowDecimalPoint, CultureInfo.CurrentCulture, out sayi);
+        return sayi;
+    }
+
+    /// <summary>Alana gelince sayı seçilir; yazılan yenisi eskisinin yerine geçer.</summary>
+    private static void Alan_Enter(object? sender, EventArgs e)
+    {
+        if (sender is TextEdit alan && alan.IsHandleCreated)
+        {
+            // Fare tıklaması imleci sonradan yerleştirir; seçim ondan sonra yapılmalı.
+            alan.BeginInvoke(new MethodInvoker(alan.SelectAll));
+        }
     }
 
     private static void Alan_KeyPress(object? sender, KeyPressEventArgs e)

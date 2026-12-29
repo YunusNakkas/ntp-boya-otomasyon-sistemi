@@ -83,12 +83,7 @@ public partial class SatisForm : XtraForm
 
     private void FiyatiOner()
     {
-        txtFiyat.EditValue = SatisServisi.FiyatOner(_maliyet.Tutar, Sayi(txtKar), Sayi(txtKdv));
-    }
-
-    private static decimal Sayi(TextEdit alan)
-    {
-        return alan.EditValue is decimal sayi ? sayi : 0;
+        txtFiyat.EditValue = SatisServisi.FiyatOner(_maliyet.Tutar, OndalikAlan.Sayi(txtKar), OndalikAlan.Sayi(txtKdv));
     }
 
     private void btnMusteriler_Click(object? sender, EventArgs e)
@@ -105,8 +100,8 @@ public partial class SatisForm : XtraForm
             return;
         }
         SatisOranlari oranlar = new SatisOranlari();
-        oranlar.Kar = Sayi(txtKar);
-        oranlar.Kdv = Sayi(txtKdv);
+        oranlar.Kar = OndalikAlan.Sayi(txtKar);
+        oranlar.Kdv = OndalikAlan.Sayi(txtKdv);
 
         Satis satis = new Satis();
         satis.HesapId = _hesap.Id;
@@ -114,7 +109,7 @@ public partial class SatisForm : XtraForm
         satis.Tarih = DateTime.Now;
         satis.Maliyet = _maliyet.Tutar;
         satis.KdvOrani = oranlar.Kdv;
-        satis.Fiyat = Sayi(txtFiyat);
+        satis.Fiyat = OndalikAlan.Sayi(txtFiyat);
         satis.StokDustu = chkStok.Checked;
         if (satis.Fiyat == 0 && XtraMessageBox.Show(this, "Satış fiyatı 0 TL. Yine de kaydedilsin mi?", "Satış",
             MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes)

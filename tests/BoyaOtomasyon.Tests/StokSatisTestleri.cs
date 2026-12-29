@@ -97,9 +97,9 @@ public class StokSatisTestleri : IDisposable
     {
         Assert.Equal(17, _stok.Listele(Boya).Count);
         StokKalemi kalem = Kalem("MIX 151", 500m, 1000m);
-        kalem.GelenGram = 250.5m;
         kalem.UyariGram = 750.5m;
         Assert.True(_stok.Kaydet(new List<StokKalemi> { kalem }).Basarili);
+        Assert.True(_stok.Hareket(Boya, "MIX 151", 250.5m, false).Basarili);
 
         using (SqliteConnection baglanti = _veritabani.BaglantiAc())
         {
@@ -113,6 +113,23 @@ public class StokSatisTestleri : IDisposable
             azalan += okunan.Azaldi ? 1 : 0;
         }
         Assert.Equal(1, azalan);
+    }
+
+    [Fact]
+    public void StoktanCikarmaSifirinAltinaInmezVeFiyatiKorur()
+    {
+        StokGir(1000m, 50m);
+        Assert.True(_stok.Hareket(Boya, "MIX 151", 400.5m, true).Basarili);
+        Assert.Equal(599.5m, Gram("MIX 151"));
+        Assert.False(_stok.Hareket(Boya, "MIX 151", 600m, true).Basarili);
+        Assert.False(_stok.Hareket(Boya, "MIX 151", 0m, false).Basarili);
+        Assert.False(_stok.Hareket(Boya, "MIX 151", StokServisi.EnFazlaGram, false).Basarili);
+        Assert.False(_stok.Hareket(Boya, "YOK", 10m, false).Basarili);
+        Assert.Equal(599.5m, Gram("MIX 151"));
+        Assert.Equal(50m, Gram("MIX 152"));
+        Assert.True(_stok.Hareket(Boya, "MIX 151", 599.5m, true).Basarili);
+        Assert.Equal(0m, Gram("MIX 151"));
+        Assert.Equal(1000m, _stok.MaliyetHesapla(Boya, new List<KarisimSatiri> { Satir("MIX 151", 1000m) }).Tutar);
     }
 
     [Fact]

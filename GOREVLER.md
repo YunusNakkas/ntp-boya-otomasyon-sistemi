@@ -63,6 +63,8 @@ Yeni istekler buraya tarih ve sorumlu ajanla eklenir.
 
 - [x] K14 (2026-12-27, Codex): Araç seçmeden boya koduyla arama ve eşleşmeyi ana ekrana aktarma
 
+- [x] K15 (2026-12-29, Claude): Stok ekranında **Stoka ekle** ve **Stoktan çıkar** düğmeleri; satış ekranında kâr yazılırken fiyatın anında doğru hesaplanması
+
 ## Arayüz yenileme (2026-12-29, kullanıcı isteği)
 
 Amaç: uygulama satışa hazır bir ürün gibi görünsün. Claude ve Codex birlikte yapar.
@@ -203,6 +205,7 @@ Kullanıcının isteği: stok takibi, maliyet ve satış, plaka ve müşteri kay
 | `MusteriServisi` | `PlakaDuzenle(plaka)` (static) | `string` |
 | `StokServisi` | `Listele(boyaMarkasi)` | `List<StokKalemi>` |
 | `StokServisi` | `Kaydet(kalemler)` | `IslemSonucu` |
+| `StokServisi` | `Hareket(boyaMarkasi, urunNumarasi, gram, cikar)` | `IslemSonucu` |
 | `StokServisi` | `MaliyetHesapla(boyaMarkasi, satirlar)` | `MaliyetSonucu` |
 | `SatisServisi` | `Kaydet(satis, satirlar)` | `IslemSonucu` |
 | `SatisServisi` | `Listele(ilkGun, sonGun)` (günler dahil) | `List<Satis>` |

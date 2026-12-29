@@ -54,12 +54,12 @@ public class StokServisi
         return kalemler;
     }
 
-    /// <summary>Kalemleri yazar; gelen gramları stoka ekler. Biri bile hatalıysa hiçbirini kaydetmez.</summary>
+    /// <summary>Kalemleri yazar. Biri bile hatalıysa hiçbirini kaydetmez.</summary>
     public IslemSonucu Kaydet(List<StokKalemi> kalemler)
     {
         foreach (StokKalemi kalem in kalemler)
         {
-            if (kalem.Gram < 0 || kalem.GelenGram < 0 || kalem.Gram + kalem.GelenGram > EnFazlaGram
+            if (kalem.Gram < 0 || kalem.Gram > EnFazlaGram
                 || kalem.UyariGram < 0 || kalem.UyariGram > EnFazlaGram)
             {
                 return Sonuc(false, kalem.UrunNumarasi + " için geçerli bir gram yazın.");
@@ -80,10 +80,41 @@ public class StokServisi
                   ON CONFLICT (BoyaMarkasi, UrunNumarasi) DO UPDATE SET
                     Gram = excluded.Gram, KiloFiyati = excluded.KiloFiyati, UyariGram = excluded.UyariGram",
                 ("$boya", kalem.BoyaMarkasi), ("$numara", kalem.UrunNumarasi),
-                ("$gram", kalem.Gram + kalem.GelenGram), ("$fiyat", kalem.KiloFiyati), ("$uyari", kalem.UyariGram));
+                ("$gram", kalem.Gram), ("$fiyat", kalem.KiloFiyati), ("$uyari", kalem.UyariGram));
         }
         islem.Commit();
         return Sonuc(true, "Stok kaydedildi.");
+    }
+
+    /// <summary>Tek boyanın stokuna gram ekler veya stoktan çıkarır. Stok sıfırın altına inmez.</summary>
+    public IslemSonucu Hareket(string boyaMarkasi, string urunNumarasi, decimal gram, bool cikar)
+    {
+        if (gram <= 0 || gram > EnFazlaGram)
+        {
+            return Sonuc(false, "Sıfırdan büyük bir gram yazın.");
+        }
+
+        using SqliteConnection baglanti = _veritabani.BaglantiAc();
+        using SqliteTransaction islem = baglanti.BeginTransaction();
+        StokKalemi? kalem = Bul(Oku(baglanti, islem, boyaMarkasi), urunNumarasi);
+        if (kalem == null)
+        {
+            return Sonuc(false, "Boya bulunamadı.");
+        }
+        if (cikar && gram > kalem.Gram)
+        {
+            return Sonuc(false, "Stokta " + kalem.Gram.ToString("#,0.##") + " g var. Daha fazlası çıkarılamaz.");
+        }
+        if (!cikar && kalem.Gram + gram > EnFazlaGram)
+        {
+            return Sonuc(false, "Stok en fazla " + EnFazlaGram.ToString("#,0") + " g olabilir.");
+        }
+        KarisimSatiri satir = new KarisimSatiri();
+        satir.UrunNumarasi = urunNumarasi;
+        satir.Gram = gram;
+        Degistir(baglanti, islem, boyaMarkasi, new List<KarisimSatiri> { satir }, !cikar);
+        islem.Commit();
+        return Sonuc(true, cikar ? "Stoktan çıkarıldı." : "Stoka eklendi.");
     }
 
     /// <summary>Karışımın KDV hariç maliyetini, fiyatı olmayan ve stoku yetmeyen boyaları bulur.</summary>
