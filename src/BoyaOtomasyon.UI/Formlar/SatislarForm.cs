@@ -5,8 +5,34 @@ using DevExpress.XtraGrid.Views.Base;
 
 namespace BoyaOtomasyon.UI.Formlar;
 
-public partial class SatislarForm : XtraForm
+public partial class SatislarForm : XtraForm, ISayfa
 {
+    public void SayfaOlarakHazirla()
+    {
+        CancelButton = null;
+        kapat.Visible = false;
+        excel.Left = kapat.Right - excel.Width;
+    }
+
+    public bool Ayrilabilir()
+    {
+        return true;
+    }
+
+    public void Yenile()
+    {
+        int? secim = (liste.GetFocusedRow() as Satis)?.Id;
+        TarihDegisti(null, EventArgs.Empty);
+        if (secim.HasValue)
+        {
+            int satir = liste.LocateByValue(nameof(Satis.Id), secim.Value);
+            if (satir >= 0)
+            {
+                liste.FocusedRowHandle = satir;
+            }
+        }
+    }
+
     private readonly SatisServisi _servis;
 
     public SatislarForm(SatisServisi servis)

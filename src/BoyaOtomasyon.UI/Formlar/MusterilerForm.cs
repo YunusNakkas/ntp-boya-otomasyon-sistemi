@@ -5,8 +5,37 @@ using DevExpress.XtraGrid.Views.Base;
 
 namespace BoyaOtomasyon.UI.Formlar;
 
-public partial class MusterilerForm : XtraForm
+public partial class MusterilerForm : XtraForm, ISayfa
 {
+    public event EventHandler? AracSecildi;
+    private bool _sayfa;
+    public void SayfaOlarakHazirla()
+    {
+        _sayfa = true;
+        CancelButton = null;
+        kapat.Visible = false;
+        ac.Left = kapat.Right - ac.Width;
+    }
+
+    public bool Ayrilabilir()
+    {
+        return true;
+    }
+
+    public void Yenile()
+    {
+        int? secim = (araclar.GetFocusedRow() as MusteriAraci)?.Id;
+        Ara(null, EventArgs.Empty);
+        if (secim.HasValue)
+        {
+            int satir = araclar.LocateByValue(nameof(MusteriAraci.Id), secim.Value);
+            if (satir >= 0)
+            {
+                araclar.FocusedRowHandle = satir;
+            }
+        }
+    }
+
     private readonly MusteriServisi _musteriler;
     private readonly SatisServisi _satislar;
     public MusteriAraci? SecilenArac { get; private set; }
@@ -59,7 +88,11 @@ public partial class MusterilerForm : XtraForm
         if (araclar.GetFocusedRow() is MusteriAraci arac)
         {
             SecilenArac = arac;
-            DialogResult = DialogResult.OK;
+            if (!_sayfa)
+            {
+                DialogResult = DialogResult.OK;
+            }
+            AracSecildi?.Invoke(this, EventArgs.Empty);
         }
     }
 

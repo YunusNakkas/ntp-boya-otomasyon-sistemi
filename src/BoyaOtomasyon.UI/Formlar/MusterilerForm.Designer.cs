@@ -6,6 +6,7 @@ namespace BoyaOtomasyon.UI.Formlar;
 
 partial class MusterilerForm
 {
+    private readonly SimpleButton kapat = new SimpleButton();
     private readonly TextEdit arama = new TextEdit();
     private readonly GridControl aracTablosu = new GridControl();
     private readonly GridView araclar = new GridView();
@@ -78,7 +79,8 @@ partial class MusterilerForm
         ac.Anchor = AnchorStyles.Right | AnchorStyles.Bottom;
         ac.Click += AracAc;
         Tema.BirincilDugme(ac);
-        var kapat = new SimpleButton { Text = "Kapat", DialogResult = DialogResult.Cancel };
+        kapat.Text = "Kapat";
+        kapat.DialogResult = DialogResult.Cancel;
         kapat.SetBounds(848, 568, 112, 36);
         kapat.Anchor = ac.Anchor;
         kapat.TabIndex = 8;

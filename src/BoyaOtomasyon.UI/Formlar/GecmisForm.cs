@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using BoyaOtomasyon.Core.Modeller;
 using BoyaOtomasyon.Core.Servisler;
 using DevExpress.XtraEditors;
@@ -5,11 +6,41 @@ using DevExpress.XtraGrid.Views.Base;
 
 namespace BoyaOtomasyon.UI.Formlar;
 
-public partial class GecmisForm : XtraForm
+public partial class GecmisForm : XtraForm, ISayfa
 {
+    public event EventHandler? KayitSecildi;
+    private bool _sayfa;
+    public void SayfaOlarakHazirla()
+    {
+        _sayfa = true;
+        CancelButton = null;
+        btnKapat.Visible = false;
+        btnAc.Left = btnKapat.Right - btnAc.Width;
+    }
+
+    public bool Ayrilabilir()
+    {
+        return true;
+    }
+
+    public void Yenile()
+    {
+        int? secim = (gvwHesaplar.GetFocusedRow() as HesapKaydi)?.Id;
+        GecmisForm_Load(null, EventArgs.Empty);
+        if (secim.HasValue)
+        {
+            int satir = gvwHesaplar.LocateByValue(nameof(HesapKaydi.Id), secim.Value);
+            if (satir >= 0)
+            {
+                gvwHesaplar.FocusedRowHandle = satir;
+            }
+        }
+    }
+
     private readonly GecmisServisi _gecmisServisi;
     private readonly int _kullaniciId;
-    private readonly Profil? _profil;
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public Profil? Profil { get; set; }
 
     /// <summary>"Ana ekranda aç" ile seçilen kayıt.</summary>
     public HesapKaydi? SecilenKayit { get; private set; }
@@ -18,7 +49,7 @@ public partial class GecmisForm : XtraForm
     {
         _gecmisServisi = gecmisServisi;
         _kullaniciId = kullaniciId;
-        _profil = profil;
+        Profil = profil;
         InitializeComponent();
         Tema.FormuHazirla(this);
         Tema.Tablo(gvwHesaplar);
@@ -64,7 +95,11 @@ public partial class GecmisForm : XtraForm
         if (gvwHesaplar.GetFocusedRow() is HesapKaydi kayit)
         {
             SecilenKayit = kayit;
-            DialogResult = DialogResult.OK;
+            if (!_sayfa)
+            {
+                DialogResult = DialogResult.OK;
+            }
+            KayitSecildi?.Invoke(this, EventArgs.Empty);
         }
     }
 
@@ -85,7 +120,7 @@ public partial class GecmisForm : XtraForm
 
         try
         {
-            using KarisimFisi fis = new KarisimFisi(kayit, grdSatirlar, _profil);
+            using KarisimFisi fis = new KarisimFisi(kayit, grdSatirlar, Profil);
             fis.PdfKaydet(pencere.FileName);
         }
         catch (Exception hata) when (hata is IOException || hata is UnauthorizedAccessException)
@@ -104,7 +139,7 @@ public partial class GecmisForm : XtraForm
         {
             // Yazıcı penceresinin ilk açılışı birkaç saniye sürebilir.
             Cursor.Current = Cursors.WaitCursor;
-            using KarisimFisi fis = new KarisimFisi(kayit, grdSatirlar, _profil);
+            using KarisimFisi fis = new KarisimFisi(kayit, grdSatirlar, Profil);
             fis.Yazdir();
         }
     }

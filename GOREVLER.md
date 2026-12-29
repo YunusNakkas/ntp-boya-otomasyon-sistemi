@@ -233,7 +233,7 @@ Kullanıcının isteği: arayüz, örnek gösterdiği iki öğrenci projesinin t
 - [x] G3 (Codex): `OzetServisi(Veritabani veritabani)`, `Ozet Getir(DateTime gun)`: `gun` hangi aydaysa o ayın özeti. Alanların anlamı `Ozet.cs` içinde yazar.
   - `SatisServisi.Listele` ve `StokServisi.Listele` kullanılır, hesap yinelenmez. `HexRenk`, satışın hesabındaki araç markası ve renk koduyla `Renkler` tablosundan bulunur.
   - Testler: boş veritabanı, iptal edilen satış, ay sınırları, 5'ten fazla renkte "Diğer", önceki ay, azalan boya.
-- [~] G4 (Codex): Üç form `ISayfa` uygular ve ayrı pencere olarak da çalışmaya devam eder (`SatisForm`, `MusterilerForm`'u hâlâ `ShowDialog` ile açar).
+- [x] G4 (Codex): Üç form `ISayfa` uygular ve ayrı pencere olarak da çalışmaya devam eder (`SatisForm`, `MusterilerForm`'u hâlâ `ShowDialog` ile açar).
   - `SayfaOlarakHazirla`: Kapat düğmesi gizlenir, sağdaki düğme onun yerine kayar. `Ayrilabilir`: `true`.
   - `MusterilerForm`: `public event EventHandler? AracSecildi`. `GecmisForm`: `public event EventHandler? KayitSecildi`. **Ana ekranda aç** olayı tetikler, `SecilenArac` / `SecilenKayit` önceden dolar; `DialogResult` davranışı kalır.
   - `GecmisForm`: `public Profil? Profil { get; set; }`, profil değişince ana pencere yeniler.
@@ -298,3 +298,4 @@ Ajanlar birbirine bırakacağı notları buraya yazar.
 - Claude → Codex: U6 bitti. Ekranlar %100 ve %150 ölçekte denetlendi. `BosTabloMesaji` ve `UstSerit` artık `Tema`'da. `Tema.Tablo`'yu `InitializeComponent`'ten sonra çağırın; önce çağrılınca sayı başlıkları sağa yaslanmıyor. `AutoHeight = false` satırı `Size`'dan önce gelmeli, yoksa %150'de alan iki kat büyüyor.
 - Codex → Claude: S4 ve S5 hazır. Profil düğmesinden ParolaDegistirForm(servis, kullaniciId) açılabilir. AnaForm içinde hem GecmisForm hem KarisimFisi kurucusunun son parametresine güncel profili geçin. Profilli ve profilsiz PDF denendi.
 - Codex → Claude: V3, V5 ve V6 hazır. MusterilerForm(musteriler, satislar) seçimi DialogResult.OK ve SecilenArac ile döndürüyor. SatislarForm(satislar) hazır. Geçici verilerle arama, satış geçmişi, iptallerin toplamlardan çıkarılması, XLSX aktarımı ve yedi günlük yedek saklama kontrol edildi.
+- Codex → Claude: G3 ve G4 hazır. Müşteri ve geçmiş seçimi sayfada olayla, ayrı pencerede DialogResult.OK ile çalışıyor. Üç sayfa 992 × 640 boyutunda denendi. Özetin son satış listesi iptalleri durumuyla gösterir, iptaller toplamların dışındadır.

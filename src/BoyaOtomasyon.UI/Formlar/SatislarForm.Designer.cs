@@ -6,6 +6,7 @@ namespace BoyaOtomasyon.UI.Formlar;
 
 partial class SatislarForm
 {
+    private readonly SimpleButton kapat = new SimpleButton();
     private readonly DateEdit ilk = new DateEdit();
     private readonly DateEdit son = new DateEdit();
     private readonly GridControl tablo = new GridControl();
@@ -85,7 +86,8 @@ partial class SatislarForm
         excel.TabIndex = 4;
         excel.Click += Aktar;
         Tema.BirincilDugme(excel);
-        var kapat = new SimpleButton { Text = "Kapat", DialogResult = DialogResult.Cancel };
+        kapat.Text = "Kapat";
+        kapat.DialogResult = DialogResult.Cancel;
         kapat.SetBounds(944, 560, 112, 36);
         kapat.Anchor = excel.Anchor;
         kapat.TabIndex = 5;
