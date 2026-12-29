@@ -1,6 +1,7 @@
 using DevExpress.LookAndFeel;
 using DevExpress.Utils;
 using DevExpress.XtraEditors;
+using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 
@@ -84,7 +85,7 @@ public static class Tema
         BirincilDugme_EnabledChanged(dugme, EventArgs.Empty);
     }
 
-    /// <summary>Kabuk pasif düğmede de temel zemin rengini kullanır; bu yüzden renk duruma göre değişir.</summary>
+    /// <summary>Kabuk, verilen zemin rengini pasif düğmede de kullanır; pasifken rengi kaldırıp kabuğun soluk görünümüne bırakır.</summary>
     private static void BirincilDugme_EnabledChanged(object? sender, EventArgs e)
     {
         if (sender is SimpleButton dugme)
@@ -95,7 +96,7 @@ public static class Tema
             }
             else
             {
-                DugmeBoya(dugme.Appearance, Color.FromArgb(222, 224, 225), Soluk);
+                dugme.Appearance.Reset();
             }
         }
     }
@@ -132,6 +133,53 @@ public static class Tema
         gorunum.Appearance.HeaderPanel.Options.UseForeColor = true;
         SatirBoya(gorunum.Appearance.FocusedRow);
         SatirBoya(gorunum.Appearance.HideSelectionRow);
+
+        // Fiş ve PDF aynı tabloyu basar; kabuğun gri kutulu baskı stili yerine ekrandaki sade görünüm kullanılır.
+        gorunum.OptionsPrint.PrintVertLines = false;
+        gorunum.AppearancePrint.HeaderPanel.Font = GovdeKalin;
+        gorunum.AppearancePrint.HeaderPanel.ForeColor = Soluk;
+        gorunum.AppearancePrint.HeaderPanel.BackColor = Kagit;
+        gorunum.AppearancePrint.HeaderPanel.BorderColor = Cizgi;
+        gorunum.AppearancePrint.HeaderPanel.Options.UseFont = true;
+        gorunum.AppearancePrint.HeaderPanel.Options.UseForeColor = true;
+        gorunum.AppearancePrint.HeaderPanel.Options.UseBackColor = true;
+        gorunum.AppearancePrint.HeaderPanel.Options.UseBorderColor = true;
+        gorunum.AppearancePrint.Lines.BackColor = Cizgi;
+        gorunum.AppearancePrint.Lines.Options.UseBackColor = true;
+
+        foreach (GridColumn sutun in gorunum.Columns)
+        {
+            if (sutun.DisplayFormat.FormatType == FormatType.Numeric)
+            {
+                sutun.AppearanceHeader.TextOptions.HAlignment = HorzAlignment.Far;
+            }
+        }
+    }
+
+    /// <summary>Boş tablonun ortasına ne yapılacağını yazar; CustomDrawEmptyForeground içinden çağrılır.</summary>
+    public static void BosTabloMesaji(CustomDrawEventArgs e, string mesaj)
+    {
+        using StringFormat bicim = new StringFormat();
+        bicim.Alignment = StringAlignment.Center;
+        bicim.LineAlignment = StringAlignment.Center;
+        e.Cache.DrawString(mesaj, Govde, e.Cache.GetSolidBrush(Soluk), e.Bounds, bicim);
+        e.Handled = true;
+    }
+
+    /// <summary>Uygulama adını ve simgeyi taşıyan koyu üst şerit.</summary>
+    public static void UstSerit(PanelControl serit, LabelControl uygulamaAdi)
+    {
+        serit.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+        serit.Appearance.BackColor = Murekkep;
+        serit.Appearance.Options.UseBackColor = true;
+        using (Icon simge = new Icon(Simge, serit.LogicalToDeviceUnits(new Size(32, 32))))
+        {
+            uygulamaAdi.ImageOptions.Image = simge.ToBitmap();
+        }
+        uygulamaAdi.AutoSizeMode = LabelAutoSizeMode.None;
+        uygulamaAdi.ImageAlignToText = ImageAlignToText.LeftCenter;
+        uygulamaAdi.Text = "Boya Otomasyon Sistemi";
+        Etiket(uygulamaAdi, Bolum, Color.White);
     }
 
     private static void SatirBoya(AppearanceObject gorunum)

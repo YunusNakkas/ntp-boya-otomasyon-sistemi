@@ -15,7 +15,6 @@ partial class GecmisForm
 
     private void InitializeComponent()
     {
-        lblBos = new DevExpress.XtraEditors.LabelControl();
         grdHesaplar = new DevExpress.XtraGrid.GridControl();
         gvwHesaplar = new DevExpress.XtraGrid.Views.Grid.GridView();
         grdSatirlar = new DevExpress.XtraGrid.GridControl();
@@ -39,7 +38,7 @@ partial class GecmisForm
         ((System.ComponentModel.ISupportInitialize)gvwSatirlar).BeginInit();
         SuspendLayout();
         //
-        // lblBos
+        // baslik, uyari, ayrinti
         //
         var baslik = new DevExpress.XtraEditors.LabelControl();
         baslik.Text = "Hesap geçmişi";
@@ -47,20 +46,18 @@ partial class GecmisForm
         Tema.Etiket(baslik, Tema.Baslik, Tema.Murekkep);
         var uyari = new DevExpress.XtraEditors.LabelControl();
         uyari.Text = "Örnek formül, gerçek boyada kullanmayın.";
-        uyari.Location = new Point(540, 36);
+        uyari.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+        uyari.Location = new Point(476, 34);
+        uyari.Size = new Size(400, 22);
         uyari.Anchor = AnchorStyles.Top | AnchorStyles.Right;
         Tema.Etiket(uyari, Tema.GovdeKalin, Tema.Uyari);
+        uyari.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
         var ayrinti = new DevExpress.XtraEditors.LabelControl();
         ayrinti.Text = "Karışım bileşenleri";
         ayrinti.Location = new Point(24, 302);
         ayrinti.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
         Tema.Etiket(ayrinti, Tema.Bolum, Tema.Murekkep);
-        Tema.Etiket(lblBos, Tema.Govde, Tema.Soluk);
-        lblBos.Location = new Point(48, 128);
-        lblBos.Name = "lblBos";
-        lblBos.TabIndex = 0;
-        lblBos.Text = "Kayıtlı hesap yok. Ana ekranda bir karışım hesapladığınızda burada görünür.";
-        lblBos.Visible = false;
+
         //
         // grdHesaplar
         //
@@ -80,6 +77,7 @@ partial class GecmisForm
         gvwHesaplar.OptionsBehavior.Editable = false;
         gvwHesaplar.OptionsMenu.EnableColumnMenu = false;
         gvwHesaplar.FocusedRowChanged += gvwHesaplar_FocusedRowChanged;
+        gvwHesaplar.CustomDrawEmptyForeground += gvwHesaplar_CustomDrawEmptyForeground;
         //
         // grdSatirlar
         //
@@ -234,15 +232,12 @@ partial class GecmisForm
         AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
         CancelButton = btnKapat;
         ClientSize = new System.Drawing.Size(900, 596);
-        Tema.Tablo(gvwHesaplar);
-        Tema.Tablo(gvwSatirlar);
         Tema.BirincilDugme(btnAc);
         colUrunNumarasi.AppearanceCell.Font = Tema.Kod;
         colUrunNumarasi.AppearanceCell.Options.UseFont = true;
         Controls.Add(baslik);
         Controls.Add(uyari);
         Controls.Add(ayrinti);
-        Controls.Add(lblBos);
         Controls.Add(grdHesaplar);
         Controls.Add(grdSatirlar);
         Controls.Add(btnPdf);
@@ -263,7 +258,6 @@ partial class GecmisForm
         PerformLayout();
     }
 
-    private DevExpress.XtraEditors.LabelControl lblBos;
     private DevExpress.XtraGrid.GridControl grdHesaplar;
     private DevExpress.XtraGrid.Views.Grid.GridView gvwHesaplar;
     private DevExpress.XtraGrid.GridControl grdSatirlar;

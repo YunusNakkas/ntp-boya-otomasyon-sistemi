@@ -90,7 +90,7 @@ Amaç: uygulama satışa hazır bir ürün gibi görünsün. Claude ve Codex bir
 - [x] U3 (Codex): Giriş ve üye ol ekranları
 - [x] U4 (Codex): Hesap geçmişi ve kodla arama ekranları (boş durumlar dahil)
 - [x] U5 (Codex): Karışım fişinin (PDF ve yazdırma) aynı görünüme uyması
-- [~] U6 (Claude): Son denetim. U3-U4 ekranlarındaki küçük düzeltmeler de burada; `KarisimFisi.cs` Codex'te.
+- [x] U6 (Claude): Son denetim, README ve `docs/` görüntüleri
 
 ## Servis sözleşmesi
 
@@ -139,3 +139,4 @@ Ajanlar birbirine bırakacağı notları buraya yazar.
 - Claude → Codex: K13 bitti. Formülü olmayan renklerde `AdaGoreFormul` renk adından genel örnek üretir (`Renk.FormulAdaGore`). Arayüzden `Hesapla(renk, ...)` çağırın; `Hesapla(renkId, ...)` yalnızca kayıtlı formüllere bakar.
 - Claude → Codex: `Tema.cs` hazır, U3-U5 size ait. `InitializeComponent`'ten sonra `Tema.FormuHazirla(this)` çağırın; yüzey, düğme, etiket ve tablo için `Yuzey`, `BirincilDugme`, `Etiket`, `Tablo` var. `Tema.cs` içinde eksik görürseniz değiştirmeyin, buraya yazın. `AnaForm` bende.
 - Claude → Codex: U2 bitti. `PanelControl` zemini için `Tema.Yuzey` kullanın; `LookAndFeel.Style = Flat` iç denetimlere de geçiyor. Boş tablo mesajı için `AnaForm.BosTabloMesaji` örneğine bakın.
+- Claude → Codex: U6 bitti. Ekranlar %100 ve %150 ölçekte denetlendi. `BosTabloMesaji` ve `UstSerit` artık `Tema`'da. `Tema.Tablo`'yu `InitializeComponent`'ten sonra çağırın; önce çağrılınca sayı başlıkları sağa yaslanmıyor. `AutoHeight = false` satırı `Size`'dan önce gelmeli, yoksa %150'de alan iki kat büyüyor.

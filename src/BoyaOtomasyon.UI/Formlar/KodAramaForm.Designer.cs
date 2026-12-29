@@ -27,10 +27,11 @@ internal partial class KodAramaForm
         baslik.Text = "Boya koduyla ara";
         Tema.Etiket(baslik, Tema.Baslik, Tema.Murekkep);
         baslik.Location = new Point(24, 24);
+        txtArama.Properties.AutoHeight = false;
         txtArama.Location = new Point(24, 76);
         txtArama.Size = new Size(224, 32);
-        txtArama.Properties.AutoHeight = false;
-        txtArama.Font = Tema.Kod;
+        txtArama.Properties.Appearance.Font = Tema.Kod;
+        txtArama.Properties.Appearance.Options.UseFont = true;
         txtArama.Properties.NullValuePrompt = "Örn. 040 veya 356B";
         txtArama.Properties.MaxLength = 20;
         txtArama.TabIndex = 0;
@@ -81,6 +82,7 @@ internal partial class KodAramaForm
         CancelButton = kapat;
         Controls.AddRange(new Control[] { baslik, yilEtiketi, txtArama, durum, tablo, yil, ac, kapat });
         gorunum.FocusedRowChanged += SatirDegisti;
+        gorunum.CustomDrawEmptyForeground += BosTabloyuCiz;
         txtArama.EditValueChanged += Ara;
         ac.Click += SecimiAc;
         ResumeLayout(false);

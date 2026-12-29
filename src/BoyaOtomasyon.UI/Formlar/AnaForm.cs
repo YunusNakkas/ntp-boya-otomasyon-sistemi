@@ -47,13 +47,7 @@ public partial class AnaForm : XtraForm
     private void GorunumuUygula()
     {
         Tema.FormuHazirla(this);
-        pnlUst.Appearance.BackColor = Tema.Murekkep;
-        pnlUst.Appearance.Options.UseBackColor = true;
-        using (Icon simge = new Icon(Tema.Simge, LogicalToDeviceUnits(new Size(32, 32))))
-        {
-            lblUygulama.ImageOptions.Image = simge.ToBitmap();
-        }
-        Tema.Etiket(lblUygulama, Tema.Bolum, Color.White);
+        Tema.UstSerit(pnlUst, lblUygulama);
         Tema.Etiket(lblKarsilama, Tema.Govde, Tema.Cizgi);
         lblKarsilama.Appearance.TextOptions.HAlignment = HorzAlignment.Far;
         Tema.SeritDugmesi(btnKodAra);
@@ -80,7 +74,6 @@ public partial class AnaForm : XtraForm
             sutun.AppearanceCell.Font = Tema.Kod;
             sutun.AppearanceCell.Options.UseFont = true;
         }
-        colGram.AppearanceHeader.TextOptions.HAlignment = HorzAlignment.Far;
     }
 
     /// <summary>Yüksek ölçekli küçük ekranlarda pencere görev çubuğunun altına taşmasın.</summary>
@@ -603,7 +596,7 @@ public partial class AnaForm : XtraForm
         {
             mesaj = "Bu araç ve yıl için kayıtlı renk yok";
         }
-        BosTabloMesaji(e, mesaj);
+        Tema.BosTabloMesaji(e, mesaj);
     }
 
     private void gvwKarisim_CustomDrawEmptyForeground(object? sender, CustomDrawEventArgs e)
@@ -617,16 +610,7 @@ public partial class AnaForm : XtraForm
         {
             mesaj = "Boya markasını ve litreyi seçip Hesapla düğmesine basın";
         }
-        BosTabloMesaji(e, mesaj);
-    }
-
-    private static void BosTabloMesaji(CustomDrawEventArgs e, string mesaj)
-    {
-        using StringFormat bicim = new StringFormat();
-        bicim.Alignment = StringAlignment.Center;
-        bicim.LineAlignment = StringAlignment.Center;
-        e.Cache.DrawString(mesaj, Tema.Govde, e.Cache.GetSolidBrush(Tema.Soluk), e.Bounds, bicim);
-        e.Handled = true;
+        Tema.BosTabloMesaji(e, mesaj);
     }
 
     private void gvwKarisim_CustomUnboundColumnData(object? sender, CustomColumnDataEventArgs e)

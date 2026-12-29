@@ -76,4 +76,14 @@ internal partial class KodAramaForm : XtraForm
         Yil = secilen;
         DialogResult = DialogResult.OK;
     }
+
+    private void BosTabloyuCiz(object? sender, DevExpress.XtraGrid.Views.Base.CustomDrawEventArgs e)
+    {
+        string mesaj = "Bu kod hiçbir araçta bulunamadı";
+        if (string.IsNullOrWhiteSpace(txtArama.Text))
+        {
+            mesaj = "Kodu yazınca uyan araçlar burada listelenir";
+        }
+        Tema.BosTabloMesaji(e, mesaj);
+    }
 }

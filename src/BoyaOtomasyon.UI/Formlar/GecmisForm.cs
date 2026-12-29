@@ -19,13 +19,14 @@ public partial class GecmisForm : XtraForm
         _kullaniciId = kullaniciId;
         InitializeComponent();
         Tema.FormuHazirla(this);
+        Tema.Tablo(gvwHesaplar);
+        Tema.Tablo(gvwSatirlar);
     }
 
     private void GecmisForm_Load(object? sender, EventArgs e)
     {
         List<HesapKaydi> kayitlar = _gecmisServisi.Listele(_kullaniciId);
         grdHesaplar.DataSource = kayitlar;
-        lblBos.Visible = kayitlar.Count == 0;
         grdHesaplar.TabStop = kayitlar.Count > 0;
         SatirlariGoster();
     }
@@ -33,6 +34,11 @@ public partial class GecmisForm : XtraForm
     private void gvwHesaplar_FocusedRowChanged(object? sender, FocusedRowChangedEventArgs e)
     {
         SatirlariGoster();
+    }
+
+    private void gvwHesaplar_CustomDrawEmptyForeground(object? sender, DevExpress.XtraGrid.Views.Base.CustomDrawEventArgs e)
+    {
+        Tema.BosTabloMesaji(e, "Kayıtlı hesap yok. Ana ekranda bir karışım hesapladığınızda burada görünür.");
     }
 
     private void SatirlariGoster()
