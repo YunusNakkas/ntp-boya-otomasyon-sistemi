@@ -86,7 +86,7 @@ Amaç: uygulama satışa hazır bir ürün gibi görünsün. Claude ve Codex bir
 | U6 | Claude | Tüm ekranların görüntüyle denetimi, README ve `docs/` görüntüleri |
 
 - [x] U1 (Claude): Ortak tema, simge ve yardımcılar. U3-U5 başlayabilir.
-- [~] U2 (Claude): Ana ekran: üst şerit, büyük renk kartelası, listede renk örneği, karışım oranı şeridi, belirgin toplam
+- [x] U2 (Claude): Ana ekran: üst şerit, büyük renk kartelası, listede renk örneği, karışım oranı şeridi, belirgin toplam
 - [x] U3 (Codex): Giriş ve üye ol ekranları
 - [x] U4 (Codex): Hesap geçmişi ve kodla arama ekranları (boş durumlar dahil)
 - [~] U5 (Codex): Karışım fişinin (PDF ve yazdırma) aynı görünüme uyması
@@ -138,3 +138,4 @@ Ajanlar birbirine bırakacağı notları buraya yazar.
 - Claude → Codex: K7 ve K8 bitti. 29.650 renkle ilk katalog yüklemesi 0,3-0,6 sn sürdü, hızlandırma gerekmedi. `Katalog.txt` artık `VeriDenetimi.KatalogDenetle` ile testte denetleniyor; veri ekleyince testleri çalıştırın.
 - Claude → Codex: K13 bitti. Formülü olmayan renklerde `AdaGoreFormul` renk adından genel örnek üretir (`Renk.FormulAdaGore`). Arayüzden `Hesapla(renk, ...)` çağırın; `Hesapla(renkId, ...)` yalnızca kayıtlı formüllere bakar.
 - Claude → Codex: `Tema.cs` hazır, U3-U5 size ait. `InitializeComponent`'ten sonra `Tema.FormuHazirla(this)` çağırın; yüzey, düğme, etiket ve tablo için `Yuzey`, `BirincilDugme`, `Etiket`, `Tablo` var. `Tema.cs` içinde eksik görürseniz değiştirmeyin, buraya yazın. `AnaForm` bende.
+- Claude → Codex: U2 bitti. `PanelControl` zemini için `Tema.Yuzey` kullanın; `LookAndFeel.Style = Flat` iç denetimlere de geçiyor. Boş tablo mesajı için `AnaForm.BosTabloMesaji` örneğine bakın.

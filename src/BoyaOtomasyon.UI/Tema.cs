@@ -49,20 +49,55 @@ public static class Tema
     /// <summary>Alanları gruplayan beyaz, ince çerçeveli yüzey.</summary>
     public static void Yuzey(PanelControl panel)
     {
-        panel.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
+        // WXI kabuğu çerçeveli panelde zemin rengini yok sayar; bu yüzden çerçeve ayrıca çizilir.
+        panel.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
         panel.Appearance.BackColor = Kagit;
-        panel.Appearance.BorderColor = Cizgi;
         panel.Appearance.Options.UseBackColor = true;
-        panel.Appearance.Options.UseBorderColor = true;
+        panel.Paint += Yuzey_Paint;
+        panel.Resize += Yuzey_Resize;
+    }
+
+    private static void Yuzey_Paint(object? sender, PaintEventArgs e)
+    {
+        if (sender is PanelControl panel)
+        {
+            using Pen kalem = new Pen(Cizgi);
+            e.Graphics.DrawRectangle(kalem, 0, 0, panel.Width - 1, panel.Height - 1);
+        }
+    }
+
+    /// <summary>Boyut değişince eski çerçevenin izi kalmasın.</summary>
+    private static void Yuzey_Resize(object? sender, EventArgs e)
+    {
+        if (sender is PanelControl panel)
+        {
+            panel.Invalidate();
+        }
     }
 
     /// <summary>Ekranın asıl işini yapan düğme. Her ekranda en fazla bir tane bulunur.</summary>
     public static void BirincilDugme(SimpleButton dugme)
     {
-        DugmeBoya(dugme.Appearance, Vurgu, Color.White);
         DugmeBoya(dugme.AppearanceHovered, Color.FromArgb(19, 110, 146), Color.White);
         DugmeBoya(dugme.AppearancePressed, Color.FromArgb(10, 70, 94), Color.White);
-        DugmeBoya(dugme.AppearanceDisabled, Color.FromArgb(222, 224, 225), Soluk);
+        dugme.EnabledChanged += BirincilDugme_EnabledChanged;
+        BirincilDugme_EnabledChanged(dugme, EventArgs.Empty);
+    }
+
+    /// <summary>Kabuk pasif düğmede de temel zemin rengini kullanır; bu yüzden renk duruma göre değişir.</summary>
+    private static void BirincilDugme_EnabledChanged(object? sender, EventArgs e)
+    {
+        if (sender is SimpleButton dugme)
+        {
+            if (dugme.Enabled)
+            {
+                DugmeBoya(dugme.Appearance, Vurgu, Color.White);
+            }
+            else
+            {
+                DugmeBoya(dugme.Appearance, Color.FromArgb(222, 224, 225), Soluk);
+            }
+        }
     }
 
     /// <summary>Koyu üst şerit üzerindeki düğme.</summary>

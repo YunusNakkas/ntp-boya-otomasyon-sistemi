@@ -2,9 +2,11 @@ using System.Data.Common;
 using BoyaOtomasyon.Core.Modeller;
 using BoyaOtomasyon.Core.Servisler;
 using BoyaOtomasyon.Core.Veri;
+using DevExpress.Utils;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraGrid;
+using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 
@@ -29,6 +31,7 @@ public partial class AnaForm : XtraForm
     private bool _tabloGuncelleniyor;
     private bool _onerilerYukleniyor;
     private bool _onerideGeziliyor;
+    private decimal _toplamGram;
 
     public AnaForm(Veritabani veritabani, Kullanici kullanici)
     {
@@ -37,11 +40,64 @@ public partial class AnaForm : XtraForm
         _gecmisServisi = new GecmisServisi(veritabani);
         _kullaniciId = kullanici.Id;
         InitializeComponent();
-        lblKarsilama.Text = "Hoş geldiniz, " + kullanici.AdSoyad;
+        lblKarsilama.Text = kullanici.AdSoyad;
+        GorunumuUygula();
+    }
+
+    private void GorunumuUygula()
+    {
+        Tema.FormuHazirla(this);
+        pnlUst.Appearance.BackColor = Tema.Murekkep;
+        pnlUst.Appearance.Options.UseBackColor = true;
+        using (Icon simge = new Icon(Tema.Simge, LogicalToDeviceUnits(new Size(32, 32))))
+        {
+            lblUygulama.ImageOptions.Image = simge.ToBitmap();
+        }
+        Tema.Etiket(lblUygulama, Tema.Bolum, Color.White);
+        Tema.Etiket(lblKarsilama, Tema.Govde, Tema.Cizgi);
+        lblKarsilama.Appearance.TextOptions.HAlignment = HorzAlignment.Far;
+        Tema.SeritDugmesi(btnKodAra);
+        Tema.SeritDugmesi(btnGecmis);
+
+        Tema.Yuzey(pnlArac);
+        Tema.Yuzey(pnlRenk);
+        Tema.Yuzey(pnlKarisim);
+        foreach (LabelControl etiket in new[] { lblMarka, lblModel, lblYil, lblKod, lblBoyaMarkasi, lblLitre, lblAracDurum })
+        {
+            Tema.Etiket(etiket, Tema.Govde, Tema.Soluk);
+        }
+        Tema.Etiket(lblRenkBaslik, Tema.Bolum, Tema.Murekkep);
+        Tema.Etiket(lblToplam, Tema.Govde, Tema.Murekkep);
+        Tema.Etiket(lblToplamGram, Tema.Baslik, Tema.Murekkep);
+        lblToplamGram.Appearance.TextOptions.HAlignment = HorzAlignment.Far;
+        Tema.Etiket(lblOrnekUyari, Tema.GovdeKalin, Tema.Uyari);
+        Tema.BirincilDugme(btnHesapla);
+
+        Tema.Tablo(gvwRenkler);
+        Tema.Tablo(gvwKarisim);
+        foreach (GridColumn sutun in new[] { colRenkKod, colUrunNumarasi, colGram })
+        {
+            sutun.AppearanceCell.Font = Tema.Kod;
+            sutun.AppearanceCell.Options.UseFont = true;
+        }
+        colGram.AppearanceHeader.TextOptions.HAlignment = HorzAlignment.Far;
+    }
+
+    /// <summary>Yüksek ölçekli küçük ekranlarda pencere görev çubuğunun altına taşmasın.</summary>
+    private void EkranaSigdir()
+    {
+        Rectangle alan = Screen.FromControl(this).WorkingArea;
+        if (Width > alan.Width || Height > alan.Height)
+        {
+            MinimumSize = new Size(Math.Min(MinimumSize.Width, alan.Width), Math.Min(MinimumSize.Height, alan.Height));
+            Size = new Size(Math.Min(Width, alan.Width), Math.Min(Height, alan.Height));
+            Location = new Point(alan.Left + (alan.Width - Width) / 2, alan.Top + (alan.Height - Height) / 2);
+        }
     }
 
     private void AnaForm_Load(object? sender, EventArgs e)
     {
+        EkranaSigdir();
         _markalar = _aracServisi.MarkalariGetir();
         List<string> oneriler = new List<string>();
         foreach (Marka marka in _markalar)
@@ -313,39 +369,50 @@ public partial class AnaForm : XtraForm
 
         if (_secilenRenk != null)
         {
+            Color? onizleme = null;
             if (_secilenRenk.HexRenk.Length > 0)
             {
-                pnlOnizleme.BackColor = ColorTranslator.FromHtml(_secilenRenk.HexRenk);
+                onizleme = ColorTranslator.FromHtml(_secilenRenk.HexRenk);
             }
-            lblRenkAdi.ToolTip = _secilenRenk.Ad + Environment.NewLine + _secilenRenk.Kaynak;
-            lblRenkAdi.Text = _secilenRenk.Ad;
+            kartela.Goster(onizleme, _secilenRenk.Kod, _secilenRenk.Ad, KisaKaynak(_secilenRenk.Kaynak));
         }
         else if (txtKod.Text.Trim().Length > 0)
         {
-            lblRenkAdi.Text = "Kod listede bulunamadı";
+            kartela.Bos("Kod listede bulunamadı");
         }
         else if (_renkler.Count > 0)
         {
-            lblRenkAdi.Text = "Listeden seçin veya kod yazın";
+            kartela.Bos("Listeden bir renk seçin veya kodu yazın");
         }
         else if (AracEksigi().Length == 0)
         {
-            lblRenkAdi.Text = "Eşleşme bulunamadı";
+            kartela.Bos("Bu araç ve yıl için kayıtlı renk yok");
         }
         else
         {
-            lblRenkAdi.Text = "Önce aracı yazın";
+            kartela.Bos("Önce aracın marka, model ve yılını yazın");
         }
-        if (_secilenRenk == null)
-        {
-            lblRenkAdi.ToolTip = "";
-        }
-        pnlOnizleme.Visible = _secilenRenk?.HexRenk.Length > 0;
+        ToolTipController.DefaultController.SetToolTip(kartela, _secilenRenk?.Kaynak ?? "");
         btnHesapla.Enabled = _secilenRenk?.OrnekFormulVar == true;
-        grpKarisim.Text = _secilenRenk?.FormulAdaGore == true
-            ? "3. Renk adına göre genel örnek · Gerçek boyada kullanmayın"
-            : "3. Örnek karışım · Gerçek boyada kullanmayın";
+        lblOrnekUyari.Text = _secilenRenk?.FormulAdaGore == true
+            ? "Renk adına göre genel örnek. Gerçek boyada kullanmayın."
+            : "Örnek formül. Gerçek boyada kullanmayın.";
         SonucuTemizle();
+    }
+
+    /// <summary>Kaynak bir adresse yalnızca site adını verir; tamamı ipucunda görünür.</summary>
+    private static string KisaKaynak(string kaynak)
+    {
+        if (Uri.TryCreate(kaynak, UriKind.Absolute, out Uri? adres) && adres.Host.Length > 0)
+        {
+            string site = adres.Host;
+            if (site.StartsWith("www."))
+            {
+                site = site.Substring(4);
+            }
+            return "Kaynak: " + site;
+        }
+        return kaynak;
     }
 
     private void Karisim_EditValueChanged(object? sender, EventArgs e)
@@ -370,8 +437,9 @@ public partial class AnaForm : XtraForm
     private void SonucuTemizle()
     {
         grdKarisim.DataSource = null;
-        lblToplam.Text = _secilenRenk != null && !_secilenRenk.OrnekFormulVar
-            ? "Kod bulundu. Karışım formülü kayıtlı değil." : "";
+        _toplamGram = 0;
+        lblToplamGram.Text = "";
+        lblToplam.Text = "";
     }
 
     private void btnHesapla_Click(object? sender, EventArgs e)
@@ -423,9 +491,10 @@ public partial class AnaForm : XtraForm
 
         // Girdiler değişince sonuç temizlenir; tablo doluysa bu hesap zaten kaydedilmiştir.
         bool yeniHesap = grdKarisim.DataSource == null;
+        _toplamGram = toplam;
         grdKarisim.DataSource = satirlar;
-        lblToplam.Text = _secilenRenk.Kod + " - " + litre.ToString("0.##") + " litre için toplam: "
-            + toplam.ToString("N1") + " g";
+        lblToplam.Text = _secilenRenk.Kod + " kodundan " + litre.ToString("0.##") + " litre için toplam";
+        lblToplamGram.Text = toplam.ToString("N1") + " g";
         if (yeniHesap)
         {
             GecmiseKaydet(_secilenRenk, boyaMarkasi, litre, satirlar);
@@ -499,6 +568,100 @@ public partial class AnaForm : XtraForm
         }
         spnLitre.Value = kayit.Litre;
     }
+
+    private void gvwRenkler_CustomDrawCell(object? sender, RowCellCustomDrawEventArgs e)
+    {
+        if (e.Column != colOnizleme)
+        {
+            return;
+        }
+        e.Appearance.FillRectangle(e.Cache, e.Bounds);
+        int kenar = LogicalToDeviceUnits(20);
+        Rectangle kutu = new Rectangle(e.Bounds.X + (e.Bounds.Width - kenar) / 2,
+            e.Bounds.Y + (e.Bounds.Height - kenar) / 2, kenar, kenar);
+        string hex = e.CellValue as string ?? "";
+        if (hex.Length > 0)
+        {
+            e.Cache.FillRectangle(ColorTranslator.FromHtml(hex), kutu);
+        }
+        else
+        {
+            e.Cache.DrawLine(new Point(kutu.Left, kutu.Bottom), new Point(kutu.Right, kutu.Top), Tema.Cizgi, 1);
+        }
+        e.Cache.DrawRectangle(kutu, Tema.Cizgi, 1);
+        e.Handled = true;
+    }
+
+    private void gvwRenkler_CustomDrawEmptyForeground(object? sender, CustomDrawEventArgs e)
+    {
+        string mesaj = "Araç seçilince renkler burada listelenir";
+        if (_renkler.Count > 0)
+        {
+            mesaj = "Aramayla eşleşen renk yok";
+        }
+        else if (AracEksigi().Length == 0)
+        {
+            mesaj = "Bu araç ve yıl için kayıtlı renk yok";
+        }
+        BosTabloMesaji(e, mesaj);
+    }
+
+    private void gvwKarisim_CustomDrawEmptyForeground(object? sender, CustomDrawEventArgs e)
+    {
+        string mesaj = "Renk seçilince karışım burada hesaplanır";
+        if (_secilenRenk != null && !_secilenRenk.OrnekFormulVar)
+        {
+            mesaj = "Bu kod için karışım formülü kayıtlı değil";
+        }
+        else if (_secilenRenk != null)
+        {
+            mesaj = "Boya markasını ve litreyi seçip Hesapla düğmesine basın";
+        }
+        BosTabloMesaji(e, mesaj);
+    }
+
+    private static void BosTabloMesaji(CustomDrawEventArgs e, string mesaj)
+    {
+        using StringFormat bicim = new StringFormat();
+        bicim.Alignment = StringAlignment.Center;
+        bicim.LineAlignment = StringAlignment.Center;
+        e.Cache.DrawString(mesaj, Tema.Govde, e.Cache.GetSolidBrush(Tema.Soluk), e.Bounds, bicim);
+        e.Handled = true;
+    }
+
+    private void gvwKarisim_CustomUnboundColumnData(object? sender, CustomColumnDataEventArgs e)
+    {
+        if (e.IsGetData && e.Column == colOran && e.Row is KarisimSatiri satir && _toplamGram > 0)
+        {
+            e.Value = satir.Gram / _toplamGram;
+        }
+    }
+
+    /// <summary>Oranı çubuk ve yüzde olarak çizer.</summary>
+    private void gvwKarisim_CustomDrawCell(object? sender, RowCellCustomDrawEventArgs e)
+    {
+        if (e.Column != colOran || e.CellValue is not decimal oran)
+        {
+            return;
+        }
+        e.Appearance.FillRectangle(e.Cache, e.Bounds);
+        int bosluk = LogicalToDeviceUnits(8);
+        int metinEni = LogicalToDeviceUnits(56);
+        int kalinlik = LogicalToDeviceUnits(8);
+        Rectangle yol = new Rectangle(e.Bounds.X + bosluk, e.Bounds.Y + (e.Bounds.Height - kalinlik) / 2,
+            Math.Max(0, e.Bounds.Width - metinEni - 2 * bosluk), kalinlik);
+        e.Cache.FillRectangle(Tema.Zemin, yol);
+        yol.Width = Math.Max(1, (int)(yol.Width * oran));
+        e.Cache.FillRectangle(Tema.Soluk, yol);
+
+        using StringFormat bicim = new StringFormat();
+        bicim.Alignment = StringAlignment.Far;
+        bicim.LineAlignment = StringAlignment.Center;
+        Rectangle metin = new Rectangle(e.Bounds.Right - metinEni - bosluk, e.Bounds.Y, metinEni, e.Bounds.Height);
+        e.Cache.DrawString("%" + (oran * 100).ToString("0.0"), Tema.Govde, e.Cache.GetSolidBrush(Tema.Murekkep), metin, bicim);
+        e.Handled = true;
+    }
+
     private void Uyar(string mesaj)
     {
         XtraMessageBox.Show(this, mesaj, "Eksik bilgi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
