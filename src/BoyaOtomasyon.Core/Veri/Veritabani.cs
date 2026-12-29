@@ -111,7 +111,46 @@ CREATE TABLE IF NOT EXISTS TarifSatirlari (
     UrunNumarasi TEXT NOT NULL,
     LitreBasinaGram TEXT NOT NULL,
     PRIMARY KEY (TarifId, UrunNumarasi)
-);";
+);
+CREATE TABLE IF NOT EXISTS Stoklar (
+    BoyaMarkasi TEXT NOT NULL,
+    UrunNumarasi TEXT NOT NULL,
+    Gram TEXT NOT NULL,
+    KiloFiyati TEXT NOT NULL,
+    UyariGram TEXT NOT NULL,
+    PRIMARY KEY (BoyaMarkasi, UrunNumarasi)
+);
+CREATE TABLE IF NOT EXISTS Ayarlar (
+    Ad TEXT PRIMARY KEY,
+    Deger TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS Musteriler (
+    Id INTEGER PRIMARY KEY,
+    AdSoyad TEXT NOT NULL,
+    Telefon TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS MusteriAraclari (
+    Id INTEGER PRIMARY KEY,
+    MusteriId INTEGER NOT NULL REFERENCES Musteriler(Id) ON DELETE CASCADE,
+    Plaka TEXT NOT NULL UNIQUE,
+    Marka TEXT NOT NULL,
+    Model TEXT NOT NULL,
+    Yil INTEGER NOT NULL,
+    RenkKodu TEXT NOT NULL,
+    Aciklama TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS Satislar (
+    Id INTEGER PRIMARY KEY,
+    HesapId INTEGER NOT NULL REFERENCES Hesaplar(Id),
+    AracId INTEGER REFERENCES MusteriAraclari(Id) ON DELETE SET NULL,
+    Tarih TEXT NOT NULL,
+    Maliyet TEXT NOT NULL,
+    KdvOrani TEXT NOT NULL,
+    Fiyat TEXT NOT NULL,
+    StokDustu INTEGER NOT NULL,
+    Iptal INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS SatislarTarih ON Satislar (Tarih);";
 
     private const string KatalogSilme = @"
 DROP TABLE IF EXISTS ModelRenkleri;

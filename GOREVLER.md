@@ -161,6 +161,54 @@ Kullanıcının isteği: tarifi olmayan boyaların doldurulabilenleri doldurulsu
 
 **Kod ile çözülemeyenler (satıştan önce kullanıcının yapması gerekir):** DevExpress lisansı, üreticiden gerçek formül verisi veya bayinin kendi tarifleri, renk kataloğu kaynaklarının ticari kullanım izni, KVKK aydınlatma metni.
 
+## Stok, satış ve müşteri (2026-12-29, kullanıcı isteği)
+
+Kullanıcının isteği: stok takibi, maliyet ve satış, plaka ve müşteri kaydı. Akla gelen ek işler de görev olarak eklenip yapılır.
+
+**Akış:** karışım hesaplanır → **Satışı kaydet** → plaka seçilir (isteğe bağlı) → maliyet, kâr ve KDV ile fiyat çıkar → kaydedilince gramlar stoktan düşer. Yalnızca **Hesapla** demek stoku değiştirmez.
+
+**Kurallar:** Stok, müşteri ve satışlar bu bilgisayardaki bütün kullanıcılar için ortaktır. Örnek formülle yapılan satışta uyarı görünür kalır. Müşteri silinince aracı da silinir, satış kaydı kişisel bilgi olmadan kalır. Tablolar `Veritabani.cs` içinde hazırdır, değiştirmeyin.
+
+| Görev | Sorumlu | Dosyalar | Bekler |
+|---|---|---|---|
+| V1 | Claude | `Modeller/{Stok,Musteri,Satis}.cs`, `Veritabani.cs`, sözleşme | - |
+| V2 | Claude | `StokServisi.cs`, `SatisServisi.cs`, `StokTestleri.cs`, `SatisTestleri.cs` | V1 |
+| V3 | Codex | yeni `MusteriServisi.cs`, `MusteriTestleri.cs`, `MusterilerForm.*` | V1 |
+| V4 | Claude | yeni `StokForm.*`, `SatisForm.*`, `AnaForm.*` | V2, V3 |
+| V5 | Codex | yeni `SatislarForm.*` | V2 |
+| V6 | Codex | yeni `OtomatikYedek.cs` (UI), `Program.cs` | - |
+| V7 | Claude | Son denetim, README, `docs/`, `.exe` paketi | V1-V6 |
+
+- [x] V1 (Claude): Tablolar, modeller ve sözleşme
+- [~] V2 (Claude): Stok, maliyet ve satış servisleri
+- [ ] V3 (Codex): Müşteri ve plaka
+  - Plaka büyük harfe çevrilir, boşluk ve tire atılır (`34 abc 12` → `34ABC12`); aynı plaka iki kez kaydedilemez. Yabancı plakalar da olabilir, yalnızca harf ve rakam şartı aranır (2-15 karakter).
+  - `MusterilerForm(MusteriServisi musteriler, SatisServisi satislar)`: plaka, ad veya telefonla arama; ekle, düzenle, sil (onaylı); seçili aracın eski satışları (`SatisServisi.AracSatislari`). **Ana ekranda aç** seçimi `SecilenArac` ile döner, formu ana ekrana Claude bağlar. V2 gelene kadar servisi ve testleri yapın.
+  - Testler: plaka düzeni, yinelenen plaka, arama, silince aracın da silinmesi ve satışın kalması.
+- [ ] V4 (Claude): Stok ve satış ekranları, ana ekrandaki düğmeler
+- [ ] V5 (Codex): `SatislarForm(SatisServisi servis)`
+  - Tarih aralığı (varsayılan bu ay), satış listesi, altta satış, maliyet ve kâr toplamı (iptaller hariç). Kâr KDV hariç hesaplanır: `Satis.Kar`.
+  - **Satışı iptal et** onay ister ve `SatisServisi.IptalEt` çağırır (stok geri eklenir). **Excel'e aktar** listeyi `.xlsx` kaydeder.
+- [ ] V6 (Codex): Günlük otomatik yedek
+  - Açılışta, `Hazirla()`'dan **önce**, o gün yedek yoksa `%LOCALAPPDATA%\BoyaOtomasyon\yedekler\otomatik-yyyyMMdd.db` yazılır. `YedekServisi.Yedekle` kullanılır. Yalnızca `otomatik-` ile başlayan son 7 dosya tutulur. Hata açılışı engellemez.
+- [ ] V7 (Claude): Son denetim ve paket
+
+**Sözleşme (V1):** modeller `Modeller/` içinde hazır. `Satis.Plaka` ve `Satis.Musteri` araç silinmişse boş gelir.
+
+| Servis | Metot | Dönen |
+|---|---|---|
+| `MusteriServisi` | `Ara(metin)` (boşsa hepsi) | `List<MusteriAraci>` |
+| `MusteriServisi` | `Kaydet(arac)` (`Id` 0 ise ekler, `Id` alanını doldurur) | `IslemSonucu` |
+| `MusteriServisi` | `Sil(aracId)` (başka aracı kalmayan müşteri de silinir) | `bool` |
+| `MusteriServisi` | `PlakaDuzenle(plaka)` (static) | `string` |
+| `StokServisi` | `Listele(boyaMarkasi)` | `List<StokKalemi>` |
+| `StokServisi` | `Kaydet(kalemler)` | `IslemSonucu` |
+| `StokServisi` | `MaliyetHesapla(boyaMarkasi, satirlar)` | `MaliyetSonucu` |
+| `SatisServisi` | `Kaydet(satis, satirlar)` | `IslemSonucu` |
+| `SatisServisi` | `Listele(ilkGun, sonGun)` (günler dahil) | `List<Satis>` |
+| `SatisServisi` | `AracSatislari(aracId)` | `List<Satis>` |
+| `SatisServisi` | `IptalEt(satisId)` | `IslemSonucu` |
+
 ## Servis sözleşmesi
 
 UI yalnızca bu servisleri çağırır, SQL yazmaz.
