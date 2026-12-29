@@ -6,7 +6,7 @@ Windows için geliştirilen bu uygulama, seçtiğiniz araç ve boya koduna göre
 
 ## Boya kodu sorgulama
 
-Araç seçmeden aramak için ana ekranda **Boya koduyla ara** düğmesine basın. Kodu baştaki sıfırlarla birlikte tam yazın. Örneğin **356B** için **Fiat Doblo** satırını ve **2020** yılını seçin. **Seçimi aç** ile bilgileri ana ekrana aktarın.
+Araç seçmeden aramak için ana ekranda **Kodla ara** düğmesine basın. Kodu baştaki sıfırlarla birlikte tam yazın. Örneğin **356B** için **Fiat Doblo** satırını ve **2020** yılını seçin. **Seçimi aç** ile bilgileri ana ekrana aktarın.
 
 Katalogda 32 marka ve 611 model var. 597 modelde toplam 7.574 farklı kod metni aranabilir. Model ve yıl kapsamı kaynağa göre değişir. İlk açılışta uygulama kataloğu yeniler ve kullanıcı hesaplarını korur.
 
@@ -59,9 +59,20 @@ Elinizde gerçek bir tarif varsa **Tarifimi gir** ile boya koduna 1 litrelik gra
 
 ![Kendi tarifini girme ekranı](docs/tarif.png)
 
+## Stok, müşteri ve satış
+
+1. **Stok** ekranında her boyanın elinizdeki gramını, KDV hariç kilo fiyatını ve uyarı sınırını yazın. Yeni aldığınız boyayı **Gelen (g)** sütununa yazınca stoka eklenir. Azalan boya kırmızı görünür ve üst şeritteki düğmede sayısı yazar: `Stok (2)`.
+2. **Müşteriler** ekranında müşteriyi plakası, telefonu ve araç rengiyle kaydedin. **Ana ekranda aç** aracı ve boya kodunu ana ekrana taşır.
+3. Karışımı hesaplayıp **Satışı kaydet** düğmesine basın. Maliyet stok fiyatlarından gelir; kâr ve KDV oranıyla fiyat önerilir, fiyatı elle de değiştirebilirsiniz. Boyalar yalnızca satış kaydedilince stoktan düşer.
+4. **Satışlar** ekranı seçilen tarihler için satış, maliyet ve kârı gösterir. İptal edilen satışın boyaları stoka geri eklenir.
+
+![Satış kaydetme ekranı](docs/satis.png)
+
+Stok, müşteri ve satışlar bu bilgisayardaki bütün kullanıcılar için ortaktır. KDV oranını ve yasal faturayı kendiniz doğrulayın; bu ekran fatura kesmez.
+
 ## Hesap geçmişi ve karışım fişi
 
-Her yeni hesap, oturum açan kullanıcının geçmişine kaydedilir. Sağ üstteki **Hesap geçmişi** ile eski hesapları görebilir, birini **Ana ekranda aç** ile yeniden açabilir, **PDF kaydet** veya **Yazdır** ile fişini alabilirsiniz.
+Her yeni hesap, oturum açan kullanıcının geçmişine kaydedilir. Sağ üstteki **Geçmiş** ile eski hesapları görebilir, birini **Ana ekranda aç** ile yeniden açabilir, **PDF kaydet** veya **Yazdır** ile fişini alabilirsiniz.
 
 ## Profil
 
@@ -71,7 +82,7 @@ Sağ üstteki **Profilim** ile görev, telefon ve e-posta gibi kişisel bilgiler
 
 ## Yedekleme ve destek
 
-**Profilim** ekranındaki **Yedekle** bütün kullanıcıları, geçmişi ve tarifleri tek dosyaya yazar. **Geri yükle** seçilen yedeği denetler, mevcut verilerin yedeğini alır ve uygulamayı yeniden başlatır. Yedek dosyası kişisel bilgi içerir; güvenli yerde saklayın.
+**Profilim** ekranındaki **Yedekle** bütün kullanıcıları, geçmişi ve tarifleri tek dosyaya yazar. **Geri yükle** seçilen yedeği denetler, mevcut verilerin yedeğini alır ve uygulamayı yeniden başlatır. Uygulama ayrıca her gün ilk açılışta `%LOCALAPPDATA%\BoyaOtomasyon\yedekler` klasörüne otomatik yedek alır ve son 7 yedeği tutar. Yedekler kişisel bilgi içerir; güvenli yerde saklayın. Sildiğiniz bir müşteri eski yedeklerde kalmaya devam eder.
 
 Beklenmeyen hatalar `%LOCALAPPDATA%\BoyaOtomasyon\hata.log` dosyasına kişisel bilgi olmadan yazılır. **Hakkında** ekranında sürüm numarası ve veri klasörünü açan düğme vardır.
 
@@ -81,4 +92,4 @@ Beklenmeyen hatalar `%LOCALAPPDATA%\BoyaOtomasyon\hata.log` dosyasına kişisel 
 dotnet test tests/BoyaOtomasyon.Tests
 ```
 
-Servis testleri geçici SQLite dosyalarıyla çalışır. Üyelik, giriş, araç ve renk filtreleme, formüller, kendi tarifleriniz, yedekleme ve geçersiz miktarlar sınanır.
+Servis testleri geçici SQLite dosyalarıyla çalışır. Üyelik, giriş, araç ve renk filtreleme, formüller, kendi tarifleriniz, stok, satış, müşteri, yedekleme ve geçersiz miktarlar sınanır.

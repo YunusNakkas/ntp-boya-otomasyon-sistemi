@@ -23,6 +23,9 @@ public partial class AnaForm : XtraForm
     private readonly KullaniciServisi _kullaniciServisi;
     private readonly ProfilServisi _profilServisi;
     private readonly TarifServisi _tarifServisi;
+    private readonly StokServisi _stokServisi;
+    private readonly SatisServisi _satisServisi;
+    private readonly MusteriServisi _musteriServisi;
     private readonly int _kullaniciId;
 
     private List<Marka> _markalar = new List<Marka>();
@@ -31,6 +34,8 @@ public partial class AnaForm : XtraForm
     private Marka? _marka;
     private Renk? _secilenRenk;
     private Tarif? _tarif;
+    private HesapKaydi? _sonHesap;
+    private MusteriAraci? _musteriAraci;
     private Profil _profil = new Profil();
 
     // Kod, tabloyu değiştirirken tablonun olayı kod alanını geri değiştirmesin diye kullanılır.
@@ -46,6 +51,9 @@ public partial class AnaForm : XtraForm
         _gecmisServisi = new GecmisServisi(veritabani);
         _kullaniciId = kullanici.Id;
         _tarifServisi = new TarifServisi(veritabani);
+        _stokServisi = new StokServisi(veritabani);
+        _satisServisi = new SatisServisi(veritabani);
+        _musteriServisi = new MusteriServisi(veritabani);
         InitializeComponent();
         _kullaniciServisi = new KullaniciServisi(veritabani);
         _profilServisi = new ProfilServisi(veritabani);
@@ -64,6 +72,9 @@ public partial class AnaForm : XtraForm
         Tema.SeritDugmesi(btnProfil);
         Tema.SeritDugmesi(btnKodAra);
         Tema.SeritDugmesi(btnGecmis);
+        Tema.SeritDugmesi(btnMusteriler);
+        Tema.SeritDugmesi(btnStok);
+        Tema.SeritDugmesi(btnSatislar);
 
         Tema.Yuzey(pnlArac);
         Tema.Yuzey(pnlRenk);
@@ -116,6 +127,7 @@ public partial class AnaForm : XtraForm
             cmbBoyaMarkasi.Properties.Items.Add(boyaMarkasi);
         }
         cmbBoyaMarkasi.SelectedIndex = 0;
+        StokUyarisiniYenile();
 
         RenkleriYenile();
     }
@@ -503,6 +515,9 @@ public partial class AnaForm : XtraForm
     private void SonucuTemizle()
     {
         grdKarisim.DataSource = null;
+        _sonHesap = null;
+        btnSatis.Enabled = false;
+        btnSatis.Text = "Satışı kaydet";
         _toplamGram = 0;
         lblToplamGram.Text = "";
         lblToplam.Text = "";
@@ -588,11 +603,83 @@ public partial class AnaForm : XtraForm
         try
         {
             _gecmisServisi.Kaydet(_kullaniciId, kayit, satirlar);
+            _sonHesap = kayit;
+            btnSatis.Enabled = true;
         }
         catch (DbException hata)
         {
             XtraMessageBox.Show(this, "Hesap yapıldı ama geçmişe kaydedilemedi.\n" + hata.Message, "Geçmiş",
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+    }
+
+    private void btnSatis_Click(object? sender, EventArgs e)
+    {
+        if (_sonHesap == null || grdKarisim.DataSource is not List<KarisimSatiri> satirlar)
+        {
+            return;
+        }
+        // Müşteri seçildikten sonra başka araca geçildiyse yanlış plakaya satış önerilmesin.
+        int? aracId = null;
+        if (_musteriAraci != null && _musteriAraci.Marka == _sonHesap.Marka
+            && (_sonHesap.Model.Length == 0 || _musteriAraci.Model == _sonHesap.Model))
+        {
+            aracId = _musteriAraci.Id;
+        }
+        using SatisForm form = new SatisForm(_satisServisi, _stokServisi, _musteriServisi, _sonHesap, satirlar, aracId);
+        if (form.ShowDialog(this) == DialogResult.OK)
+        {
+            btnSatis.Enabled = false;
+            btnSatis.Text = "Kaydedildi";
+            StokUyarisiniYenile();
+        }
+    }
+
+    /// <summary>Stok düğmesinde uyarı sınırının altına inen boya sayısını gösterir.</summary>
+    private void StokUyarisiniYenile()
+    {
+        int azalan = 0;
+        foreach (object secenek in cmbBoyaMarkasi.Properties.Items)
+        {
+            foreach (StokKalemi kalem in _stokServisi.Listele(secenek.ToString() ?? ""))
+            {
+                azalan += kalem.Azaldi ? 1 : 0;
+            }
+        }
+        btnStok.Text = azalan > 0 ? "Stok (" + azalan + ")" : "Stok";
+        btnStok.ToolTip = azalan > 0 ? azalan + " boya uyarı sınırının altında" : "";
+    }
+
+    private void btnStok_Click(object? sender, EventArgs e)
+    {
+        List<string> markalar = new List<string>();
+        foreach (object secenek in cmbBoyaMarkasi.Properties.Items)
+        {
+            markalar.Add(secenek.ToString() ?? "");
+        }
+        using StokForm form = new StokForm(_stokServisi, markalar, cmbBoyaMarkasi.Text);
+        form.ShowDialog(this);
+        StokUyarisiniYenile();
+    }
+
+    private void btnSatislar_Click(object? sender, EventArgs e)
+    {
+        using SatislarForm form = new SatislarForm(_satisServisi);
+        form.ShowDialog(this);
+        StokUyarisiniYenile();
+    }
+
+    private void btnMusteriler_Click(object? sender, EventArgs e)
+    {
+        using MusterilerForm form = new MusterilerForm(_musteriServisi, _satisServisi);
+        if (form.ShowDialog(this) == DialogResult.OK && form.SecilenArac != null)
+        {
+            _musteriAraci = form.SecilenArac;
+            chkMarkaGeneli.Checked = _musteriAraci.Model.Length == 0;
+            mruMarka.Text = _musteriAraci.Marka;
+            mruModel.Text = _musteriAraci.Model;
+            mruYil.Text = _musteriAraci.Yil > 0 ? _musteriAraci.Yil.ToString() : "";
+            txtKod.Text = _musteriAraci.RenkKodu;
         }
     }
 

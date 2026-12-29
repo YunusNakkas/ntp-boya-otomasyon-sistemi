@@ -27,6 +27,9 @@ partial class AnaForm
         lblToplamGram = new DevExpress.XtraEditors.LabelControl();
         lblOrnekUyari = new DevExpress.XtraEditors.LabelControl();
         btnGecmis = new DevExpress.XtraEditors.SimpleButton();
+        btnStok = new DevExpress.XtraEditors.SimpleButton();
+        btnSatislar = new DevExpress.XtraEditors.SimpleButton();
+        btnMusteriler = new DevExpress.XtraEditors.SimpleButton();
         pnlArac = new DevExpress.XtraEditors.PanelControl();
         lblMarka = new DevExpress.XtraEditors.LabelControl();
         mruMarka = new DevExpress.XtraEditors.MRUEdit();
@@ -50,6 +53,7 @@ partial class AnaForm
         spnLitre = new DevExpress.XtraEditors.SpinEdit();
         btnHesapla = new DevExpress.XtraEditors.SimpleButton();
         btnTarif = new DevExpress.XtraEditors.SimpleButton();
+        btnSatis = new DevExpress.XtraEditors.SimpleButton();
         grdKarisim = new DevExpress.XtraGrid.GridControl();
         gvwKarisim = new DevExpress.XtraGrid.Views.Grid.GridView();
         colUrunNumarasi = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -84,6 +88,9 @@ partial class AnaForm
         pnlUst.Controls.Add(btnKodAra);
         pnlUst.Controls.Add(btnProfil);
         pnlUst.Controls.Add(btnGecmis);
+        pnlUst.Controls.Add(btnStok);
+        pnlUst.Controls.Add(btnSatislar);
+        pnlUst.Controls.Add(btnMusteriler);
         pnlUst.Dock = System.Windows.Forms.DockStyle.Top;
         pnlUst.Name = "pnlUst";
         pnlUst.Size = new System.Drawing.Size(1180, 56);
@@ -95,7 +102,7 @@ partial class AnaForm
         lblUygulama.ImageAlignToText = DevExpress.XtraEditors.ImageAlignToText.LeftCenter;
         lblUygulama.Location = new System.Drawing.Point(24, 8);
         lblUygulama.Name = "lblUygulama";
-        lblUygulama.Size = new System.Drawing.Size(320, 40);
+        lblUygulama.Size = new System.Drawing.Size(260, 40);
         lblUygulama.TabIndex = 0;
         lblUygulama.Text = "Boya Otomasyon Sistemi";
         //
@@ -103,40 +110,70 @@ partial class AnaForm
         //
         lblKarsilama.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
         lblKarsilama.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-        lblKarsilama.Location = new System.Drawing.Point(360, 8);
+        lblKarsilama.Location = new System.Drawing.Point(292, 8);
         lblKarsilama.Name = "lblKarsilama";
-        lblKarsilama.Size = new System.Drawing.Size(352, 40);
+        lblKarsilama.Size = new System.Drawing.Size(260, 40);
         lblKarsilama.TabIndex = 1;
         //
         // btnProfil
         //
         btnProfil.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-        btnProfil.Location = new System.Drawing.Point(724, 10);
+        btnProfil.Location = new System.Drawing.Point(1076, 10);
         btnProfil.Name = "btnProfil";
-        btnProfil.Size = new System.Drawing.Size(104, 36);
-        btnProfil.TabIndex = 2;
+        btnProfil.Size = new System.Drawing.Size(88, 36);
+        btnProfil.TabIndex = 7;
         btnProfil.Text = "Profilim";
         btnProfil.Click += btnProfil_Click;
         //
         // btnKodAra
         //
         btnKodAra.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-        btnKodAra.Location = new System.Drawing.Point(840, 10);
+        btnKodAra.Location = new System.Drawing.Point(868, 10);
         btnKodAra.Name = "btnKodAra";
-        btnKodAra.Size = new System.Drawing.Size(160, 36);
-        btnKodAra.TabIndex = 3;
-        btnKodAra.Text = "Boya koduyla ara";
+        btnKodAra.Size = new System.Drawing.Size(104, 36);
+        btnKodAra.TabIndex = 5;
+        btnKodAra.Text = "Kodla ara";
         btnKodAra.Click += btnKodAra_Click;
         //
         // btnGecmis
         //
         btnGecmis.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-        btnGecmis.Location = new System.Drawing.Point(1012, 10);
+        btnGecmis.Location = new System.Drawing.Point(980, 10);
         btnGecmis.Name = "btnGecmis";
-        btnGecmis.Size = new System.Drawing.Size(144, 36);
-        btnGecmis.TabIndex = 4;
-        btnGecmis.Text = "Hesap geçmişi";
+        btnGecmis.Size = new System.Drawing.Size(88, 36);
+        btnGecmis.TabIndex = 6;
+        btnGecmis.Text = "Geçmiş";
         btnGecmis.Click += btnGecmis_Click;
+        //
+        // btnMusteriler
+        //
+        btnMusteriler.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+        btnMusteriler.Location = new System.Drawing.Point(564, 10);
+        btnMusteriler.Name = "btnMusteriler";
+        btnMusteriler.Size = new System.Drawing.Size(104, 36);
+        btnMusteriler.TabIndex = 2;
+        btnMusteriler.Text = "Müşteriler";
+        btnMusteriler.Click += btnMusteriler_Click;
+        //
+        // btnSatislar
+        //
+        btnSatislar.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+        btnSatislar.Location = new System.Drawing.Point(676, 10);
+        btnSatislar.Name = "btnSatislar";
+        btnSatislar.Size = new System.Drawing.Size(92, 36);
+        btnSatislar.TabIndex = 3;
+        btnSatislar.Text = "Satışlar";
+        btnSatislar.Click += btnSatislar_Click;
+        //
+        // btnStok
+        //
+        btnStok.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+        btnStok.Location = new System.Drawing.Point(776, 10);
+        btnStok.Name = "btnStok";
+        btnStok.Size = new System.Drawing.Size(84, 36);
+        btnStok.TabIndex = 4;
+        btnStok.Text = "Stok";
+        btnStok.Click += btnStok_Click;
         //
         // pnlArac
         //
@@ -364,6 +401,7 @@ partial class AnaForm
         pnlKarisim.Controls.Add(spnLitre);
         pnlKarisim.Controls.Add(btnHesapla);
         pnlKarisim.Controls.Add(btnTarif);
+        pnlKarisim.Controls.Add(btnSatis);
         pnlKarisim.Controls.Add(grdKarisim);
         pnlKarisim.Controls.Add(lblToplam);
         pnlKarisim.Controls.Add(kartela);
@@ -387,13 +425,13 @@ partial class AnaForm
         cmbBoyaMarkasi.Name = "cmbBoyaMarkasi";
         cmbBoyaMarkasi.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
         cmbBoyaMarkasi.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
-        cmbBoyaMarkasi.Size = new System.Drawing.Size(210, 32);
+        cmbBoyaMarkasi.Size = new System.Drawing.Size(170, 32);
         cmbBoyaMarkasi.TabIndex = 0;
         cmbBoyaMarkasi.EditValueChanged += cmbBoyaMarkasi_EditValueChanged;
         //
         // lblLitre
         //
-        lblLitre.Location = new System.Drawing.Point(242, 164);
+        lblLitre.Location = new System.Drawing.Point(198, 164);
         lblLitre.Name = "lblLitre";
         lblLitre.TabIndex = 0;
         lblLitre.Text = "Kaç litre?";
@@ -401,7 +439,7 @@ partial class AnaForm
         // spnLitre
         //
         spnLitre.EditValue = new decimal(new int[] { 1, 0, 0, 0 });
-        spnLitre.Location = new System.Drawing.Point(242, 186);
+        spnLitre.Location = new System.Drawing.Point(198, 186);
         spnLitre.Name = "spnLitre";
         spnLitre.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
         spnLitre.Properties.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
@@ -415,19 +453,28 @@ partial class AnaForm
         spnLitre.Properties.EditFormat.FormatString = "0.##";
         spnLitre.KeyPress += spnLitre_KeyPress;
         spnLitre.Enter += spnLitre_Enter;
-        spnLitre.Size = new System.Drawing.Size(100, 32);
+        spnLitre.Size = new System.Drawing.Size(90, 32);
         spnLitre.TabIndex = 1;
         spnLitre.Spin += spnLitre_Spin;
         spnLitre.EditValueChanged += Karisim_EditValueChanged;
         //
         // btnHesapla
         //
-        btnHesapla.Location = new System.Drawing.Point(358, 184);
+        btnHesapla.Location = new System.Drawing.Point(300, 184);
         btnHesapla.Name = "btnHesapla";
-        btnHesapla.Size = new System.Drawing.Size(140, 36);
+        btnHesapla.Size = new System.Drawing.Size(92, 36);
         btnHesapla.TabIndex = 2;
         btnHesapla.Text = "Hesapla";
         btnHesapla.Click += btnHesapla_Click;
+        //
+        // btnSatis
+        //
+        btnSatis.Location = new System.Drawing.Point(404, 184);
+        btnSatis.Name = "btnSatis";
+        btnSatis.Size = new System.Drawing.Size(116, 36);
+        btnSatis.TabIndex = 3;
+        btnSatis.Text = "Satışı kaydet";
+        btnSatis.Click += btnSatis_Click;
         //
         // btnTarif
         //
@@ -435,7 +482,7 @@ partial class AnaForm
         btnTarif.Location = new System.Drawing.Point(520, 522);
         btnTarif.Name = "btnTarif";
         btnTarif.Size = new System.Drawing.Size(140, 32);
-        btnTarif.TabIndex = 4;
+        btnTarif.TabIndex = 5;
         btnTarif.Text = "Tarifimi gir";
         btnTarif.Click += btnTarif_Click;
         //
@@ -446,7 +493,7 @@ partial class AnaForm
         grdKarisim.MainView = gvwKarisim;
         grdKarisim.Name = "grdKarisim";
         grdKarisim.Size = new System.Drawing.Size(644, 244);
-        grdKarisim.TabIndex = 3;
+        grdKarisim.TabIndex = 4;
         grdKarisim.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gvwKarisim });
         //
         // gvwKarisim
@@ -562,6 +609,9 @@ partial class AnaForm
     private DevExpress.XtraEditors.SimpleButton btnKodAra;
     private DevExpress.XtraEditors.SimpleButton btnProfil;
     private DevExpress.XtraEditors.SimpleButton btnGecmis;
+    private DevExpress.XtraEditors.SimpleButton btnStok;
+    private DevExpress.XtraEditors.SimpleButton btnSatislar;
+    private DevExpress.XtraEditors.SimpleButton btnMusteriler;
     private DevExpress.XtraEditors.PanelControl pnlArac;
     private DevExpress.XtraEditors.LabelControl lblMarka;
     private DevExpress.XtraEditors.MRUEdit mruMarka;
@@ -585,6 +635,7 @@ partial class AnaForm
     private DevExpress.XtraEditors.SpinEdit spnLitre;
     private DevExpress.XtraEditors.SimpleButton btnHesapla;
     private DevExpress.XtraEditors.SimpleButton btnTarif;
+    private DevExpress.XtraEditors.SimpleButton btnSatis;
     private DevExpress.XtraGrid.GridControl grdKarisim;
     private DevExpress.XtraGrid.Views.Grid.GridView gvwKarisim;
     private DevExpress.XtraGrid.Columns.GridColumn colUrunNumarasi;
