@@ -2,7 +2,6 @@ using BoyaOtomasyon.Core.Modeller;
 using BoyaOtomasyon.Core.Servisler;
 using BoyaOtomasyon.Core.Veri;
 using BoyaOtomasyon.UI.Formlar;
-using DevExpress.LookAndFeel;
 using DevExpress.XtraEditors;
 
 namespace BoyaOtomasyon.UI;
@@ -13,7 +12,7 @@ static class Program
     static void Main()
     {
         ApplicationConfiguration.Initialize();
-        UserLookAndFeel.Default.SetSkinStyle("WXI");
+        Tema.Uygula();
 
         Veritabani veritabani = new Veritabani(Veritabani.VarsayilanDosyaYolu());
         try
