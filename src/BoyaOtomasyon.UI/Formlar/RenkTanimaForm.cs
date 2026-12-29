@@ -300,7 +300,8 @@ internal partial class RenkTanimaForm : XtraForm
         {
             grdOneriler.DataSource = _servis.Oner(grup.HexRenk, _renkler);
             gvwOneriler.FocusedRowHandle = 0;
-            DugmeleriGuncelle();
+            // Grid odağı veri bağlandıktan sonra kesinleşebilir.
+            BeginInvoke(new Action(DugmeleriGuncelle));
         }
         catch (Exception)
         {
