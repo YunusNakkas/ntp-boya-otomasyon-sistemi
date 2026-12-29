@@ -116,7 +116,7 @@ Kullanıcının isteği: litreyi virgüllü yazmak zor, düzeltilsin. Kişisel b
   - Kişisel: ad soyad, kullanıcı adı (salt okunur), görev, telefon, e-posta
   - Bayi: bayi adı, bayi kodu, bayisi olduğu marka, vergi dairesi, vergi no, il, ilçe, adres
   - Ana ekranın üst şeridinde ad soyad ve bayi adı görünür, `Profilim` düğmesi ekranı açar.
-- [ ] S4 (Codex): Parola değiştirme
+- [~] S4 (Codex): Parola değiştirme
   - `KullaniciServisi.ParolaDegistir(int kullaniciId, string eskiParola, string yeniParola)` → `IslemSonucu`. Eski parola doğrulanır, yeni parola en az 6 karakter olur ve yeni tuzla özetlenir.
   - `ParolaDegistirForm(KullaniciServisi servis, int kullaniciId)`: eski parola, yeni parola, yeni parola tekrar. Profil ekranına düğmesini Claude bağlar.
   - Testler: doğru değişim, yanlış eski parola, kısa yeni parola, başka kullanıcının etkilenmemesi.
