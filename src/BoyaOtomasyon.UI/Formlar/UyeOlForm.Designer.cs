@@ -30,74 +30,92 @@ partial class UyeOlForm
         ((System.ComponentModel.ISupportInitialize)txtParola.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)txtParolaTekrar.Properties).BeginInit();
         SuspendLayout();
+        var baslik = new DevExpress.XtraEditors.LabelControl();
+        baslik.Text = "Üye ol";
+        baslik.Location = new Point(24, 24);
+        Tema.Etiket(baslik, Tema.Baslik, Tema.Murekkep);
+        var panel = new DevExpress.XtraEditors.PanelControl();
+        panel.Location = new Point(24, 76);
+        panel.Size = new Size(416, 372);
+        panel.TabIndex = 0;
+        Tema.Yuzey(panel);
+        Tema.BirincilDugme(btnKaydet);
         //
         // lblAdSoyad
         //
-        lblAdSoyad.Location = new System.Drawing.Point(40, 25);
+        Tema.Etiket(lblAdSoyad, Tema.GovdeKalin, Tema.Murekkep);
+        lblAdSoyad.Location = new Point(24, 24);
         lblAdSoyad.Name = "lblAdSoyad";
         lblAdSoyad.TabIndex = 0;
         lblAdSoyad.Text = "Ad soyad";
         //
         // txtAdSoyad
         //
-        txtAdSoyad.Location = new System.Drawing.Point(40, 45);
+        txtAdSoyad.Properties.AutoHeight = false;
+        txtAdSoyad.Location = new Point(24, 48);
         txtAdSoyad.Name = "txtAdSoyad";
         txtAdSoyad.Properties.MaxLength = 100;
-        txtAdSoyad.Size = new System.Drawing.Size(320, 30);
+        txtAdSoyad.Size = new System.Drawing.Size(368, 32);
         txtAdSoyad.TabIndex = 1;
         //
         // lblKullaniciAdi
         //
-        lblKullaniciAdi.Location = new System.Drawing.Point(40, 90);
+        Tema.Etiket(lblKullaniciAdi, Tema.GovdeKalin, Tema.Murekkep);
+        lblKullaniciAdi.Location = new Point(24, 96);
         lblKullaniciAdi.Name = "lblKullaniciAdi";
         lblKullaniciAdi.TabIndex = 2;
         lblKullaniciAdi.Text = "Kullanıcı adı";
         //
         // txtKullaniciAdi
         //
-        txtKullaniciAdi.Location = new System.Drawing.Point(40, 110);
+        txtKullaniciAdi.Properties.AutoHeight = false;
+        txtKullaniciAdi.Location = new Point(24, 120);
         txtKullaniciAdi.Name = "txtKullaniciAdi";
         txtKullaniciAdi.Properties.MaxLength = 50;
-        txtKullaniciAdi.Size = new System.Drawing.Size(320, 30);
+        txtKullaniciAdi.Size = new System.Drawing.Size(368, 32);
         txtKullaniciAdi.TabIndex = 3;
         //
         // lblParola
         //
-        lblParola.Location = new System.Drawing.Point(40, 155);
+        Tema.Etiket(lblParola, Tema.GovdeKalin, Tema.Murekkep);
+        lblParola.Location = new Point(24, 168);
         lblParola.Name = "lblParola";
         lblParola.TabIndex = 4;
         lblParola.Text = "Parola (en az 6 karakter)";
         //
         // txtParola
         //
-        txtParola.Location = new System.Drawing.Point(40, 175);
+        txtParola.Properties.AutoHeight = false;
+        txtParola.Location = new Point(24, 192);
         txtParola.Name = "txtParola";
         txtParola.Properties.MaxLength = 100;
         txtParola.Properties.UseSystemPasswordChar = true;
-        txtParola.Size = new System.Drawing.Size(320, 30);
+        txtParola.Size = new System.Drawing.Size(368, 32);
         txtParola.TabIndex = 5;
         //
         // lblParolaTekrar
         //
-        lblParolaTekrar.Location = new System.Drawing.Point(40, 220);
+        Tema.Etiket(lblParolaTekrar, Tema.GovdeKalin, Tema.Murekkep);
+        lblParolaTekrar.Location = new Point(24, 240);
         lblParolaTekrar.Name = "lblParolaTekrar";
         lblParolaTekrar.TabIndex = 6;
         lblParolaTekrar.Text = "Parola (tekrar)";
         //
         // txtParolaTekrar
         //
-        txtParolaTekrar.Location = new System.Drawing.Point(40, 240);
+        txtParolaTekrar.Properties.AutoHeight = false;
+        txtParolaTekrar.Location = new Point(24, 264);
         txtParolaTekrar.Name = "txtParolaTekrar";
         txtParolaTekrar.Properties.MaxLength = 100;
         txtParolaTekrar.Properties.UseSystemPasswordChar = true;
-        txtParolaTekrar.Size = new System.Drawing.Size(320, 30);
+        txtParolaTekrar.Size = new System.Drawing.Size(368, 32);
         txtParolaTekrar.TabIndex = 7;
         //
         // btnKaydet
         //
-        btnKaydet.Location = new System.Drawing.Point(40, 295);
+        btnKaydet.Location = new Point(24, 312);
         btnKaydet.Name = "btnKaydet";
-        btnKaydet.Size = new System.Drawing.Size(152, 36);
+        btnKaydet.Size = new System.Drawing.Size(176, 36);
         btnKaydet.TabIndex = 8;
         btnKaydet.Text = "Üye Ol";
         btnKaydet.Click += btnKaydet_Click;
@@ -105,9 +123,9 @@ partial class UyeOlForm
         // btnVazgec
         //
         btnVazgec.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-        btnVazgec.Location = new System.Drawing.Point(208, 295);
+        btnVazgec.Location = new Point(216, 312);
         btnVazgec.Name = "btnVazgec";
-        btnVazgec.Size = new System.Drawing.Size(152, 36);
+        btnVazgec.Size = new System.Drawing.Size(176, 36);
         btnVazgec.TabIndex = 9;
         btnVazgec.Text = "Vazgeç";
         //
@@ -117,17 +135,19 @@ partial class UyeOlForm
         AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
         AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
         CancelButton = btnVazgec;
-        ClientSize = new System.Drawing.Size(400, 360);
-        Controls.Add(lblAdSoyad);
-        Controls.Add(txtAdSoyad);
-        Controls.Add(lblKullaniciAdi);
-        Controls.Add(txtKullaniciAdi);
-        Controls.Add(lblParola);
-        Controls.Add(txtParola);
-        Controls.Add(lblParolaTekrar);
-        Controls.Add(txtParolaTekrar);
-        Controls.Add(btnKaydet);
-        Controls.Add(btnVazgec);
+        ClientSize = new Size(464, 472);
+        panel.Controls.Add(lblAdSoyad);
+        panel.Controls.Add(txtAdSoyad);
+        panel.Controls.Add(lblKullaniciAdi);
+        panel.Controls.Add(txtKullaniciAdi);
+        panel.Controls.Add(lblParola);
+        panel.Controls.Add(txtParola);
+        panel.Controls.Add(lblParolaTekrar);
+        panel.Controls.Add(txtParolaTekrar);
+        panel.Controls.Add(btnKaydet);
+        panel.Controls.Add(btnVazgec);
+        Controls.Add(baslik);
+        Controls.Add(panel);
         FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         MinimizeBox = false;

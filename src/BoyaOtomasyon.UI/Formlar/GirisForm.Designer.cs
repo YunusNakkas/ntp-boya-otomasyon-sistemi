@@ -15,7 +15,6 @@ partial class GirisForm
 
     private void InitializeComponent()
     {
-        lblBaslik = new DevExpress.XtraEditors.LabelControl();
         lblKullaniciAdi = new DevExpress.XtraEditors.LabelControl();
         txtKullaniciAdi = new DevExpress.XtraEditors.TextEdit();
         lblParola = new DevExpress.XtraEditors.LabelControl();
@@ -25,61 +24,65 @@ partial class GirisForm
         ((System.ComponentModel.ISupportInitialize)txtKullaniciAdi.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)txtParola.Properties).BeginInit();
         SuspendLayout();
-        //
-        // lblBaslik
-        //
-        lblBaslik.Appearance.Font = new System.Drawing.Font("Segoe UI Semibold", 16F);
-        lblBaslik.Appearance.Options.UseFont = true;
-        lblBaslik.Location = new System.Drawing.Point(40, 30);
-        lblBaslik.Name = "lblBaslik";
-        lblBaslik.TabIndex = 0;
-        lblBaslik.Text = "Boya Otomasyon Sistemi";
-        //
+        var baslik = new DevExpress.XtraEditors.LabelControl();
+        baslik.Text = "Boya Otomasyon Sistemi";
+        baslik.Location = new Point(24, 24);
+        Tema.Etiket(baslik, Tema.Baslik, Tema.Murekkep);
+        var panel = new DevExpress.XtraEditors.PanelControl();
+        panel.Location = new Point(24, 76);
+        panel.Size = new Size(416, 228);
+        panel.TabIndex = 0;
+        Tema.Yuzey(panel);
+        Tema.BirincilDugme(btnGiris);
         // lblKullaniciAdi
         //
-        lblKullaniciAdi.Location = new System.Drawing.Point(40, 90);
+        Tema.Etiket(lblKullaniciAdi, Tema.GovdeKalin, Tema.Murekkep);
+        lblKullaniciAdi.Location = new Point(24, 24);
         lblKullaniciAdi.Name = "lblKullaniciAdi";
         lblKullaniciAdi.TabIndex = 1;
         lblKullaniciAdi.Text = "Kullanıcı adı";
         //
         // txtKullaniciAdi
         //
-        txtKullaniciAdi.Location = new System.Drawing.Point(40, 110);
+        txtKullaniciAdi.Properties.AutoHeight = false;
+        txtKullaniciAdi.Location = new Point(24, 48);
         txtKullaniciAdi.Name = "txtKullaniciAdi";
         txtKullaniciAdi.Properties.MaxLength = 50;
-        txtKullaniciAdi.Size = new System.Drawing.Size(320, 30);
+        txtKullaniciAdi.Size = new System.Drawing.Size(368, 32);
         txtKullaniciAdi.TabIndex = 2;
         //
         // lblParola
         //
-        lblParola.Location = new System.Drawing.Point(40, 155);
+        Tema.Etiket(lblParola, Tema.GovdeKalin, Tema.Murekkep);
+        lblParola.Location = new Point(24, 96);
         lblParola.Name = "lblParola";
         lblParola.TabIndex = 3;
         lblParola.Text = "Parola";
         //
         // txtParola
         //
-        txtParola.Location = new System.Drawing.Point(40, 175);
+        txtParola.Properties.AutoHeight = false;
+        txtParola.Location = new Point(24, 120);
         txtParola.Name = "txtParola";
         txtParola.Properties.MaxLength = 100;
         txtParola.Properties.UseSystemPasswordChar = true;
-        txtParola.Size = new System.Drawing.Size(320, 30);
+        txtParola.Size = new System.Drawing.Size(368, 32);
         txtParola.TabIndex = 4;
         //
         // btnGiris
         //
-        btnGiris.Location = new System.Drawing.Point(40, 230);
+        btnGiris.Location = new Point(24, 168);
         btnGiris.Name = "btnGiris";
-        btnGiris.Size = new System.Drawing.Size(152, 36);
+        btnGiris.Size = new System.Drawing.Size(176, 36);
         btnGiris.TabIndex = 5;
         btnGiris.Text = "Giriş Yap";
         btnGiris.Click += btnGiris_Click;
         //
         // btnUyeOl
         //
-        btnUyeOl.Location = new System.Drawing.Point(208, 230);
+        btnUyeOl.Location = new Point(216, 168);
         btnUyeOl.Name = "btnUyeOl";
-        btnUyeOl.Size = new System.Drawing.Size(152, 36);
+        btnUyeOl.Size = new System.Drawing.Size(176, 36);
         btnUyeOl.TabIndex = 6;
         btnUyeOl.Text = "Üye Ol";
         btnUyeOl.Click += btnUyeOl_Click;
@@ -89,14 +92,15 @@ partial class GirisForm
         AcceptButton = btnGiris;
         AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
         AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-        ClientSize = new System.Drawing.Size(400, 300);
-        Controls.Add(lblBaslik);
-        Controls.Add(lblKullaniciAdi);
-        Controls.Add(txtKullaniciAdi);
-        Controls.Add(lblParola);
-        Controls.Add(txtParola);
-        Controls.Add(btnGiris);
-        Controls.Add(btnUyeOl);
+        ClientSize = new Size(464, 328);
+        panel.Controls.Add(lblKullaniciAdi);
+        panel.Controls.Add(txtKullaniciAdi);
+        panel.Controls.Add(lblParola);
+        panel.Controls.Add(txtParola);
+        panel.Controls.Add(btnGiris);
+        panel.Controls.Add(btnUyeOl);
+        Controls.Add(baslik);
+        Controls.Add(panel);
         FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
         MaximizeBox = false;
         Name = "GirisForm";
@@ -108,7 +112,6 @@ partial class GirisForm
         PerformLayout();
     }
 
-    private DevExpress.XtraEditors.LabelControl lblBaslik;
     private DevExpress.XtraEditors.LabelControl lblKullaniciAdi;
     private DevExpress.XtraEditors.TextEdit txtKullaniciAdi;
     private DevExpress.XtraEditors.LabelControl lblParola;

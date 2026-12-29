@@ -14,13 +14,14 @@ public partial class UyeOlForm : XtraForm
     {
         _kullaniciServisi = kullaniciServisi;
         InitializeComponent();
+        Tema.FormuHazirla(this);
     }
 
     private void btnKaydet_Click(object? sender, EventArgs e)
     {
         if (txtParola.Text != txtParolaTekrar.Text)
         {
-            XtraMessageBox.Show(this, "Parolalar aynı değil.", "Üye olunamadı",
+            XtraMessageBox.Show(this, "Parolalar eşleşmiyor. İki alana da aynı parolayı girin.", "Üye olunamadı",
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }

@@ -14,6 +14,7 @@ public partial class GirisForm : XtraForm
     {
         _kullaniciServisi = kullaniciServisi;
         InitializeComponent();
+        Tema.FormuHazirla(this);
     }
 
     private void btnGiris_Click(object? sender, EventArgs e)
@@ -21,7 +22,7 @@ public partial class GirisForm : XtraForm
         GirisYapan = _kullaniciServisi.GirisYap(txtKullaniciAdi.Text, txtParola.Text);
         if (GirisYapan == null)
         {
-            XtraMessageBox.Show(this, "Kullanıcı adı veya parola hatalı.", "Giriş yapılamadı",
+            XtraMessageBox.Show(this, "Kullanıcı adı veya parola hatalı. Bilgilerinizi kontrol edip tekrar deneyin.", "Giriş yapılamadı",
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
             txtParola.Text = "";
             txtParola.Focus();

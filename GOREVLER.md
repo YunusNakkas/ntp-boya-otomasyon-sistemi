@@ -87,8 +87,8 @@ Amaç: uygulama satışa hazır bir ürün gibi görünsün. Claude ve Codex bir
 
 - [x] U1 (Claude): Ortak tema, simge ve yardımcılar. U3-U5 başlayabilir.
 - [~] U2 (Claude): Ana ekran: üst şerit, büyük renk kartelası, listede renk örneği, karışım oranı şeridi, belirgin toplam
-- [~] U3 (Codex): Giriş ve üye ol ekranları
-- [ ] U4 (Codex): Hesap geçmişi ve kodla arama ekranları (boş durumlar dahil)
+- [x] U3 (Codex): Giriş ve üye ol ekranları
+- [~] U4 (Codex): Hesap geçmişi ve kodla arama ekranları (boş durumlar dahil)
 - [ ] U5 (Codex): Karışım fişinin (PDF ve yazdırma) aynı görünüme uyması
 - [ ] U6 (Claude): Son denetim (U2-U5 bitince)
 
