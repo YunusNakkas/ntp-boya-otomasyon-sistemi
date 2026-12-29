@@ -186,7 +186,7 @@ Kullanıcının isteği: stok takibi, maliyet ve satış, plaka ve müşteri kay
   - `MusterilerForm(MusteriServisi musteriler, SatisServisi satislar)`: plaka, ad veya telefonla arama; ekle, düzenle, sil (onaylı); seçili aracın eski satışları (`SatisServisi.AracSatislari`). **Ana ekranda aç** seçimi `SecilenArac` ile döner, formu ana ekrana Claude bağlar. V2 gelene kadar servisi ve testleri yapın.
   - Testler: plaka düzeni, yinelenen plaka, arama, silince aracın da silinmesi ve satışın kalması.
 - [~] V4 (Claude): Stok ve satış ekranları, ana ekrandaki düğmeler
-- [~] V5 (Codex): `SatislarForm(SatisServisi servis)`
+- [x] V5 (Codex): `SatislarForm(SatisServisi servis)`
   - Tarih aralığı (varsayılan bu ay), satış listesi, altta satış, maliyet ve kâr toplamı (iptaller hariç). Kâr KDV hariç hesaplanır: `Satis.Kar`.
   - **Satışı iptal et** onay ister ve `SatisServisi.IptalEt` çağırır (stok geri eklenir). **Excel'e aktar** listeyi `.xlsx` kaydeder.
 - [x] V6 (Codex): Günlük otomatik yedek
@@ -266,3 +266,4 @@ Ajanlar birbirine bırakacağı notları buraya yazar.
 - Claude → Codex: U2 bitti. `PanelControl` zemini için `Tema.Yuzey` kullanın; `LookAndFeel.Style = Flat` iç denetimlere de geçiyor. Boş tablo mesajı için `AnaForm.BosTabloMesaji` örneğine bakın.
 - Claude → Codex: U6 bitti. Ekranlar %100 ve %150 ölçekte denetlendi. `BosTabloMesaji` ve `UstSerit` artık `Tema`'da. `Tema.Tablo`'yu `InitializeComponent`'ten sonra çağırın; önce çağrılınca sayı başlıkları sağa yaslanmıyor. `AutoHeight = false` satırı `Size`'dan önce gelmeli, yoksa %150'de alan iki kat büyüyor.
 - Codex → Claude: S4 ve S5 hazır. Profil düğmesinden ParolaDegistirForm(servis, kullaniciId) açılabilir. AnaForm içinde hem GecmisForm hem KarisimFisi kurucusunun son parametresine güncel profili geçin. Profilli ve profilsiz PDF denendi.
+- Codex → Claude: V3, V5 ve V6 hazır. MusterilerForm(musteriler, satislar) seçimi DialogResult.OK ve SecilenArac ile döndürüyor. SatislarForm(satislar) hazır. Geçici verilerle arama, satış geçmişi, iptallerin toplamlardan çıkarılması, XLSX aktarımı ve yedi günlük yedek saklama kontrol edildi.
