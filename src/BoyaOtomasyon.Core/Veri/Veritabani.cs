@@ -120,6 +120,19 @@ CREATE TABLE IF NOT EXISTS Stoklar (
     UyariGram TEXT NOT NULL,
     PRIMARY KEY (BoyaMarkasi, UrunNumarasi)
 );
+CREATE TABLE IF NOT EXISTS KendiUrunleri (
+    BoyaMarkasi TEXT NOT NULL,
+    Numara TEXT NOT NULL COLLATE NOCASE,
+    Ad TEXT NOT NULL,
+    PRIMARY KEY (BoyaMarkasi, Numara)
+);
+CREATE VIEW IF NOT EXISTS TumUrunler AS
+    SELECT b.Ad AS BoyaMarkasi, u.Numara, u.Ad, 0 AS Kendi
+    FROM BoyaUrunleri u JOIN BoyaMarkalari b ON b.Id = u.BoyaMarkaId
+    UNION ALL
+    SELECT k.BoyaMarkasi, k.Numara, k.Ad, 1 FROM KendiUrunleri k
+    WHERE NOT EXISTS (SELECT 1 FROM BoyaUrunleri u JOIN BoyaMarkalari b ON b.Id = u.BoyaMarkaId
+                      WHERE b.Ad = k.BoyaMarkasi AND u.Numara = k.Numara COLLATE NOCASE);
 CREATE TABLE IF NOT EXISTS Ayarlar (
     Ad TEXT PRIMARY KEY,
     Deger TEXT NOT NULL

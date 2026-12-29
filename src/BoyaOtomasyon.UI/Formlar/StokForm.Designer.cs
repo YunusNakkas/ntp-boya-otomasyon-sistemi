@@ -25,6 +25,8 @@ partial class StokForm
     private readonly LabelControl lblIpucu = new LabelControl();
     private readonly SimpleButton btnEkle = new SimpleButton();
     private readonly SimpleButton btnCikar = new SimpleButton();
+    private readonly SimpleButton btnYeni = new SimpleButton();
+    private readonly SimpleButton btnSil = new SimpleButton();
     private readonly SimpleButton btnKaydet = new SimpleButton();
     private readonly SimpleButton btnKapat = new SimpleButton();
 
@@ -75,6 +77,7 @@ partial class StokForm
         gvwStok.OptionsNavigation.EnterMoveNextColumn = true;
         gvwStok.OptionsBehavior.EditorShowMode = DevExpress.Utils.EditorShowMode.MouseDown;
         gvwStok.CellValueChanged += gvwStok_CellValueChanged;
+        gvwStok.FocusedRowChanged += gvwStok_FocusedRowChanged;
         gvwStok.RowCellStyle += gvwStok_RowCellStyle;
         grdStok.MainView = gvwStok;
         grdStok.ViewCollection.Add(gvwStok);
@@ -92,9 +95,23 @@ partial class StokForm
         btnCikar.Size = new Size(128, 36);
         btnCikar.TabIndex = 1;
         btnCikar.Click += btnCikar_Click;
-        grdStok.TabIndex = 2;
-        lblIpucu.Text = "Boyayı seçip ekleyin veya çıkarın. Fiyatı ve sınırı tabloya yazın.";
-        lblIpucu.Location = new Point(300, 26);
+        btnYeni.Text = "Yeni boya";
+        btnYeni.ToolTip = "Listede olmayan bir boya ekler";
+        btnYeni.Location = new Point(296, 16);
+        btnYeni.Size = new Size(116, 36);
+        btnYeni.TabIndex = 2;
+        btnYeni.Click += btnYeni_Click;
+        btnSil.Text = "Boyayı sil";
+        btnSil.ToolTip = "Yalnızca sizin eklediğiniz boyalar silinebilir";
+        btnSil.Location = new Point(680, 16);
+        btnSil.Size = new Size(116, 36);
+        btnSil.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnSil.TabIndex = 3;
+        btnSil.Click += btnSil_Click;
+        grdStok.TabIndex = 4;
+        lblIpucu.Text = "Fiyatı ve uyarı sınırını tabloya yazıp kaydedin.";
+        lblIpucu.Location = new Point(192, 590);
+        lblIpucu.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
         lblOzet.Location = new Point(16, 450);
         lblOzet.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
 
@@ -115,7 +132,9 @@ partial class StokForm
         pnlStok.Controls.Add(lblOzet);
         pnlStok.Controls.Add(btnEkle);
         pnlStok.Controls.Add(btnCikar);
-        pnlStok.Controls.Add(lblIpucu);
+        pnlStok.Controls.Add(btnYeni);
+        pnlStok.Controls.Add(btnSil);
+        Controls.Add(lblIpucu);
         Controls.Add(lblBaslik);
         Controls.Add(lblBoyaMarkasi);
         Controls.Add(cmbBoyaMarkasi);

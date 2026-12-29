@@ -73,7 +73,7 @@ partial class MusterilerForm
         gecmis.Columns.AddVisible("Durum", "Durum").Width = 100;
         gecmis.CustomDrawEmptyForeground += SatisBos;
 
-        ac.Text = "Ana ekranda aç";
+        ac.Text = "Karışımda aç";
         ac.SetBounds(666, 568, 166, 36);
         ac.TabIndex = 7;
         ac.Anchor = AnchorStyles.Right | AnchorStyles.Bottom;

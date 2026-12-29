@@ -30,8 +30,7 @@ public class TarifServisi
             @"SELECT t.Kod, t.Ad, s.UrunNumarasi, COALESCE(u.Ad, ''), s.LitreBasinaGram
               FROM Tarifler t
               JOIN TarifSatirlari s ON s.TarifId = t.Id
-              LEFT JOIN BoyaMarkalari b ON b.Ad = t.BoyaMarkasi
-              LEFT JOIN BoyaUrunleri u ON u.BoyaMarkaId = b.Id AND u.Numara = s.UrunNumarasi
+              LEFT JOIN TumUrunler u ON u.BoyaMarkasi = t.BoyaMarkasi AND u.Numara = s.UrunNumarasi
               WHERE t.Marka = $marka AND t.Kod = $kod AND t.BoyaMarkasi = $boya";
         komut.Parameters.AddWithValue("$marka", marka);
         komut.Parameters.AddWithValue("$kod", kod.Trim());
@@ -59,16 +58,14 @@ public class TarifServisi
         return tarif;
     }
 
-    /// <summary>Boya markasının bütün ürünleri, gramları 0 olarak.</summary>
+    /// <summary>Boya markasının kullanıcının ekledikleri dahil bütün ürünleri, gramları 0 olarak.</summary>
     public List<KarisimSatiri> UrunleriGetir(string boyaMarkasi)
     {
         List<KarisimSatiri> urunler = new List<KarisimSatiri>();
         using SqliteConnection baglanti = _veritabani.BaglantiAc();
         using SqliteCommand komut = baglanti.CreateCommand();
         komut.CommandText =
-            @"SELECT u.Numara, u.Ad FROM BoyaUrunleri u
-              JOIN BoyaMarkalari b ON b.Id = u.BoyaMarkaId
-              WHERE b.Ad = $boya ORDER BY u.Numara";
+            "SELECT Numara, Ad FROM TumUrunler WHERE BoyaMarkasi = $boya ORDER BY Numara";
         komut.Parameters.AddWithValue("$boya", boyaMarkasi);
         using SqliteDataReader okuyucu = komut.ExecuteReader();
         while (okuyucu.Read())

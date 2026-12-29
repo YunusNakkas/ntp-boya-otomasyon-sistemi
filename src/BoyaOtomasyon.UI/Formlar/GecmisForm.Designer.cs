@@ -213,7 +213,7 @@ partial class GecmisForm
         btnAc.Name = "btnAc";
         btnAc.Size = new System.Drawing.Size(150, 36);
         btnAc.TabIndex = 5;
-        btnAc.Text = "Ana ekranda aç";
+        btnAc.Text = "Karışımda aç";
         btnAc.Click += btnAc_Click;
         //
         // btnKapat

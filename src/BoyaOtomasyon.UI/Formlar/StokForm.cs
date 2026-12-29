@@ -7,7 +7,7 @@ using DevExpress.XtraGrid.Views.Grid;
 namespace BoyaOtomasyon.UI.Formlar;
 
 /// <summary>Boyaların stokunu, alış fiyatını ve uyarı sınırını düzenler.</summary>
-public partial class StokForm : XtraForm
+public partial class StokForm : XtraForm, ISayfa
 {
     private readonly StokServisi _stokServisi;
     private List<StokKalemi> _kalemler = new List<StokKalemi>();
@@ -58,6 +58,7 @@ public partial class StokForm : XtraForm
         _kalemler = _stokServisi.Listele(_boyaMarkasi);
         grdStok.DataSource = _kalemler;
         _degisti = false;
+        SilmeyiGuncelle();
         OzetiYenile();
     }
 
@@ -95,7 +96,29 @@ public partial class StokForm : XtraForm
         {
             return Kaydet();
         }
-        return yanit == DialogResult.No;
+        if (yanit == DialogResult.No)
+        {
+            Yukle();
+            return true;
+        }
+        return false;
+    }
+
+    public void SayfaOlarakHazirla()
+    {
+        btnKapat.Visible = false;
+    }
+
+    public void Yenile()
+    {
+        int satir = gvwStok.FocusedRowHandle;
+        Yukle();
+        gvwStok.FocusedRowHandle = satir;
+    }
+
+    public bool Ayrilabilir()
+    {
+        return DegisiklikSorusu();
     }
 
     private bool TabloyuBitir()
@@ -142,17 +165,62 @@ public partial class StokForm : XtraForm
         }
         string numara = secilen.UrunNumarasi;
         Yukle();
-        gvwStok.FocusedRowHandle = gvwStok.LocateByValue("UrunNumarasi", numara);
-        if (gvwStok.GetFocusedRow() is not StokKalemi kalem)
+        SatiraGit(numara);
+        using StokHareketForm form = new StokHareketForm(_stokServisi, _kalemler, numara, cikar);
+        if (form.ShowDialog(this) == DialogResult.OK)
+        {
+            numara = form.UrunNumarasi;
+            Yukle();
+            SatiraGit(numara);
+        }
+    }
+
+    private void btnYeni_Click(object? sender, EventArgs e)
+    {
+        if (!DegisiklikSorusu())
         {
             return;
         }
-        using StokHareketForm form = new StokHareketForm(_stokServisi, kalem, cikar);
+        using YeniBoyaForm form = new YeniBoyaForm(_stokServisi, _boyaMarkasi);
         if (form.ShowDialog(this) == DialogResult.OK)
         {
             Yukle();
-            gvwStok.FocusedRowHandle = gvwStok.LocateByValue("UrunNumarasi", numara);
+            SatiraGit(form.UrunNumarasi);
         }
+    }
+
+    private void btnSil_Click(object? sender, EventArgs e)
+    {
+        if (!DegisiklikSorusu() || gvwStok.GetFocusedRow() is not StokKalemi kalem)
+        {
+            return;
+        }
+        if (XtraMessageBox.Show(this, kalem.Baslik + " ve " + kalem.Gram.ToString("#,0.##") + " g stoku silinsin mi?",
+            "Boyayı sil", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+        {
+            return;
+        }
+        IslemSonucu sonuc = _stokServisi.UrunSil(kalem.BoyaMarkasi, kalem.UrunNumarasi);
+        if (!sonuc.Basarili)
+        {
+            XtraMessageBox.Show(this, sonuc.Mesaj, "Boya silinemedi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+        Yukle();
+    }
+
+    private void SatiraGit(string urunNumarasi)
+    {
+        gvwStok.FocusedRowHandle = gvwStok.LocateByValue("UrunNumarasi", urunNumarasi);
+    }
+
+    private void SilmeyiGuncelle()
+    {
+        btnSil.Enabled = gvwStok.GetFocusedRow() is StokKalemi { KendiUrunu: true };
+    }
+
+    private void gvwStok_FocusedRowChanged(object? sender, FocusedRowChangedEventArgs e)
+    {
+        SilmeyiGuncelle();
     }
 
     private void gvwStok_CellValueChanged(object? sender, CellValueChangedEventArgs e)

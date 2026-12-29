@@ -65,6 +65,8 @@ Yeni istekler buraya tarih ve sorumlu ajanla eklenir.
 
 - [x] K15 (2026-12-29, Claude): Stok ekranında **Stoka ekle** ve **Stoktan çıkar** düğmeleri; satış ekranında kâr yazılırken fiyatın anında doğru hesaplanması
 
+- [x] K16 (2026-12-29, Claude): Stoka ekle ve çıkar penceresinde boya seçimi; katalogda olmayan **yeni boya** ekleme (kendi tariflerde de kullanılır, `TumUrunler` görünümü)
+
 ## Arayüz yenileme (2026-12-29, kullanıcı isteği)
 
 Amaç: uygulama satışa hazır bir ürün gibi görünsün. Claude ve Codex birlikte yapar.
@@ -207,6 +209,7 @@ Kullanıcının isteği: stok takibi, maliyet ve satış, plaka ve müşteri kay
 | `StokServisi` | `Listele(boyaMarkasi)` | `List<StokKalemi>` |
 | `StokServisi` | `Kaydet(kalemler)` | `IslemSonucu` |
 | `StokServisi` | `Hareket(boyaMarkasi, urunNumarasi, gram, cikar)` | `IslemSonucu` |
+| `StokServisi` | `YeniUrun(kalem)` / `UrunSil(boyaMarkasi, urunNumarasi)` | `IslemSonucu` |
 | `StokServisi` | `MaliyetHesapla(boyaMarkasi, satirlar)` | `MaliyetSonucu` |
 | `SatisServisi` | `Kaydet(satis, satirlar)` | `IslemSonucu` |
 | `SatisServisi` | `Listele(ilkGun, sonGun)` (günler dahil) | `List<Satis>` |
@@ -228,8 +231,8 @@ Kullanıcının isteği: arayüz, örnek gösterdiği iki öğrenci projesinin t
 | G5 | Claude | yeni `OzetForm.*` | G3 |
 | G6 | Claude | Son denetim, README, `docs/`, `.exe` paketi | G1-G5 |
 
-- [~] G1 (Claude): Sözleşme ve ortak görünüm. `ISayfa.cs` ve `Ozet.cs` hazır, G3 ve G4 başlayabilir.
-- [~] G2 (Claude): Sol menü ve sayfa geçişi
+- [x] G1 (Claude): Sözleşme ve ortak görünüm. `ISayfa.cs` ve `Ozet.cs` hazır, G3 ve G4 başlayabilir.
+- [x] G2 (Claude): Sol menü ve sayfa geçişi
 - [x] G3 (Codex): `OzetServisi(Veritabani veritabani)`, `Ozet Getir(DateTime gun)`: `gun` hangi aydaysa o ayın özeti. Alanların anlamı `Ozet.cs` içinde yazar.
   - `SatisServisi.Listele` ve `StokServisi.Listele` kullanılır, hesap yinelenmez. `HexRenk`, satışın hesabındaki araç markası ve renk koduyla `Renkler` tablosundan bulunur.
   - Testler: boş veritabanı, iptal edilen satış, ay sınırları, 5'ten fazla renkte "Diğer", önceki ay, azalan boya.
@@ -238,8 +241,8 @@ Kullanıcının isteği: arayüz, örnek gösterdiği iki öğrenci projesinin t
   - `MusterilerForm`: `public event EventHandler? AracSecildi`. `GecmisForm`: `public event EventHandler? KayitSecildi`. **Ana ekranda aç** olayı tetikler, `SecilenArac` / `SecilenKayit` önceden dolar; `DialogResult` davranışı kalır.
   - `GecmisForm`: `public Profil? Profil { get; set; }`, profil değişince ana pencere yeniler.
   - İçerik alanı en az 992x640 (%100 ölçek); `MinimumSize` ana pencerede sıfırlanır, bu boyutta hiçbir şey kesilmemeli.
-- [ ] G5 (Claude): Özet sayfası: rakam kartları, günlük satış grafiği, renk payları, son satışlar, azalan boyalar
-- [ ] G6 (Claude): Son denetim ve paket
+- [x] G5 (Claude): Özet sayfası: rakam kartları, günlük satış grafiği, renk payları, son satışlar, azalan boyalar
+- [x] G6 (Claude): Son denetim ve paket
 
 ## Servis sözleşmesi
 UI yalnızca bu servisleri çağırır, SQL yazmaz.

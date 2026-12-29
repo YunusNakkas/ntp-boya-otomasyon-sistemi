@@ -133,6 +133,45 @@ public class StokSatisTestleri : IDisposable
     }
 
     [Fact]
+    public void YeniBoyaStoktaVeTarifteKullanilirKatalogYenilenirkenKorunur()
+    {
+        StokKalemi yeni = Kalem(" ozel 1 ", 250m, 500m);
+        yeni.UrunAdi = "Özel sedef";
+        Assert.True(_stok.YeniUrun(yeni).Basarili);
+        StokKalemi ayni = Kalem("Ozel 1", 1m, 1m);
+        ayni.UrunAdi = "Başka";
+        Assert.False(_stok.YeniUrun(ayni).Basarili);
+        StokKalemi katalogdaki = Kalem("mix 151", 1m, 1m);
+        katalogdaki.UrunAdi = "Beyaz";
+        Assert.False(_stok.YeniUrun(katalogdaki).Basarili);
+        Assert.False(_stok.YeniUrun(Kalem("ADSIZ", 1m, 1m)).Basarili);
+
+        using (SqliteConnection baglanti = _veritabani.BaglantiAc())
+        {
+            Veritabani.Calistir(baglanti, null, "PRAGMA user_version = 0");
+        }
+        _veritabani.Hazirla();
+        Assert.Equal(18, _stok.Listele(Boya).Count);
+        Assert.Equal(250m, Gram("OZEL 1"));
+
+        TarifServisi tarifler = new TarifServisi(_veritabani);
+        Tarif tarif = new Tarif();
+        tarif.Marka = "Toyota";
+        tarif.Kod = "K1";
+        tarif.Ad = "Deneme";
+        tarif.BoyaMarkasi = Boya;
+        tarif.Satirlar.Add(Satir("OZEL 1", 100m));
+        Assert.True(tarifler.Kaydet(tarif).Basarili);
+        Assert.Equal("Özel sedef", Assert.Single(tarifler.Getir("Toyota", "K1", Boya)!.Satirlar).UrunAdi);
+
+        Assert.False(_stok.UrunSil(Boya, "OZEL 1").Basarili);
+        Assert.True(tarifler.Sil("Toyota", "K1", Boya));
+        Assert.True(_stok.UrunSil(Boya, "OZEL 1").Basarili);
+        Assert.False(_stok.UrunSil(Boya, "MIX 151").Basarili);
+        Assert.Equal(17, _stok.Listele(Boya).Count);
+    }
+
+    [Fact]
     public void HataliStokHicbirKalemiDegistirmez()
     {
         StokGir(100m, 100m);

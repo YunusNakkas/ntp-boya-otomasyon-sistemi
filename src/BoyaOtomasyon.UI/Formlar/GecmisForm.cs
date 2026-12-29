@@ -42,7 +42,7 @@ public partial class GecmisForm : XtraForm, ISayfa
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public Profil? Profil { get; set; }
 
-    /// <summary>"Ana ekranda aç" ile seçilen kayıt.</summary>
+    /// <summary>"Karışımda aç" ile seçilen kayıt.</summary>
     public HesapKaydi? SecilenKayit { get; private set; }
 
     public GecmisForm(GecmisServisi gecmisServisi, int kullaniciId, Profil? profil = null)
@@ -71,7 +71,7 @@ public partial class GecmisForm : XtraForm, ISayfa
 
     private void gvwHesaplar_CustomDrawEmptyForeground(object? sender, DevExpress.XtraGrid.Views.Base.CustomDrawEventArgs e)
     {
-        Tema.BosTabloMesaji(e, "Kayıtlı hesap yok. Ana ekranda bir karışım hesapladığınızda burada görünür.");
+        Tema.BosTabloMesaji(e, "Kayıtlı hesap yok. Karışım sayfasında bir karışım hesapladığınızda burada görünür.");
     }
 
     private void SatirlariGoster()

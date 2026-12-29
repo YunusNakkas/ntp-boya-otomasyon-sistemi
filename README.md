@@ -4,9 +4,13 @@ Windows için geliştirilen bu uygulama, seçtiğiniz araç ve boya koduna göre
 
 > Boya ürün numaraları üretici belgelerinden alınmıştır, ancak **formül gramları eğitim amaçlı örnektir**. Bu değerlerle gerçek boya hazırlamayın. Kaynaklar: [KAYNAKLAR.md](KAYNAKLAR.md)
 
+![Özet sayfası: aylık satış, kâr, günlük grafik ve azalan boyalar](docs/ozet.png)
+
+Girişten sonra **Özet** sayfası açılır: ayın satışı ve kârı, günlük satış grafiği, en çok satılan renkler, son satışlar ve azalan boyalar. Diğer sayfalara soldaki menüden geçilir.
+
 ## Boya kodu sorgulama
 
-Araç seçmeden aramak için ana ekranda **Kodla ara** düğmesine basın. Kodu baştaki sıfırlarla birlikte tam yazın. Örneğin **356B** için **Fiat Doblo** satırını ve **2020** yılını seçin. **Seçimi aç** ile bilgileri ana ekrana aktarın.
+Araç seçmeden aramak için **Karışım** sayfasında **Boya koduyla ara** düğmesine basın. Kodu baştaki sıfırlarla birlikte tam yazın. Örneğin **356B** için **Fiat Doblo** satırını ve **2020** yılını seçin. **Seçimi aç** ile bilgileri Karışım sayfasına aktarın.
 
 Katalogda 32 marka ve 611 model var. 597 modelde toplam 7.574 farklı kod metni aranabilir. Model ve yıl kapsamı kaynağa göre değişir. İlk açılışta uygulama kataloğu yeniler ve kullanıcı hesaplarını korur.
 
@@ -17,7 +21,7 @@ Katalogda 32 marka ve 611 model var. 597 modelde toplam 7.574 farklı kod metni 
 
 ## Kaynak koddan çalıştırma
 
-Windows üzerinde .NET 10 SDK ve x64 .NET 10 Desktop Runtime gerekir. Proje win-x64 hedefler. DevExpress.Win.Grid 26.1.5 paketine erişiminizi ve DevExpress lisansınızı yapılandırın. Lisans anahtarlarını depoya eklemeyin.
+Windows üzerinde .NET 10 SDK ve x64 .NET 10 Desktop Runtime gerekir. Proje win-x64 hedefler. DevExpress.Win.Grid ve DevExpress.Win.Charts 26.1.5 paketlerine erişiminizi ve DevExpress lisansınızı yapılandırın. Lisans anahtarlarını depoya eklemeyin.
 
 Depoyu indirip çözümün bulunduğu klasörde PowerShell açın.
 
@@ -35,7 +39,7 @@ dotnet run --project src/BoyaOtomasyon.UI --no-build
 
 ![Giriş ve üyelik seçenekleri](docs/giris.png)
 
-2. Marka alanına **Toyota**, model alanına **Corolla**, yıl alanına **2020** yazın. Yazdıkça uygun öneriler açılır.
+2. Soldaki menüden **Karışım** sayfasını açın. Marka alanına **Toyota**, model alanına **Corolla**, yıl alanına **2020** yazın. Yazdıkça uygun öneriler açılır.
 3. Listeden **040 – Super White** seçin veya kod alanına baştaki sıfırı koruyarak **040** yazın.
 4. Boya markasını (**Standox Standoblue** veya **Duxone Basecoat**) seçin, miktarı **2 litre** yapıp **Hesapla** düğmesine basın. Ondalık miktarı virgülle veya noktayla yazabilirsiniz: `1,5` ve `1.5` aynıdır.
 
@@ -61,8 +65,8 @@ Elinizde gerçek bir tarif varsa **Tarifimi gir** ile boya koduna 1 litrelik gra
 
 ## Stok, müşteri ve satış
 
-1. **Stok** ekranında her boyanın elinizdeki gramını, KDV hariç kilo fiyatını ve uyarı sınırını yazın. Yeni aldığınız boya için satırı seçip **Stoka ekle**, dökülen veya satış dışı kullanılan boya için **Stoktan çıkar** düğmesine basın. Azalan boya kırmızı görünür ve üst şeritteki düğmede sayısı yazar: `Stok (2)`.
-2. **Müşteriler** ekranında müşteriyi plakası, telefonu ve araç rengiyle kaydedin. **Ana ekranda aç** aracı ve boya kodunu ana ekrana taşır.
+1. **Stok** ekranında her boyanın elinizdeki gramını, KDV hariç kilo fiyatını ve uyarı sınırını yazın. Yeni aldığınız boya için **Stoka ekle**, dökülen veya satış dışı kullanılan boya için **Stoktan çıkar** düğmesine basıp boyayı listeden seçin. Listede olmayan boyayı **Yeni boya** ile ekleyin; kendi tariflerinizde de kullanabilirsiniz. Azalan boya kırmızı görünür ve menüde sayısı yazar: `Stok (2)`.
+2. **Müşteriler** ekranında müşteriyi plakası, telefonu ve araç rengiyle kaydedin. **Karışımda aç** aracı ve boya kodunu Karışım sayfasına taşır.
 3. Karışımı hesaplayıp **Satışı kaydet** düğmesine basın. Maliyet stok fiyatlarından gelir; kâr ve KDV oranıyla fiyat önerilir, fiyatı elle de değiştirebilirsiniz. Boyalar yalnızca satış kaydedilince stoktan düşer.
 4. **Satışlar** ekranı seçilen tarihler için satış, maliyet ve kârı gösterir. İptal edilen satışın boyaları stoka geri eklenir.
 
@@ -72,11 +76,11 @@ Stok, müşteri ve satışlar bu bilgisayardaki bütün kullanıcılar için ort
 
 ## Hesap geçmişi ve karışım fişi
 
-Her yeni hesap, oturum açan kullanıcının geçmişine kaydedilir. Sağ üstteki **Geçmiş** ile eski hesapları görebilir, birini **Ana ekranda aç** ile yeniden açabilir, **PDF kaydet** veya **Yazdır** ile fişini alabilirsiniz.
+Her yeni hesap, oturum açan kullanıcının geçmişine kaydedilir. Menüdeki **Geçmiş** ile eski hesapları görebilir, birini **Karışımda aç** ile yeniden açabilir, **PDF kaydet** veya **Yazdır** ile fişini alabilirsiniz.
 
 ## Profil
 
-Sağ üstteki **Profilim** ile görev, telefon ve e-posta gibi kişisel bilgilerinizi; bayi adı, bayi kodu, bayisi olduğunuz marka, vergi ve adres bilgilerinizi kaydedebilirsiniz. Bayi adı ana ekranın üst şeridinde; bayi adı, telefon, il/ilçe ve hazırlayanın adı karışım fişinde görünür. **Parola değiştir** düğmesi de bu ekrandadır. Bilgiler yalnızca bu bilgisayardaki veritabanında saklanır.
+Menünün altındaki **Profilim** ile görev, telefon ve e-posta gibi kişisel bilgilerinizi; bayi adı, bayi kodu, bayisi olduğunuz marka, vergi ve adres bilgilerinizi kaydedebilirsiniz. Bayi adı menüde; bayi adı, telefon, il/ilçe ve hazırlayanın adı karışım fişinde görünür. **Parola değiştir** düğmesi de bu ekrandadır. Bilgiler yalnızca bu bilgisayardaki veritabanında saklanır.
 
 ![Profil ekranı](docs/profil.png)
 

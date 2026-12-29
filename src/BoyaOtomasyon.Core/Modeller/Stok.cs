@@ -12,6 +12,14 @@ public class StokKalemi
     /// <summary>Stok bu miktara inince uyarılır; 0 ise uyarı yoktur.</summary>
     public decimal UyariGram { get; set; }
 
+    /// <summary>Katalogda olmayan, kullanıcının eklediği boya.</summary>
+    public bool KendiUrunu { get; set; }
+
+    public string Baslik
+    {
+        get { return UrunNumarasi + " - " + UrunAdi; }
+    }
+
     public bool Azaldi
     {
         get { return UyariGram > 0 && Gram <= UyariGram; }

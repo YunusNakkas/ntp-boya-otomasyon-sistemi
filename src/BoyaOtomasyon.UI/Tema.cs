@@ -1,3 +1,4 @@
+using System.Drawing.Drawing2D;
 using DevExpress.LookAndFeel;
 using DevExpress.Utils;
 using DevExpress.XtraEditors;
@@ -12,7 +13,7 @@ namespace BoyaOtomasyon.UI;
 /// </summary>
 public static class Tema
 {
-    public static readonly Color Zemin = Color.FromArgb(233, 234, 235);
+    public static readonly Color Zemin = Color.FromArgb(238, 239, 240);
     public static readonly Color Kagit = Color.White;
     public static readonly Color Murekkep = Color.FromArgb(32, 35, 38);
     public static readonly Color Soluk = Color.FromArgb(92, 97, 102);
@@ -47,12 +48,18 @@ public static class Tema
         form.Appearance.Options.UseBackColor = true;
     }
 
-    /// <summary>Alanları gruplayan beyaz, ince çerçeveli yüzey.</summary>
+    /// <summary>Alanları gruplayan beyaz, yuvarlak köşeli kart.</summary>
     public static void Yuzey(PanelControl panel)
     {
-        // WXI kabuğu çerçeveli panelde zemin rengini yok sayar; bu yüzden çerçeve ayrıca çizilir.
+        Yuzey(panel, Kagit);
+    }
+
+    /// <summary>Verilen renkte yuvarlak köşeli kart.</summary>
+    public static void Yuzey(PanelControl panel, Color renk)
+    {
+        // WXI kabuğu çerçeveli panelde zemin rengini yok sayar; bu yüzden köşeler ve çerçeve ayrıca çizilir.
         panel.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-        panel.Appearance.BackColor = Kagit;
+        panel.Appearance.BackColor = renk;
         panel.Appearance.Options.UseBackColor = true;
         panel.Paint += Yuzey_Paint;
         panel.Resize += Yuzey_Resize;
@@ -60,13 +67,26 @@ public static class Tema
 
     private static void Yuzey_Paint(object? sender, PaintEventArgs e)
     {
-        if (sender is PanelControl panel)
+        if (sender is not PanelControl panel)
         {
-            using Pen kalem = new Pen(Cizgi);
-            e.Graphics.DrawRectangle(kalem, 0, 0, panel.Width - 1, panel.Height - 1);
+            return;
         }
+        int cap = panel.LogicalToDeviceUnits(16);
+        Rectangle alan = new Rectangle(0, 0, panel.Width - 1, panel.Height - 1);
+        using GraphicsPath kart = new GraphicsPath();
+        kart.AddArc(alan.Left, alan.Top, cap, cap, 180, 90);
+        kart.AddArc(alan.Right - cap, alan.Top, cap, cap, 270, 90);
+        kart.AddArc(alan.Right - cap, alan.Bottom - cap, cap, cap, 0, 90);
+        kart.AddArc(alan.Left, alan.Bottom - cap, cap, cap, 90, 90);
+        kart.CloseFigure();
+        using Region koseler = new Region(panel.ClientRectangle);
+        koseler.Exclude(kart);
+        using SolidBrush zemin = new SolidBrush(Zemin);
+        e.Graphics.FillRegion(zemin, koseler);
+        e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+        using Pen kalem = new Pen(panel.Appearance.BackColor == Kagit ? Cizgi : panel.Appearance.BackColor);
+        e.Graphics.DrawPath(kalem, kart);
     }
-
     /// <summary>Boyut değişince eski çerçevenin izi kalmasın.</summary>
     private static void Yuzey_Resize(object? sender, EventArgs e)
     {
@@ -101,14 +121,44 @@ public static class Tema
         }
     }
 
-    /// <summary>Koyu üst şerit üzerindeki düğme.</summary>
-    public static void SeritDugmesi(SimpleButton dugme)
+    /// <summary>Koyu sol menüdeki düğme. Simge, Windows'un simge yazı tipinden çizilir.</summary>
+    public static void MenuDugmesi(SimpleButton dugme, string simge)
     {
-        DugmeBoya(dugme.Appearance, Color.FromArgb(58, 63, 68), Color.White);
-        DugmeBoya(dugme.AppearanceHovered, Color.FromArgb(78, 84, 90), Color.White);
+        dugme.ImageOptions.Image = SimgeCiz(simge, dugme.LogicalToDeviceUnits(20));
+        dugme.ImageOptions.Location = DevExpress.XtraEditors.ImageLocation.MiddleLeft;
+        dugme.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
+        dugme.ImageOptions.ImageToTextIndent = dugme.LogicalToDeviceUnits(12);
+        dugme.Padding = new Padding(dugme.LogicalToDeviceUnits(8), 0, 0, 0);
+        DugmeBoya(dugme.AppearanceHovered, Color.FromArgb(58, 63, 68), Color.White);
         DugmeBoya(dugme.AppearancePressed, Color.FromArgb(46, 50, 54), Color.White);
+        MenuSecimi(dugme, false);
     }
 
+    /// <summary>Açık sayfanın menü düğmesini vurgular.</summary>
+    public static void MenuSecimi(SimpleButton dugme, bool secili)
+    {
+        DugmeBoya(dugme.Appearance, secili ? Vurgu : Murekkep, secili ? Color.White : Cizgi);
+        foreach (AppearanceObject gorunum in new[] { dugme.Appearance, dugme.AppearanceHovered, dugme.AppearancePressed })
+        {
+            gorunum.TextOptions.HAlignment = HorzAlignment.Near;
+            gorunum.Options.UseTextOptions = true;
+        }
+    }
+
+    private static Bitmap SimgeCiz(string simge, int kenar)
+    {
+        using Font aday = new Font("Segoe Fluent Icons", 10F);
+        string aile = aday.Name == "Segoe Fluent Icons" ? aday.Name : "Segoe MDL2 Assets";
+        Bitmap resim = new Bitmap(kenar, kenar);
+        using Graphics cizim = Graphics.FromImage(resim);
+        cizim.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+        using Font yazi = new Font(aile, kenar * 0.8F, GraphicsUnit.Pixel);
+        using StringFormat bicim = new StringFormat(StringFormat.GenericTypographic);
+        bicim.Alignment = StringAlignment.Center;
+        bicim.LineAlignment = StringAlignment.Center;
+        cizim.DrawString(simge, yazi, Brushes.White, new RectangleF(0, 0, kenar, kenar), bicim);
+        return resim;
+    }
     public static void Etiket(LabelControl etiket, Font font, Color renk)
     {
         etiket.Appearance.Font = font;

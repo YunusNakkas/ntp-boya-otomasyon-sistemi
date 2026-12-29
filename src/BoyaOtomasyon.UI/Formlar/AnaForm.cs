@@ -26,6 +26,8 @@ public partial class AnaForm : XtraForm
     private readonly StokServisi _stokServisi;
     private readonly SatisServisi _satisServisi;
     private readonly MusteriServisi _musteriServisi;
+    private readonly OzetServisi _ozetServisi;
+    private readonly Dictionary<SimpleButton, XtraForm> _sayfalar = new Dictionary<SimpleButton, XtraForm>();
     private readonly int _kullaniciId;
 
     private List<Marka> _markalar = new List<Marka>();
@@ -35,6 +37,7 @@ public partial class AnaForm : XtraForm
     private Renk? _secilenRenk;
     private Tarif? _tarif;
     private HesapKaydi? _sonHesap;
+    private SimpleButton? _acikMenu;
     private MusteriAraci? _musteriAraci;
     private Profil _profil = new Profil();
 
@@ -54,6 +57,7 @@ public partial class AnaForm : XtraForm
         _stokServisi = new StokServisi(veritabani);
         _satisServisi = new SatisServisi(veritabani);
         _musteriServisi = new MusteriServisi(veritabani);
+        _ozetServisi = new OzetServisi(veritabani);
         InitializeComponent();
         _kullaniciServisi = new KullaniciServisi(veritabani);
         _profilServisi = new ProfilServisi(veritabani);
@@ -64,17 +68,24 @@ public partial class AnaForm : XtraForm
     private void GorunumuUygula()
     {
         Tema.FormuHazirla(this);
-        Tema.UstSerit(pnlUst, lblUygulama);
+        Tema.UstSerit(pnlMenu, lblUygulama);
+        lblUygulama.Text = "Boya Otomasyon";
         Tema.Etiket(lblKarsilama, Tema.Govde, Tema.Cizgi);
-        lblKarsilama.Appearance.TextOptions.HAlignment = HorzAlignment.Far;
         lblKarsilama.Appearance.TextOptions.WordWrap = WordWrap.NoWrap;
         lblKarsilama.Appearance.TextOptions.Trimming = Trimming.EllipsisCharacter;
-        Tema.SeritDugmesi(btnProfil);
-        Tema.SeritDugmesi(btnKodAra);
-        Tema.SeritDugmesi(btnGecmis);
-        Tema.SeritDugmesi(btnMusteriler);
-        Tema.SeritDugmesi(btnStok);
-        Tema.SeritDugmesi(btnSatislar);
+        Tema.MenuDugmesi(btnOzet, "\uE80F");
+        Tema.MenuDugmesi(btnKarisim, "\uE790");
+        Tema.MenuDugmesi(btnMusteriler, "\uE716");
+        Tema.MenuDugmesi(btnSatislar, "\uE7BF");
+        Tema.MenuDugmesi(btnStok, "\uE7B8");
+        Tema.MenuDugmesi(btnGecmis, "\uE81C");
+        Tema.MenuDugmesi(btnProfil, "\uE77B");
+        foreach (PanelControl alan in new[] { pnlIcerik, pnlSayfa })
+        {
+            alan.Appearance.BackColor = Tema.Zemin;
+            alan.Appearance.Options.UseBackColor = true;
+        }
+        Tema.Etiket(lblSayfaBaslik, Tema.Baslik, Tema.Murekkep);
 
         Tema.Yuzey(pnlArac);
         Tema.Yuzey(pnlRenk);
@@ -127,9 +138,115 @@ public partial class AnaForm : XtraForm
             cmbBoyaMarkasi.Properties.Items.Add(boyaMarkasi);
         }
         cmbBoyaMarkasi.SelectedIndex = 0;
-        StokUyarisiniYenile();
 
         RenkleriYenile();
+        SayfaAc(btnOzet);
+    }
+
+    private void Menu_Click(object? sender, EventArgs e)
+    {
+        if (sender is SimpleButton dugme)
+        {
+            SayfaAc(dugme);
+        }
+    }
+
+    /// <summary>Menü düğmesinin sayfasını sağ alanda gösterir. Karışım sayfası ana formun kendi panelidir.</summary>
+    private void SayfaAc(SimpleButton dugme)
+    {
+        if (dugme == _acikMenu || !AcikSayfaBirakilabilir())
+        {
+            return;
+        }
+
+        Control yeni = pnlSayfa;
+        if (dugme != btnKarisim)
+        {
+            if (!_sayfalar.TryGetValue(dugme, out XtraForm? form))
+            {
+                form = SayfaOlustur(dugme);
+                _sayfalar.Add(dugme, form);
+            }
+            ((ISayfa)form).Yenile();
+            yeni = form;
+        }
+        yeni.Show();
+        yeni.BringToFront();
+        foreach (Control sayfa in pnlIcerik.Controls)
+        {
+            sayfa.Visible = sayfa == yeni;
+        }
+
+        if (_acikMenu != null)
+        {
+            Tema.MenuSecimi(_acikMenu, false);
+        }
+        Tema.MenuSecimi(dugme, true);
+        _acikMenu = dugme;
+        // Enter yalnızca Karışım sayfasında hesaplama başlatır.
+        AcceptButton = dugme == btnKarisim ? btnHesapla : null;
+        StokUyarisiniYenile();
+        yeni.SelectNextControl(null, true, true, true, false);
+    }
+
+    private bool AcikSayfaBirakilabilir()
+    {
+        return _acikMenu == null || !_sayfalar.TryGetValue(_acikMenu, out XtraForm? form) || ((ISayfa)form).Ayrilabilir();
+    }
+
+    private XtraForm SayfaOlustur(SimpleButton dugme)
+    {
+        XtraForm form;
+        if (dugme == btnMusteriler)
+        {
+            MusterilerForm musteriler = new MusterilerForm(_musteriServisi, _satisServisi);
+            musteriler.AracSecildi += Musteriler_AracSecildi;
+            form = musteriler;
+        }
+        else if (dugme == btnSatislar)
+        {
+            form = new SatislarForm(_satisServisi);
+        }
+        else if (dugme == btnStok)
+        {
+            form = new StokForm(_stokServisi, BoyaMarkaAdlari(), cmbBoyaMarkasi.Text);
+        }
+        else if (dugme == btnGecmis)
+        {
+            GecmisForm gecmis = new GecmisForm(_gecmisServisi, _kullaniciId, _profil);
+            gecmis.KayitSecildi += Gecmis_KayitSecildi;
+            form = gecmis;
+        }
+        else
+        {
+            OzetForm ozet = new OzetForm(_ozetServisi);
+            ozet.KarisimIstendi += Ozet_KarisimIstendi;
+            ozet.StokIstendi += Ozet_StokIstendi;
+            form = ozet;
+        }
+        form.TopLevel = false;
+        form.FormBorderStyle = FormBorderStyle.None;
+        form.StartPosition = FormStartPosition.Manual;
+        form.MinimumSize = Size.Empty;
+        form.Dock = DockStyle.Fill;
+        ((ISayfa)form).SayfaOlarakHazirla();
+        pnlIcerik.Controls.Add(form);
+        return form;
+    }
+
+    private void Ozet_KarisimIstendi(object? sender, EventArgs e)
+    {
+        SayfaAc(btnKarisim);
+    }
+
+    private void Ozet_StokIstendi(object? sender, EventArgs e)
+    {
+        SayfaAc(btnStok);
+    }
+
+    private void AnaForm_FormClosing(object? sender, FormClosingEventArgs e)
+    {
+        e.Cancel = !AcikSayfaBirakilabilir();
     }
 
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
@@ -639,9 +756,9 @@ public partial class AnaForm : XtraForm
     private void StokUyarisiniYenile()
     {
         int azalan = 0;
-        foreach (object secenek in cmbBoyaMarkasi.Properties.Items)
+        foreach (string marka in BoyaMarkaAdlari())
         {
-            foreach (StokKalemi kalem in _stokServisi.Listele(secenek.ToString() ?? ""))
+            foreach (StokKalemi kalem in _stokServisi.Listele(marka))
             {
                 azalan += kalem.Azaldi ? 1 : 0;
             }
@@ -650,37 +767,29 @@ public partial class AnaForm : XtraForm
         btnStok.ToolTip = azalan > 0 ? azalan + " boya uyarı sınırının altında" : "";
     }
 
-    private void btnStok_Click(object? sender, EventArgs e)
+    private List<string> BoyaMarkaAdlari()
     {
-        List<string> markalar = new List<string>();
-        foreach (object secenek in cmbBoyaMarkasi.Properties.Items)
+        List<string> adlar = new List<string>();
+        foreach (BoyaMarkasi marka in _boyaServisi.BoyaMarkalariniGetir())
         {
-            markalar.Add(secenek.ToString() ?? "");
+            adlar.Add(marka.Ad);
         }
-        using StokForm form = new StokForm(_stokServisi, markalar, cmbBoyaMarkasi.Text);
-        form.ShowDialog(this);
-        StokUyarisiniYenile();
+        return adlar;
     }
 
-    private void btnSatislar_Click(object? sender, EventArgs e)
+    private void Musteriler_AracSecildi(object? sender, EventArgs e)
     {
-        using SatislarForm form = new SatislarForm(_satisServisi);
-        form.ShowDialog(this);
-        StokUyarisiniYenile();
-    }
-
-    private void btnMusteriler_Click(object? sender, EventArgs e)
-    {
-        using MusterilerForm form = new MusterilerForm(_musteriServisi, _satisServisi);
-        if (form.ShowDialog(this) == DialogResult.OK && form.SecilenArac != null)
+        if (sender is not MusterilerForm form || form.SecilenArac == null)
         {
-            _musteriAraci = form.SecilenArac;
-            chkMarkaGeneli.Checked = _musteriAraci.Model.Length == 0;
-            mruMarka.Text = _musteriAraci.Marka;
-            mruModel.Text = _musteriAraci.Model;
-            mruYil.Text = _musteriAraci.Yil > 0 ? _musteriAraci.Yil.ToString() : "";
-            txtKod.Text = _musteriAraci.RenkKodu;
+            return;
         }
+        _musteriAraci = form.SecilenArac;
+        chkMarkaGeneli.Checked = _musteriAraci.Model.Length == 0;
+        mruMarka.Text = _musteriAraci.Marka;
+        mruModel.Text = _musteriAraci.Model;
+        mruYil.Text = _musteriAraci.Yil > 0 ? _musteriAraci.Yil.ToString() : "";
+        txtKod.Text = _musteriAraci.RenkKodu;
+        SayfaAc(btnKarisim);
     }
 
     private void ProfiliYenile()
@@ -695,15 +804,14 @@ public partial class AnaForm : XtraForm
 
     private void btnProfil_Click(object? sender, EventArgs e)
     {
-        List<string> markalar = new List<string>();
-        foreach (BoyaMarkasi marka in _boyaServisi.BoyaMarkalariniGetir())
-        {
-            markalar.Add(marka.Ad);
-        }
-        using ProfilForm form = new ProfilForm(_profilServisi, _kullaniciServisi, _kullaniciId, markalar);
+        using ProfilForm form = new ProfilForm(_profilServisi, _kullaniciServisi, _kullaniciId, BoyaMarkaAdlari());
         if (form.ShowDialog(this) == DialogResult.OK)
         {
             ProfiliYenile();
+            if (_sayfalar.TryGetValue(btnGecmis, out XtraForm? sayfa) && sayfa is GecmisForm gecmis)
+            {
+                gecmis.Profil = _profil;
+            }
         }
     }
 
@@ -721,12 +829,12 @@ public partial class AnaForm : XtraForm
         }
     }
 
-    private void btnGecmis_Click(object? sender, EventArgs e)
+    private void Gecmis_KayitSecildi(object? sender, EventArgs e)
     {
-        using GecmisForm form = new GecmisForm(_gecmisServisi, _kullaniciId, _profil);
-        if (form.ShowDialog(this) == DialogResult.OK && form.SecilenKayit != null)
+        if (sender is GecmisForm form && form.SecilenKayit != null)
         {
             KaydiAc(form.SecilenKayit);
+            SayfaAc(btnKarisim);
         }
     }
 
