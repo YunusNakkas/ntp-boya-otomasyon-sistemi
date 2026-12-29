@@ -92,6 +92,42 @@ Amaç: uygulama satışa hazır bir ürün gibi görünsün. Claude ve Codex bir
 - [x] U5 (Codex): Karışım fişinin (PDF ve yazdırma) aynı görünüme uyması
 - [x] U6 (Claude): Son denetim, README ve `docs/` görüntüleri
 
+## Son gün: litre girişi ve profil (2026-12-29, kullanıcı isteği, TESLİM BUGÜN)
+
+Kullanıcının isteği: litreyi virgüllü yazmak zor, düzeltilsin. Kişisel bilgilerin ve hangi bayi olduğunun ayrıntılı durduğu bir profil bölümü olsun.
+
+**Teslim günü kuralı:** önce çalışan sürüm. Aşağıdakiler dışında yeni özellik eklenmez, kendi dosyalarınızın dışına çıkılmaz, yarım iş push edilmez.
+
+| Görev | Sorumlu | Dosyalar | Bekler |
+|---|---|---|---|
+| S1 | Claude | `AnaForm.*` (litre alanı) | - |
+| S2 | Claude | `Modeller/Profil.cs`, `Servisler/ProfilServisi.cs`, `Veritabani.cs`, `ProfilTestleri.cs` | - |
+| S3 | Claude | `ProfilForm.*`, `AnaForm.*` (profil düğmesi) | S2 |
+| S4 | Codex | `KullaniciServisi.cs`, yeni `ParolaDegistirForm.*`, yeni `ParolaTestleri.cs` | - |
+| S5 | Codex | `KarisimFisi.cs`, `GecmisForm.*` | S2 |
+| S6 | Claude | Son denetim, README, `docs/`, `.exe` paketi | S1-S5 |
+
+- [~] S1 (Claude): Litre alanı
+  - `1,5` ve `1.5` aynı sonucu verir. Nokta binlik ayırıcı sayılmaz (yoksa `1.5` sessizce 15 olur).
+  - Alana gelince içindeki sayı seçilir, yazınca eskisinin yerine geçer. `1` yazınca `1,00` diye araya girmez.
+  - Harf ve ikinci virgül yazılamaz. En çok iki ondalık. Sınır uyarısı (0,1-100) aynen kalır.
+- [~] S2 (Claude): Profil verisi. Mevcut `boya.db` dosyaları bozulmadan yeni tablo eklenir; eski kullanıcıların profili boş gelir.
+- [ ] S3 (Claude): Profil ekranı
+  - Kişisel: ad soyad, kullanıcı adı (salt okunur), görev, telefon, e-posta
+  - Bayi: bayi adı, bayi kodu, bayisi olduğu marka, vergi dairesi, vergi no, il, ilçe, adres
+  - Ana ekranın üst şeridinde ad soyad ve bayi adı görünür, `Profilim` düğmesi ekranı açar.
+- [ ] S4 (Codex): Parola değiştirme
+  - `KullaniciServisi.ParolaDegistir(int kullaniciId, string eskiParola, string yeniParola)` → `IslemSonucu`. Eski parola doğrulanır, yeni parola en az 6 karakter olur ve yeni tuzla özetlenir.
+  - `ParolaDegistirForm(KullaniciServisi servis, int kullaniciId)`: eski parola, yeni parola, yeni parola tekrar. Profil ekranına düğmesini Claude bağlar.
+  - Testler: doğru değişim, yanlış eski parola, kısa yeni parola, başka kullanıcının etkilenmemesi.
+- [ ] S5 (Codex): Fişte bayi bilgisi
+  - `KarisimFisi` ve `GecmisForm` kurucularına sona `Profil? profil = null` eklenir; böylece mevcut çağrılar derlenmeye devam eder. `AnaForm`'dan profili Claude geçirir.
+  - Fişin üstünde bayi adı, telefon, il/ilçe ve hazırlayanın adı yazar. Boş alan için satır basılmaz. Vergi no ve e-posta fişe yazılmaz.
+- [ ] S6 (Claude): Son denetim ve paket
+
+**Sözleşme (S2):** `BoyaOtomasyon.Core.Modeller.Profil`, hepsi `string` ve boşsa `""`: `AdSoyad`, `KullaniciAdi`, `Gorev`, `Telefon`, `Eposta`, `BayiAdi`, `BayiKodu`, `BayiMarkasi`, `VergiDairesi`, `VergiNo`, `Il`, `Ilce`, `Adres`.
+`ProfilServisi.Getir(int kullaniciId)` → `Profil`, `ProfilServisi.Kaydet(int kullaniciId, Profil profil)` → `IslemSonucu`.
+
 ## Servis sözleşmesi
 
 UI yalnızca bu servisleri çağırır, SQL yazmaz.
