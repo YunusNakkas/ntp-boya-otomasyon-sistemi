@@ -109,6 +109,22 @@ internal static class AdaGoreFormul
         return RenkBul(Duzenle(renkAdi)).Length > 0;
     }
 
+    /// <summary>Addaki renk ailesi (Mavi, Gumus...) ve tonu: koyu -1, açık 1, belirtilmemiş 0. Rengi anlaşılmazsa aile boştur.</summary>
+    public static (string Aile, int Ton) AileBul(string renkAdi)
+    {
+        string ad = Duzenle(renkAdi);
+        int ton = 0;
+        if (Koyu.IsMatch(ad))
+        {
+            ton = -1;
+        }
+        else if (Acik.IsMatch(ad))
+        {
+            ton = 1;
+        }
+        return (RenkBul(ad), ton);
+    }
+
     /// <summary>Ürün kısaltması ve 1 litredeki gram; rengi anlaşılmazsa null.</summary>
     public static Dictionary<string, int>? Uret(string renkAdi)
     {

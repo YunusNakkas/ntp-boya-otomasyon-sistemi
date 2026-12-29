@@ -260,14 +260,14 @@ Kullanıcı aracın fotoğrafını açar, kaportada bir alan seçer. ML.NET K-Me
 | Y2 | Codex | yeni `Formlar/RenkTanimaForm.*` | sözleşme (hazır) |
 | Y3 | Claude | `RenkTanimaTestleri.cs`, `AnaForm.*` (düğme), README, `docs/`, son denetim | Y1, Y2 |
 
-- [~] Y1 (Claude): K-Means, renk ailesi ve kod önerisi
+- [x] Y1 (Claude): K-Means, renk ailesi ve kod önerisi
 - [~] Y2 (Codex): `RenkTanimaForm(RenkTanimaServisi servis, string arac, List<Renk> renkler)`, sonuç `Renk? SecilenRenk` ve `DialogResult.OK`
   - **Fotoğraf aç** (jpg, jpeg, png, bmp). Dosya kilitli kalmaz, EXIF yönü düzeltilir, bozuk dosyada anlaşılır mesaj verilir.
   - Resim oranı korunarak gösterilir; fareyle dikdörtgen seçilir. Seçim yoksa resmin ortadaki yarısı kullanılır. Seçilen alan resim koordinatına doğru çevrilir.
   - Seçilen alan en çok 120x120 piksele küçültülür, R,G,B sıralı `byte[]` olarak `BaskinRenkleriBul`'a verilir. Çağrı arka planda (`Task.Run`, lambda kullanmadan) yapılır; ekran donmaz, form kapanırsa hata çıkmaz.
   - Bulunan gruplar renk kutusu, aile ve yüzdeyle gösterilir; ilki seçilidir, başkasına tıklanınca `Oner` yeniden çağrılır.
   - Öneri tablosu: renk kutusu (`HexRenk` boşsa çapraz çizgi, `AnaForm.gvwRenkler_CustomDrawCell` gibi), Kod, Ad, Dayanak. **Kodu kullan** birincil düğme, çift tıklama da seçer.
-- [ ] Y3 (Claude): Testler, ana ekrana bağlama, son denetim
+- [~] Y3 (Claude): Testler, ana ekrana bağlama, son denetim
 
 ## Servis sözleşmesi
 UI yalnızca bu servisleri çağırır, SQL yazmaz.
