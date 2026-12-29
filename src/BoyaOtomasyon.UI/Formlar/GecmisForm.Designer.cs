@@ -41,19 +41,34 @@ partial class GecmisForm
         //
         // lblBos
         //
-        lblBos.Location = new System.Drawing.Point(24, 20);
+        var baslik = new DevExpress.XtraEditors.LabelControl();
+        baslik.Text = "Hesap geçmişi";
+        baslik.Location = new Point(24, 24);
+        Tema.Etiket(baslik, Tema.Baslik, Tema.Murekkep);
+        var uyari = new DevExpress.XtraEditors.LabelControl();
+        uyari.Text = "Örnek formül, gerçek boyada kullanmayın.";
+        uyari.Location = new Point(540, 36);
+        uyari.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        Tema.Etiket(uyari, Tema.GovdeKalin, Tema.Uyari);
+        var ayrinti = new DevExpress.XtraEditors.LabelControl();
+        ayrinti.Text = "Karışım bileşenleri";
+        ayrinti.Location = new Point(24, 302);
+        ayrinti.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        Tema.Etiket(ayrinti, Tema.Bolum, Tema.Murekkep);
+        Tema.Etiket(lblBos, Tema.Govde, Tema.Soluk);
+        lblBos.Location = new Point(48, 128);
         lblBos.Name = "lblBos";
         lblBos.TabIndex = 0;
-        lblBos.Text = "Henüz kayıtlı hesap yok.";
+        lblBos.Text = "Kayıtlı hesap yok. Ana ekranda bir karışım hesapladığınızda burada görünür.";
         lblBos.Visible = false;
         //
         // grdHesaplar
         //
         grdHesaplar.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-        grdHesaplar.Location = new System.Drawing.Point(24, 44);
+        grdHesaplar.Location = new System.Drawing.Point(24, 76);
         grdHesaplar.MainView = gvwHesaplar;
         grdHesaplar.Name = "grdHesaplar";
-        grdHesaplar.Size = new System.Drawing.Size(852, 270);
+        grdHesaplar.Size = new System.Drawing.Size(852, 210);
         grdHesaplar.TabIndex = 1;
         grdHesaplar.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gvwHesaplar });
         //
@@ -64,18 +79,15 @@ partial class GecmisForm
         gvwHesaplar.Name = "gvwHesaplar";
         gvwHesaplar.OptionsBehavior.Editable = false;
         gvwHesaplar.OptionsMenu.EnableColumnMenu = false;
-        gvwHesaplar.OptionsSelection.EnableAppearanceFocusedCell = false;
-        gvwHesaplar.OptionsView.ShowGroupPanel = false;
-        gvwHesaplar.OptionsView.ShowIndicator = false;
         gvwHesaplar.FocusedRowChanged += gvwHesaplar_FocusedRowChanged;
         //
         // grdSatirlar
         //
         grdSatirlar.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-        grdSatirlar.Location = new System.Drawing.Point(24, 330);
+        grdSatirlar.Location = new System.Drawing.Point(24, 342);
         grdSatirlar.MainView = gvwSatirlar;
         grdSatirlar.Name = "grdSatirlar";
-        grdSatirlar.Size = new System.Drawing.Size(852, 190);
+        grdSatirlar.Size = new System.Drawing.Size(852, 178);
         grdSatirlar.TabIndex = 2;
         grdSatirlar.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gvwSatirlar });
         //
@@ -86,9 +98,6 @@ partial class GecmisForm
         gvwSatirlar.Name = "gvwSatirlar";
         gvwSatirlar.OptionsBehavior.Editable = false;
         gvwSatirlar.OptionsMenu.EnableColumnMenu = false;
-        gvwSatirlar.OptionsSelection.EnableAppearanceFocusedCell = false;
-        gvwSatirlar.OptionsView.ShowGroupPanel = false;
-        gvwSatirlar.OptionsView.ShowIndicator = false;
         //
         // colTarih
         //
@@ -224,7 +233,15 @@ partial class GecmisForm
         AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
         AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
         CancelButton = btnKapat;
-        ClientSize = new System.Drawing.Size(900, 590);
+        ClientSize = new System.Drawing.Size(900, 596);
+        Tema.Tablo(gvwHesaplar);
+        Tema.Tablo(gvwSatirlar);
+        Tema.BirincilDugme(btnAc);
+        colUrunNumarasi.AppearanceCell.Font = Tema.Kod;
+        colUrunNumarasi.AppearanceCell.Options.UseFont = true;
+        Controls.Add(baslik);
+        Controls.Add(uyari);
+        Controls.Add(ayrinti);
         Controls.Add(lblBos);
         Controls.Add(grdHesaplar);
         Controls.Add(grdSatirlar);
@@ -233,7 +250,7 @@ partial class GecmisForm
         Controls.Add(btnAc);
         Controls.Add(btnKapat);
         MinimizeBox = false;
-        MinimumSize = new System.Drawing.Size(760, 520);
+        MinimumSize = new System.Drawing.Size(760, 548);
         Name = "GecmisForm";
         StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
         Text = "Hesap Geçmişi";

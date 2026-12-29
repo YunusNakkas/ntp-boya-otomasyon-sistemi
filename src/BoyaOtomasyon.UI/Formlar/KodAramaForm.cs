@@ -14,6 +14,7 @@ internal partial class KodAramaForm : XtraForm
     {
         _servis = servis;
         InitializeComponent();
+        Tema.FormuHazirla(this);
         txtArama.Text = kod;
         if (kod.Length == 0)
         {
@@ -27,8 +28,11 @@ internal partial class KodAramaForm : XtraForm
         tablo.DataSource = liste;
         gorunum.FocusedRowHandle = 0;
         YillariDoldur();
-        durum.Text = txtArama.Text.Trim().Length == 0 ? "Baştaki sıfırlar dahil tam kodu yazın."
-            : liste.Count == 0 ? "Bu kod için kayıt bulunamadı."
+        bool bos = string.IsNullOrWhiteSpace(txtArama.Text);
+        bool bulunamadi = !bos && liste.Count == 0;
+        Tema.Etiket(durum, Tema.Govde, bulunamadi ? Tema.Uyari : Tema.Soluk);
+        durum.Text = bos ? "Baştaki sıfırlar dahil tam kodu yazın."
+            : liste.Count == 0 ? "Eşleşme yok. Kodu ve baştaki sıfırları kontrol edin."
             : liste.Count + " eşleşme · Araç etiketinden doğrulayın.";
     }
 

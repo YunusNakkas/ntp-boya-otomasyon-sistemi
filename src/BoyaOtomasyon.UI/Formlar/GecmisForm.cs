@@ -18,6 +18,7 @@ public partial class GecmisForm : XtraForm
         _gecmisServisi = gecmisServisi;
         _kullaniciId = kullaniciId;
         InitializeComponent();
+        Tema.FormuHazirla(this);
     }
 
     private void GecmisForm_Load(object? sender, EventArgs e)
@@ -25,9 +26,7 @@ public partial class GecmisForm : XtraForm
         List<HesapKaydi> kayitlar = _gecmisServisi.Listele(_kullaniciId);
         grdHesaplar.DataSource = kayitlar;
         lblBos.Visible = kayitlar.Count == 0;
-        btnAc.Enabled = kayitlar.Count > 0;
-        btnPdf.Enabled = kayitlar.Count > 0;
-        btnYazdir.Enabled = kayitlar.Count > 0;
+        grdHesaplar.TabStop = kayitlar.Count > 0;
         SatirlariGoster();
     }
 
@@ -38,6 +37,10 @@ public partial class GecmisForm : XtraForm
 
     private void SatirlariGoster()
     {
+        bool secili = gvwHesaplar.GetFocusedRow() is HesapKaydi;
+        btnAc.Enabled = secili;
+        btnPdf.Enabled = secili;
+        btnYazdir.Enabled = secili;
         if (gvwHesaplar.GetFocusedRow() is HesapKaydi kayit)
         {
             grdSatirlar.DataSource = _gecmisServisi.SatirlariGetir(_kullaniciId, kayit.Id);
