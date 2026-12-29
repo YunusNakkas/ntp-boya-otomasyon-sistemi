@@ -16,8 +16,11 @@ public class RenkTanimaServisi
     private const int GrupSayisi = 4;
     private const int EnFazlaOneri = 40;
 
+    /// <summary>Beyaz boyanın iyi ışıktaki parlaklığı (Lab L).</summary>
+    private const double BeyazParlakligi = 96;
+
     /// <summary>Bu farktan uzaktaki kodlar başka bir renktir, önerilmez.</summary>
-    private const double EnFazlaFark = 30;
+    private const double EnFazlaFark = 22;
 
     /// <summary>Bundan yakın gruplar aynı rengin ışık farkıdır, birleştirilir.</summary>
     private const double AyniRenkFarki = 8;
@@ -75,7 +78,7 @@ public class RenkTanimaServisi
         {
             BaskinRenk renk = new BaskinRenk();
             renk.HexRenk = HexeCevir(grup.Merkez);
-            renk.Aile = EnYakinAile(grup.Merkez);
+            renk.Aile = GolgedeBeyazOlabilir(grup.Merkez) ? "Gümüş veya beyaz" : EnYakinAile(grup.Merkez);
             renk.Oran = (double)grup.Adet / pikseller.Count;
             sonuc.Add(renk);
         }
@@ -90,6 +93,8 @@ public class RenkTanimaServisi
     {
         ArgumentNullException.ThrowIfNull(renkler);
         Lab aranan = HextenLaba(hexRenk);
+        bool golgedeBeyaz = GolgedeBeyazOlabilir(aranan);
+        Lab aydinlik = new Lab(BeyazParlakligi, aranan.A, aranan.B);
         List<RenkOnerisi> oneriler = new List<RenkOnerisi>();
         foreach (Renk renk in renkler)
         {
@@ -97,7 +102,12 @@ public class RenkTanimaServisi
             oneri.Renk = renk;
             if (renk.HexRenk.Length > 0)
             {
-                oneri.Fark = Fark(aranan, HextenLaba(renk.HexRenk));
+                Lab kodRengi = HextenLaba(renk.HexRenk);
+                oneri.Fark = Fark(aranan, kodRengi);
+                if (golgedeBeyaz)
+                {
+                    oneri.Fark = Math.Min(oneri.Fark, Fark(aydinlik, kodRengi));
+                }
             }
             else
             {
@@ -108,6 +118,10 @@ public class RenkTanimaServisi
                 }
                 oneri.AdaGore = true;
                 oneri.Fark = AileFarki(aranan, bilgi, ton);
+                if (golgedeBeyaz)
+                {
+                    oneri.Fark = Math.Min(oneri.Fark, AileFarki(aydinlik, bilgi, ton));
+                }
             }
             if (oneri.Fark <= EnFazlaFark)
             {
@@ -120,6 +134,15 @@ public class RenkTanimaServisi
             oneriler.RemoveRange(EnFazlaOneri, oneriler.Count - EnFazlaOneri);
         }
         return oneriler;
+    }
+
+    /// <summary>
+    /// Gölgede çekilen beyaz araç fotoğrafta açık gri çıkar ve gümüşten ayırt edilemez.
+    /// Bu tonlarda kesin konuşulmaz, iki ailenin kodları da önerilir.
+    /// </summary>
+    private static bool GolgedeBeyazOlabilir(Lab renk)
+    {
+        return renk.L >= 60 && renk.L <= 88 && Math.Sqrt(renk.A * renk.A + renk.B * renk.B) <= 6;
     }
 
     private static List<Grup> Grupla(List<Piksel> pikseller, int grupSayisi)

@@ -40,6 +40,20 @@ Katalogda 32 marka ve 611 model var. 597 modelde toplam 7.574 farklı kod metni 
 3. Marka ve yıl genelindeki sonuçlar için **Tüm modellerde ara** kutusunu işaretleyin. Bu liste eski örnek renkleri de içerir. Araç üzerindeki etiketi kontrol edin.
 4. **Hesapla** iki tür örnek formül kullanır. Eski 63 rengin kendi örnek formülü vardır. Diğerlerinde yalnızca renk adına bakılarak **genel bir örnek** üretilir ve ekranda "Renk adına göre genel örnek" yazar; aynı ada benzeyen renkler aynı sonucu verir. Adından rengi anlaşılmayan kodlar listeye alınmaz. Ekran rengi tahmin edilmez.
 
+## Yapay zeka: fotoğraftan renk bulma
+
+1. **Karışım** sayfasında aracın marka, model ve yılını girip **Fotoğraftan renk bul** düğmesine basın.
+2. **Fotoğraf aç** ile aracın fotoğrafını seçin ve fareyle kaportada düz bir alan işaretleyin. Parlama, gölge, cam ve lastikten kaçının.
+3. Bulunan renklerden birini, ardından önerilen kodlardan birini seçin. **Kodu kullan** kodu Karışım sayfasına aktarır.
+
+![Fotoğraftan renk bulma ekranı](docs/renk-tanima.png)
+
+**Nasıl çalışır?** Pikseller, göze göre renk farkını ölçmeye uygun CIE Lab uzayına çevrilir. Microsoft'un **ML.NET** kütüphanesindeki **K-Means** (gözetimsiz makine öğrenmesi) pikselleri en çok 4 renk grubuna ayırır. Model her fotoğrafta bilgisayarınızda eğitilir. Seçilen grubun rengi, o aracın boya kodlarıyla renk farkına (Delta E) göre karşılaştırılır.
+
+**Ek kurulum gerekmez.** ML.NET diğer paketlerle birlikte iner. API anahtarı gerekmez, fotoğraf bilgisayarınızdan çıkmaz ve paketler indikten sonra internet olmadan çalışır.
+
+**Sınırları:** Sonuç tahmindir; ışık ve kamera rengi değiştirir. Gölgedeki beyaz ile gümüş fotoğrafta aynı görünebilir; bu durumda "Gümüş veya beyaz" yazar ve ikisinin kodları birlikte önerilir. Katalogdaki kodların çoğunda ekran rengi yoktur; bunlar yalnızca adlarındaki renk ailesine göre önerilir ve **Dayanak** sütununda "Renk adı" yazar. Kodu araç etiketinden doğrulayın.
+
 ## Kaynak koddan çalıştırma
 
 Windows üzerinde .NET 10 SDK ve x64 .NET 10 Desktop Runtime gerekir. Proje win-x64 hedefler. DevExpress.Win.Grid ve DevExpress.Win.Charts 26.1.5 paketleri nuget.org üzerinden iner. DevExpress lisansınız varsa yapılandırın; lisans anahtarlarını depoya eklemeyin.

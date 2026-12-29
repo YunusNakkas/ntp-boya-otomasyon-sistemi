@@ -19,6 +19,7 @@ partial class AnaForm
         lblUygulama = new DevExpress.XtraEditors.LabelControl();
         lblKarsilama = new DevExpress.XtraEditors.LabelControl();
         btnKodAra = new DevExpress.XtraEditors.SimpleButton();
+        btnFotografRenk = new DevExpress.XtraEditors.SimpleButton();
         btnOzet = new DevExpress.XtraEditors.SimpleButton();
         btnKarisim = new DevExpress.XtraEditors.SimpleButton();
         pnlIcerik = new DevExpress.XtraEditors.PanelControl();
@@ -199,6 +200,7 @@ partial class AnaForm
         pnlSayfa.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
         pnlSayfa.Controls.Add(lblSayfaBaslik);
         pnlSayfa.Controls.Add(btnKodAra);
+        pnlSayfa.Controls.Add(btnFotografRenk);
         pnlSayfa.Controls.Add(pnlArac);
         pnlSayfa.Controls.Add(pnlRenk);
         pnlSayfa.Controls.Add(pnlKarisim);
@@ -222,6 +224,17 @@ partial class AnaForm
         btnKodAra.TabIndex = 4;
         btnKodAra.Text = "Boya koduyla ara";
         btnKodAra.Click += btnKodAra_Click;
+        //
+        // btnFotografRenk
+        //
+        btnFotografRenk.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+        btnFotografRenk.Location = new System.Drawing.Point(712, 20);
+        btnFotografRenk.Name = "btnFotografRenk";
+        btnFotografRenk.Size = new System.Drawing.Size(180, 36);
+        btnFotografRenk.TabIndex = 3;
+        btnFotografRenk.Text = "Fotoğraftan renk bul";
+        btnFotografRenk.ToolTip = "Araç fotoğrafındaki rengi yapay zekayla tanır ve uygun boya kodlarını önerir.";
+        btnFotografRenk.Click += btnFotografRenk_Click;
         //
         // pnlArac
         //
@@ -659,6 +672,7 @@ partial class AnaForm
     private DevExpress.XtraEditors.LabelControl lblToplamGram;
     private DevExpress.XtraEditors.LabelControl lblOrnekUyari;
     private DevExpress.XtraEditors.SimpleButton btnKodAra;
+    private DevExpress.XtraEditors.SimpleButton btnFotografRenk;
     private DevExpress.XtraEditors.SimpleButton btnOzet;
     private DevExpress.XtraEditors.SimpleButton btnKarisim;
     private DevExpress.XtraEditors.PanelControl pnlIcerik;

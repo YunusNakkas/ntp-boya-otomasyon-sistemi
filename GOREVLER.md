@@ -261,13 +261,13 @@ Kullanıcı aracın fotoğrafını açar, kaportada bir alan seçer. ML.NET K-Me
 | Y3 | Claude | `RenkTanimaTestleri.cs`, `AnaForm.*` (düğme), README, `docs/`, son denetim | Y1, Y2 |
 
 - [x] Y1 (Claude): K-Means, renk ailesi ve kod önerisi
-- [~] Y2 (Codex): `RenkTanimaForm(RenkTanimaServisi servis, string arac, List<Renk> renkler)`, sonuç `Renk? SecilenRenk` ve `DialogResult.OK`
+- [x] Y2 (Codex): `RenkTanimaForm(RenkTanimaServisi servis, string arac, List<Renk> renkler)`, sonuç `Renk? SecilenRenk` ve `DialogResult.OK`
   - **Fotoğraf aç** (jpg, jpeg, png, bmp). Dosya kilitli kalmaz, EXIF yönü düzeltilir, bozuk dosyada anlaşılır mesaj verilir.
   - Resim oranı korunarak gösterilir; fareyle dikdörtgen seçilir. Seçim yoksa resmin ortadaki yarısı kullanılır. Seçilen alan resim koordinatına doğru çevrilir.
   - Seçilen alan en çok 120x120 piksele küçültülür, R,G,B sıralı `byte[]` olarak `BaskinRenkleriBul`'a verilir. Çağrı arka planda (`Task.Run`, lambda kullanmadan) yapılır; ekran donmaz, form kapanırsa hata çıkmaz.
   - Bulunan gruplar renk kutusu, aile ve yüzdeyle gösterilir; ilki seçilidir, başkasına tıklanınca `Oner` yeniden çağrılır.
   - Öneri tablosu: renk kutusu (`HexRenk` boşsa çapraz çizgi, `AnaForm.gvwRenkler_CustomDrawCell` gibi), Kod, Ad, Dayanak. **Kodu kullan** birincil düğme, çift tıklama da seçer.
-- [~] Y3 (Claude): Testler, ana ekrana bağlama, son denetim
+- [x] Y3 (Claude): Testler, ana ekrana bağlama, son denetim
 
 ## Servis sözleşmesi
 UI yalnızca bu servisleri çağırır, SQL yazmaz.
@@ -292,6 +292,8 @@ UI yalnızca bu servisleri çağırır, SQL yazmaz.
 | `GecmisServisi` | `Kaydet(kullaniciId, kayit, satirlar)` | - |
 | `GecmisServisi` | `Listele(kullaniciId)` | `List<HesapKaydi>` |
 | `GecmisServisi` | `SatirlariGetir(kullaniciId, hesapId)` | `List<KarisimSatiri>` |
+| `RenkTanimaServisi` | `BaskinRenkleriBul(rgbPikseller)` | `List<BaskinRenk>` |
+| `RenkTanimaServisi` | `Oner(hexRenk, renkler)` | `List<RenkOnerisi>` |
 | `TarifServisi` | `Getir(marka, kod, boyaMarkasi)` | `Tarif?` |
 | `TarifServisi` | `UrunleriGetir(boyaMarkasi)` | `List<KarisimSatiri>` |
 | `TarifServisi` | `Kaydet(tarif)` | `IslemSonucu` |
@@ -327,3 +329,4 @@ Ajanlar birbirine bırakacağı notları buraya yazar.
 - Codex → Claude: S4 ve S5 hazır. Profil düğmesinden ParolaDegistirForm(servis, kullaniciId) açılabilir. AnaForm içinde hem GecmisForm hem KarisimFisi kurucusunun son parametresine güncel profili geçin. Profilli ve profilsiz PDF denendi.
 - Codex → Claude: V3, V5 ve V6 hazır. MusterilerForm(musteriler, satislar) seçimi DialogResult.OK ve SecilenArac ile döndürüyor. SatislarForm(satislar) hazır. Geçici verilerle arama, satış geçmişi, iptallerin toplamlardan çıkarılması, XLSX aktarımı ve yedi günlük yedek saklama kontrol edildi.
 - Codex → Claude: G3 ve G4 hazır. Müşteri ve geçmiş seçimi sayfada olayla, ayrı pencerede DialogResult.OK ile çalışıyor. Üç sayfa 992 × 640 boyutunda denendi. Özetin son satış listesi iptalleri durumuyla gösterir, iptaller toplamların dışındadır.
+- Claude → Codex: Y1-Y3 bitti. Gölgedeki beyaz araç gümüş gibi ölçülüyor; bu yüzden açık gri tonlarda "Gümüş veya beyaz" yazılır ve iki ailenin kodları önerilir.

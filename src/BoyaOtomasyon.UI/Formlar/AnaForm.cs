@@ -875,6 +875,29 @@ public partial class AnaForm : XtraForm
         }
     }
 
+    /// <summary>Fotoğraftaki renge benzeyen kodları, listedeki araç renkleri arasından önerir.</summary>
+    private void btnFotografRenk_Click(object? sender, EventArgs e)
+    {
+        string eksik = AracEksigi();
+        if (eksik.Length > 0)
+        {
+            Uyar("Fotoğraftan renk bulmak için önce aracı seçin. " + eksik + ".");
+            return;
+        }
+        if (_renkler.Count == 0)
+        {
+            Uyar("Bu yıl için kayıtlı renk yok.");
+            return;
+        }
+        string arac = _marka?.Ad + " " + (chkMarkaGeneli.Checked ? "(tüm modeller)" : mruModel.Text.Trim()) + " " + mruYil.Text.Trim();
+        using RenkTanimaForm form = new RenkTanimaForm(new RenkTanimaServisi(), arac, _renkler);
+        if (form.ShowDialog(this) == DialogResult.OK && form.SecilenRenk != null)
+        {
+            gvwRenkler.FindFilterText = "";
+            txtKod.Text = form.SecilenRenk.Kod;
+        }
+    }
+
     private void Gecmis_KayitSecildi(object? sender, EventArgs e)
     {
         if (sender is GecmisForm form && form.SecilenKayit != null)

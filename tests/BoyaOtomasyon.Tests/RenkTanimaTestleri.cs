@@ -87,7 +87,7 @@ public class RenkTanimaTestleri
     [InlineData("#F7F8F7", "Beyaz")]
     [InlineData("#121317", "Siyah")]
     [InlineData("#5B5E61", "Gri")]
-    [InlineData("#B7B9BB", "Gümüş")]
+    [InlineData("#B7B9BB", "Gümüş veya beyaz")]
     [InlineData("#B5121B", "Kırmızı")]
     [InlineData("#17243D", "Mavi")]
     [InlineData("#2F6B45", "Yeşil")]
@@ -129,6 +129,26 @@ public class RenkTanimaTestleri
         Assert.DoesNotContain("K1", kodlar);
         Assert.DoesNotContain("A2", kodlar);
         Assert.DoesNotContain("A3", kodlar);
+    }
+
+    [Fact]
+    public void Golgedeki_beyaz_icin_hem_beyaz_hem_gumus_onerilir()
+    {
+        // Kapalı alanda çekilmiş beyaz bir aracın fotoğrafından ölçülen renk
+        List<Renk> renkler = new List<Renk>();
+        renkler.Add(YeniRenk("GUMUS", "REFLEXSILBER MET.", ""));
+        renkler.Add(YeniRenk("BEYAZ", "CANDY WEISS", ""));
+        renkler.Add(YeniRenk("BEYAZ2", "Pure White", "#F7F8F7"));
+        renkler.Add(YeniRenk("SIYAH", "BLACK", ""));
+
+        List<RenkOnerisi> sonuc = _servis.Oner("#A8A8A2", renkler);
+
+        Assert.Equal(3, sonuc.Count);
+        foreach (RenkOnerisi oneri in sonuc)
+        {
+            Assert.NotEqual("SIYAH", oneri.Kod);
+            Assert.True(oneri.Fark < 6);
+        }
     }
 
     [Fact]
