@@ -130,6 +130,12 @@ public partial class ProfilForm : XtraForm
         }
     }
 
+    private void btnHakkinda_Click(object? sender, EventArgs e)
+    {
+        using var form = new HakkindaForm();
+        form.ShowDialog(this);
+    }
+
     private static readonly string[] Iller =
     {
         "Adana", "Adıyaman", "Afyonkarahisar", "Ağrı", "Aksaray", "Amasya", "Ankara", "Antalya", "Ardahan", "Artvin",

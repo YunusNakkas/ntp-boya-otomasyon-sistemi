@@ -1,3 +1,4 @@
+using System.Text;
 using BoyaOtomasyon.Core.Modeller;
 using BoyaOtomasyon.Core.Servisler;
 using BoyaOtomasyon.Core.Veri;
@@ -11,6 +12,9 @@ static class Program
     [STAThread]
     static void Main()
     {
+        Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+        Application.ThreadException += ArayuzHatasi;
+        AppDomain.CurrentDomain.UnhandledException += UygulamaHatasi;
         ApplicationConfiguration.Initialize();
         Tema.Uygula();
 
@@ -21,7 +25,8 @@ static class Program
         }
         catch (Exception hata)
         {
-            XtraMessageBox.Show("Veritabanı açılamadı:\n" + hata.Message, "Hata",
+            Kaydet(hata);
+            XtraMessageBox.Show("Veritabanı açılamadı. Veri klasörünün erişim izinlerini kontrol edin.", "Hata",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
             return;
         }
@@ -40,5 +45,56 @@ static class Program
         {
             Application.Run(new AnaForm(veritabani, kullanici));
         }
+    }
+
+    private static readonly object GunlukKilidi = new object();
+
+    private static void ArayuzHatasi(object sender, ThreadExceptionEventArgs e)
+    {
+        HataBildir(e.Exception);
+        Application.Exit();
+    }
+
+    private static void UygulamaHatasi(object sender, UnhandledExceptionEventArgs e)
+    {
+        HataBildir(e.ExceptionObject as Exception);
+    }
+
+    private static void HataBildir(Exception? hata)
+    {
+        Kaydet(hata);
+        MessageBox.Show("Beklenmeyen bir hata oluştu. Uygulamayı yeniden açın. Sorun sürerse destek alın.",
+            "Boya Otomasyon", MessageBoxButtons.OK, MessageBoxIcon.Error);
+    }
+
+    private static void Kaydet(Exception? hata)
+    {
+        try
+        {
+            lock (GunlukKilidi)
+            {
+                string klasor = Path.GetDirectoryName(Veritabani.VarsayilanDosyaYolu())!;
+                GunlugeYaz(klasor, hata);
+            }
+        }
+        catch (Exception)
+        {
+            // Günlük yazılamasa bile kullanıcıya hata mesajı gösterilir.
+        }
+    }
+
+    private static void GunlugeYaz(string klasor, Exception? hata)
+    {
+        string yol = Path.Combine(klasor, "hata.log");
+        // Hata mesajı, dosya yolu ve kullanıcı girdileri kişisel bilgi içerebilir.
+        string satir = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " " +
+            hata?.GetType().Name + " " + hata?.HResult.ToString("X8") + " " +
+            hata?.TargetSite?.DeclaringType?.Name + "." + hata?.TargetSite?.Name + Environment.NewLine;
+        var dosya = new FileInfo(yol);
+        if (dosya.Exists && dosya.Length + Encoding.UTF8.GetByteCount(satir) > 1024 * 1024)
+        {
+            File.Move(yol, yol + ".1", true);
+        }
+        File.AppendAllText(yol, satir);
     }
 }

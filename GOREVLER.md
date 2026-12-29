@@ -154,7 +154,7 @@ Kullanıcının isteği: tarifi olmayan boyaların doldurulabilenleri doldurulsu
   - `YedekServisi(Veritabani)`: `Yedekle(string dosyaYolu)` ve `GeriYukle(string dosyaYolu)` → `IslemSonucu`. SQLite'ın `BackupDatabase` yöntemi kullanılır, dosya kopyalanmaz.
   - Geri yüklemeden önce dosyanın bu uygulamaya ait ve sağlam olduğu denetlenir (`PRAGMA integrity_check`, `Kullanicilar` tablosu) ve mevcut veritabanının yedeği alınır. Bozuk dosyada mevcut veri değişmez. Sonra `Hazirla()` çağrılır.
   - Düğmeler `ProfilForm`'un alt satırında. Geri yükleme onay ister, bitince uygulama yeniden başlar.
-- [~] T6 (Codex): Hata kaydı ve hakkında
+- [x] T6 (Codex): Hata kaydı ve hakkında
   - Yakalanmayan hatalarda anlaşılır Türkçe mesaj ve `%LOCALAPPDATA%\BoyaOtomasyon\hata.log`. Günlüğe parola, vergi no, telefon veya e-posta yazılmaz; dosya 1 MB'ı geçince yenilenir.
   - Sürüm 1.0.0, ürün adı ve açıklama `csproj` içinde. `HakkindaForm`: sürüm, veri klasörünü açma, örnek formül uyarısı, marka adlarının sahiplerine ait olduğu notu.
 - [ ] T7 (Claude): Son denetim ve paket

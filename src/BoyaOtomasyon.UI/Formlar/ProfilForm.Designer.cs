@@ -333,6 +333,14 @@ partial class ProfilForm
         btnYukle.TabIndex = 6;
         btnYukle.Click += btnYukle_Click;
         Controls.Add(btnYukle);
+        var btnHakkinda = new DevExpress.XtraEditors.SimpleButton();
+        btnHakkinda.Text = "Hakkında";
+        btnHakkinda.Name = "btnHakkinda";
+        btnHakkinda.Location = new Point(470, 520);
+        btnHakkinda.Size = new Size(124, 36);
+        btnHakkinda.TabIndex = 7;
+        btnHakkinda.Click += btnHakkinda_Click;
+        Controls.Add(btnHakkinda);
         Controls.Add(btnParola);
         Controls.Add(btnKaydet);
         Controls.Add(btnVazgec);
