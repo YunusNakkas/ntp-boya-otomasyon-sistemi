@@ -10,7 +10,7 @@ namespace BoyaOtomasyon.UI;
 public class KarisimFisi : IDisposable
 {
     private const string Uyari =
-        "Gramlar eğitim amaçlı örnektir; gerçek boya karışımında kullanılmaz.";
+        "Örnek formül, gerçek boyada kullanmayın.";
 
     private readonly HesapKaydi _kayit;
     private readonly PrintingSystem _sistem;
@@ -60,30 +60,34 @@ public class KarisimFisi : IDisposable
 
     private void BaslikCiz(object? sender, CreateAreaEventArgs e)
     {
-        float y = SatirYaz(e.Graph, 0, "Boya Karışım Fişi", 16f, DXFontStyle.Bold);
-        y = SatirYaz(e.Graph, y + 6, "Tarih: " + _kayit.Tarih.ToString("dd.MM.yyyy HH:mm"), 10f, DXFontStyle.Regular);
-        y = SatirYaz(e.Graph, y, "Araç: " + _kayit.Arac, 10f, DXFontStyle.Regular);
-        y = SatirYaz(e.Graph, y, "Renk: " + _kayit.Renk, 10f, DXFontStyle.Regular);
-        y = SatirYaz(e.Graph, y, "Boya markası: " + _kayit.BoyaMarkasi, 10f, DXFontStyle.Regular);
-        y = SatirYaz(e.Graph, y, "Miktar: " + _kayit.Litre.ToString("0.##") + " litre", 10f, DXFontStyle.Regular);
-        SatirYaz(e.Graph, y, " ", 6f, DXFontStyle.Regular);
+        BrickGraphics g = e.Graph;
+        float y = SatirYaz(g, 0, "Boya karışım fişi", Tema.Baslik, Tema.Murekkep);
+        y = SatirYaz(g, y, _kayit.Tarih.ToString("dd.MM.yyyy HH:mm"), Tema.Govde, Tema.Soluk);
+        y = SatirYaz(g, y + 16, _kayit.RenkKodu, Tema.BuyukKod, Tema.Murekkep, Tema.Zemin);
+        y = SatirYaz(g, y, _kayit.RenkAdi, Tema.Bolum, Tema.Murekkep, Tema.Zemin);
+        y = SatirYaz(g, y + 16, _kayit.Arac, Tema.GovdeKalin, Tema.Murekkep);
+        y = SatirYaz(g, y, _kayit.BoyaMarkasi + "  ·  " + _kayit.Litre.ToString("0.##") + " litre",
+            Tema.Govde, Tema.Soluk);
+        SatirYaz(g, y + 16, "Karışım bileşenleri", Tema.Bolum, Tema.Murekkep);
     }
 
     private void AltBilgiCiz(object? sender, CreateAreaEventArgs e)
     {
-        float y = SatirYaz(e.Graph, 8, "Toplam: " + _kayit.ToplamGram.ToString("N1") + " g", 12f, DXFontStyle.Bold);
-        SatirYaz(e.Graph, y + 6, Uyari, 9f, DXFontStyle.Italic);
+        float y = SatirYaz(e.Graph, 16, "Toplam  " + _kayit.ToplamGram.ToString("N1") + " g",
+            Tema.Baslik, Tema.Murekkep, Tema.Zemin);
+        SatirYaz(e.Graph, y + 16, Uyari, Tema.GovdeKalin, Tema.Uyari);
     }
 
-    /// <summary>Tam genişlikte bir satır yazar ve sonraki satırın başlayacağı yüksekliği döner.</summary>
-    private static float SatirYaz(BrickGraphics grafik, float y, string metin, float punto, DXFontStyle stil)
+    private static float SatirYaz(BrickGraphics grafik, float y, string metin, Font font,
+        Color renk, Color? zemin = null)
     {
-        grafik.Font = new DXFont("Segoe UI", punto, stil);
-        grafik.BackColor = Color.Transparent;
+        grafik.Font = new DXFont(font.Name, font.SizeInPoints);
+        grafik.BackColor = zemin ?? Tema.Kagit;
         grafik.StringFormat = new BrickStringFormat(DXStringAlignment.Near, DXStringAlignment.Center);
-        float yukseklik = grafik.MeasureString(metin).Height * 1.2f;
-        RectangleF alan = new RectangleF(0, y, grafik.ClientPageSize.Width, yukseklik);
-        grafik.DrawString(metin, Color.Black, alan, BorderSide.None);
+        float genislik = grafik.ClientPageSize.Width;
+        float yukseklik = grafik.MeasureString(metin, (int)genislik).Height + 8;
+        RectangleF alan = new RectangleF(0, y, genislik, yukseklik);
+        grafik.DrawString(metin, renk, alan, BorderSide.None);
         return y + yukseklik;
     }
 }
