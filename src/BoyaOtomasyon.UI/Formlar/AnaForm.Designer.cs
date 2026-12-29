@@ -49,6 +49,7 @@ partial class AnaForm
         lblLitre = new DevExpress.XtraEditors.LabelControl();
         spnLitre = new DevExpress.XtraEditors.SpinEdit();
         btnHesapla = new DevExpress.XtraEditors.SimpleButton();
+        btnTarif = new DevExpress.XtraEditors.SimpleButton();
         grdKarisim = new DevExpress.XtraGrid.GridControl();
         gvwKarisim = new DevExpress.XtraGrid.Views.Grid.GridView();
         colUrunNumarasi = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -362,6 +363,7 @@ partial class AnaForm
         pnlKarisim.Controls.Add(lblLitre);
         pnlKarisim.Controls.Add(spnLitre);
         pnlKarisim.Controls.Add(btnHesapla);
+        pnlKarisim.Controls.Add(btnTarif);
         pnlKarisim.Controls.Add(grdKarisim);
         pnlKarisim.Controls.Add(lblToplam);
         pnlKarisim.Controls.Add(kartela);
@@ -387,7 +389,7 @@ partial class AnaForm
         cmbBoyaMarkasi.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
         cmbBoyaMarkasi.Size = new System.Drawing.Size(210, 32);
         cmbBoyaMarkasi.TabIndex = 0;
-        cmbBoyaMarkasi.EditValueChanged += Karisim_EditValueChanged;
+        cmbBoyaMarkasi.EditValueChanged += cmbBoyaMarkasi_EditValueChanged;
         //
         // lblLitre
         //
@@ -426,6 +428,16 @@ partial class AnaForm
         btnHesapla.TabIndex = 2;
         btnHesapla.Text = "Hesapla";
         btnHesapla.Click += btnHesapla_Click;
+        //
+        // btnTarif
+        //
+        btnTarif.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+        btnTarif.Location = new System.Drawing.Point(520, 522);
+        btnTarif.Name = "btnTarif";
+        btnTarif.Size = new System.Drawing.Size(140, 32);
+        btnTarif.TabIndex = 4;
+        btnTarif.Text = "Tarifimi gir";
+        btnTarif.Click += btnTarif_Click;
         //
         // grdKarisim
         //
@@ -572,6 +584,7 @@ partial class AnaForm
     private DevExpress.XtraEditors.LabelControl lblLitre;
     private DevExpress.XtraEditors.SpinEdit spnLitre;
     private DevExpress.XtraEditors.SimpleButton btnHesapla;
+    private DevExpress.XtraEditors.SimpleButton btnTarif;
     private DevExpress.XtraGrid.GridControl grdKarisim;
     private DevExpress.XtraGrid.Views.Grid.GridView gvwKarisim;
     private DevExpress.XtraGrid.Columns.GridColumn colUrunNumarasi;

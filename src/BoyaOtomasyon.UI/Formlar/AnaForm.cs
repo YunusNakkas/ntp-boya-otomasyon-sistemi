@@ -22,6 +22,7 @@ public partial class AnaForm : XtraForm
     private readonly GecmisServisi _gecmisServisi;
     private readonly KullaniciServisi _kullaniciServisi;
     private readonly ProfilServisi _profilServisi;
+    private readonly TarifServisi _tarifServisi;
     private readonly int _kullaniciId;
 
     private List<Marka> _markalar = new List<Marka>();
@@ -29,6 +30,7 @@ public partial class AnaForm : XtraForm
     private List<Renk> _renkler = new List<Renk>();
     private Marka? _marka;
     private Renk? _secilenRenk;
+    private Tarif? _tarif;
     private Profil _profil = new Profil();
 
     // Kod, tabloyu değiştirirken tablonun olayı kod alanını geri değiştirmesin diye kullanılır.
@@ -43,6 +45,7 @@ public partial class AnaForm : XtraForm
         _boyaServisi = new BoyaServisi(veritabani);
         _gecmisServisi = new GecmisServisi(veritabani);
         _kullaniciId = kullanici.Id;
+        _tarifServisi = new TarifServisi(veritabani);
         InitializeComponent();
         _kullaniciServisi = new KullaniciServisi(veritabani);
         _profilServisi = new ProfilServisi(veritabani);
@@ -395,11 +398,57 @@ public partial class AnaForm : XtraForm
             kartela.Bos("Önce aracın marka, model ve yılını yazın");
         }
         ToolTipController.DefaultController.SetToolTip(kartela, _secilenRenk?.Kaynak ?? "");
-        btnHesapla.Enabled = _secilenRenk?.OrnekFormulVar == true;
-        lblOrnekUyari.Text = _secilenRenk?.FormulAdaGore == true
-            ? "Renk adına göre genel örnek. Gerçek boyada kullanmayın."
-            : "Örnek formül. Gerçek boyada kullanmayın.";
+        TarifiYenile();
+    }
+
+    /// <summary>Seçili kod ve boya markası için bayinin kendi tarifi varsa örnek formülün yerine onu kullanır.</summary>
+    private void TarifiYenile()
+    {
+        _tarif = null;
+        if (_marka != null && _secilenRenk != null && cmbBoyaMarkasi.SelectedItem is BoyaMarkasi boyaMarkasi)
+        {
+            _tarif = _tarifServisi.Getir(_marka.Ad, _secilenRenk.Kod, boyaMarkasi.Ad);
+        }
+        btnTarif.Enabled = _marka != null;
+        btnTarif.Text = _tarif == null ? "Tarifimi gir" : "Tarifimi düzenle";
+        btnHesapla.Enabled = _tarif != null || _secilenRenk?.OrnekFormulVar == true;
+
+        string aciklama = "Örnek formül. Gerçek boyada kullanmayın.";
+        if (_tarif != null)
+        {
+            aciklama = "Kendi tarifiniz kullanılıyor.";
+        }
+        else if (_secilenRenk?.FormulAdaGore == true)
+        {
+            aciklama = "Renk adına göre genel örnek. Gerçek boyada kullanmayın.";
+        }
+        else if (_secilenRenk != null && !_secilenRenk.OrnekFormulVar)
+        {
+            aciklama = "";
+        }
+        Tema.Etiket(lblOrnekUyari, Tema.GovdeKalin, _tarif == null ? Tema.Uyari : Tema.Vurgu);
+        lblOrnekUyari.Text = aciklama;
         SonucuTemizle();
+    }
+
+    private void cmbBoyaMarkasi_EditValueChanged(object? sender, EventArgs e)
+    {
+        TarifiYenile();
+    }
+
+    private void btnTarif_Click(object? sender, EventArgs e)
+    {
+        if (_marka == null || cmbBoyaMarkasi.SelectedItem is not BoyaMarkasi boyaMarkasi)
+        {
+            return;
+        }
+        using TarifForm form = new TarifForm(
+            _tarifServisi, _marka.Ad, boyaMarkasi.Ad, _secilenRenk?.Kod ?? txtKod.Text.Trim(), _secilenRenk?.Ad ?? "");
+        if (form.ShowDialog(this) == DialogResult.OK)
+        {
+            RenkleriYenile();
+            txtKod.Text = form.Kod;
+        }
     }
 
     /// <summary>Kaynak bir adresse yalnızca site adını verir; tamamı ipucunda görünür.</summary>
@@ -486,7 +535,9 @@ public partial class AnaForm : XtraForm
         List<KarisimSatiri> satirlar;
         try
         {
-            satirlar = _boyaServisi.Hesapla(_secilenRenk, boyaMarkasi.Id, litre);
+            satirlar = _tarif != null
+                ? TarifServisi.Hesapla(_tarif, litre)
+                : _boyaServisi.Hesapla(_secilenRenk, boyaMarkasi.Id, litre);
         }
         catch (ArgumentOutOfRangeException)
         {
@@ -532,6 +583,7 @@ public partial class AnaForm : XtraForm
         kayit.RenkAdi = renk.Ad;
         kayit.BoyaMarkasi = boyaMarkasi.Ad;
         kayit.Litre = litre;
+        kayit.KendiTarifi = _tarif != null;
 
         try
         {
@@ -650,9 +702,9 @@ public partial class AnaForm : XtraForm
     private void gvwKarisim_CustomDrawEmptyForeground(object? sender, CustomDrawEventArgs e)
     {
         string mesaj = "Renk seçilince karışım burada hesaplanır";
-        if (_secilenRenk != null && !_secilenRenk.OrnekFormulVar)
+        if (_secilenRenk != null && _tarif == null && !_secilenRenk.OrnekFormulVar)
         {
-            mesaj = "Bu kod için karışım formülü kayıtlı değil";
+            mesaj = "Bu boya markası için tarifiniz yok. Tarifimi gir düğmesiyle ekleyin.";
         }
         else if (_secilenRenk != null)
         {

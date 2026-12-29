@@ -102,7 +102,14 @@ public class KarisimFisi : IDisposable
     {
         float y = SatirYaz(e.Graph, 16, "Toplam  " + _kayit.ToplamGram.ToString("N1") + " g",
             Tema.Baslik, Tema.Murekkep, Tema.Zemin);
-        SatirYaz(e.Graph, y + 16, Uyari, Tema.GovdeKalin, Tema.Uyari);
+        if (_kayit.KendiTarifi)
+        {
+            SatirYaz(e.Graph, y + 16, "Bayinin kendi tarifiyle hesaplandı.", Tema.GovdeKalin, Tema.Murekkep);
+        }
+        else
+        {
+            SatirYaz(e.Graph, y + 16, Uyari, Tema.GovdeKalin, Tema.Uyari);
+        }
     }
 
     private static float SatirYaz(BrickGraphics grafik, float y, string metin, Font font,

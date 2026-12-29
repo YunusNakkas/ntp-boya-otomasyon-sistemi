@@ -149,7 +149,7 @@ Kullanıcının isteği: tarifi olmayan boyaların doldurulabilenleri doldurulsu
 - [x] T1 (Claude): Adından rengi anlaşılan tarifsiz renklere örnek tarif (yeni kelimeler: yabancı dilde renk adları, renk çağrıştıran taş, bitki ve maden adları)
 - [x] T2 (Claude): Hâlâ tarifsiz kalan kodlar kataloğa yüklenmez. `Katalog.txt` değişmez, böylece kelime eklenince kod geri gelir. Kullanıcı hesapları, geçmiş ve profil korunur.
 - [x] T3 (Claude): Bayinin kendi tarifi. Marka, kod ve boya markası için gramlar kaydedilir; varsa örnek tarifin yerine kullanılır.
-- [~] T4 (Claude): Tarif düzenleme ekranı. Kendi tarifinde "Örnek formül" uyarısı yerine "Kendi tarifiniz" yazar.
+- [x] T4 (Claude): Tarif düzenleme ekranı. Kendi tarifinde "Örnek formül" uyarısı yerine "Kendi tarifiniz" yazar.
 - [x] T5 (Codex): Yedekleme ve geri yükleme
   - `YedekServisi(Veritabani)`: `Yedekle(string dosyaYolu)` ve `GeriYukle(string dosyaYolu)` → `IslemSonucu`. SQLite'ın `BackupDatabase` yöntemi kullanılır, dosya kopyalanmaz.
   - Geri yüklemeden önce dosyanın bu uygulamaya ait ve sağlam olduğu denetlenir (`PRAGMA integrity_check`, `Kullanicilar` tablosu) ve mevcut veritabanının yedeği alınır. Bozuk dosyada mevcut veri değişmez. Sonra `Hazirla()` çağrılır.
