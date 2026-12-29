@@ -87,6 +87,50 @@ public class KullaniciServisi
         return kullanici;
     }
 
+    public IslemSonucu ParolaDegistir(int kullaniciId, string eskiParola, string yeniParola)
+    {
+        if (yeniParola == null || yeniParola.Length < EnAzParolaUzunlugu)
+        {
+            return Sonuc(false, "Yeni parola en az " + EnAzParolaUzunlugu + " karakter olmalıdır.");
+        }
+
+        using SqliteConnection baglanti = _veritabani.BaglantiAc();
+        byte[] eskiTuz;
+        byte[] eskiOzet;
+        using (SqliteCommand sorgu = baglanti.CreateCommand())
+        {
+            sorgu.CommandText = "SELECT ParolaTuzu, ParolaOzeti FROM Kullanicilar WHERE Id = $id";
+            sorgu.Parameters.AddWithValue("$id", kullaniciId);
+            using SqliteDataReader satir = sorgu.ExecuteReader();
+            if (!satir.Read())
+            {
+                return Sonuc(false, "Kullanıcı bulunamadı. Yeniden giriş yapın.");
+            }
+            eskiTuz = satir.GetFieldValue<byte[]>(0);
+            eskiOzet = satir.GetFieldValue<byte[]>(1);
+        }
+
+        if (!CryptographicOperations.FixedTimeEquals(eskiOzet, OzetHesapla(eskiParola ?? "", eskiTuz)))
+        {
+            return Sonuc(false, "Mevcut parolanızı kontrol edip tekrar deneyin.");
+        }
+
+        byte[] yeniTuz = RandomNumberGenerator.GetBytes(16);
+        using SqliteCommand guncelle = baglanti.CreateCommand();
+        // Doğrulama sırasında başka bir oturumda değişen parolayı ezme.
+        guncelle.CommandText = @"UPDATE Kullanicilar SET ParolaTuzu = $tuz, ParolaOzeti = $ozet
+                                 WHERE Id = $id AND ParolaOzeti = $eskiOzet";
+        guncelle.Parameters.AddWithValue("$id", kullaniciId);
+        guncelle.Parameters.AddWithValue("$eskiOzet", eskiOzet);
+        guncelle.Parameters.AddWithValue("$tuz", yeniTuz);
+        guncelle.Parameters.AddWithValue("$ozet", OzetHesapla(yeniParola, yeniTuz));
+        if (guncelle.ExecuteNonQuery() != 1)
+        {
+            return Sonuc(false, "Parola değişti. Mevcut parolanızla tekrar deneyin.");
+        }
+        return Sonuc(true, "Parolanız değiştirildi.");
+    }
+
     private static string Duzenle(string kullaniciAdi)
     {
         return (kullaniciAdi ?? "").Trim().ToLowerInvariant();
