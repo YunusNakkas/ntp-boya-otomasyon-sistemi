@@ -199,6 +199,7 @@ Kullanıcının isteği: stok takibi, maliyet ve satış, plaka ve müşteri kay
 
 | Servis | Metot | Dönen |
 |---|---|---|
+| `OzetServisi` | `Getir(gun)` | `Ozet` |
 | `MusteriServisi` | `Ara(metin)` (boşsa hepsi) | `List<MusteriAraci>` |
 | `MusteriServisi` | `Kaydet(arac)` (`Id` 0 ise ekler, `Id` alanını doldurur) | `IslemSonucu` |
 | `MusteriServisi` | `Sil(aracId)` (başka aracı kalmayan müşteri de silinir) | `bool` |
@@ -212,8 +213,35 @@ Kullanıcının isteği: stok takibi, maliyet ve satış, plaka ve müşteri kay
 | `SatisServisi` | `AracSatislari(aracId)` | `List<Satis>` |
 | `SatisServisi` | `IptalEt(satisId)` | `IslemSonucu` |
 
-## Servis sözleşmesi
+## Sol menülü arayüz ve özet sayfası (2026-12-29, kullanıcı isteği)
 
+Kullanıcının isteği: arayüz, örnek gösterdiği iki öğrenci projesinin tarzında olsun: solda ikonlu menü, yuvarlak köşeli kartlar, özet rakamlar ve grafikler. **Yalnızca düzen fikri alınır; o projelerden kod, metin, logo veya renk paleti kopyalanmaz.** Renk kartelası kimliği korunur: nötr gri zemin, koyu menü, öne çıkan renk boyanın kendisi.
+
+**Düzen:** `AnaForm` tek ana penceredir. Solda menü: Özet, Karışım, Müşteriler, Satışlar, Stok, Geçmiş; altta Profilim. Ekranlar ayrı pencere yerine sağ alanda sayfa olarak açılır (`TopLevel = false`, `Dock = Fill`). `ISayfa` arayüzü `src/BoyaOtomasyon.UI/ISayfa.cs` içindedir.
+
+| Görev | Sorumlu | Dosyalar | Bekler |
+|---|---|---|---|
+| G1 | Claude | `ISayfa.cs`, `Modeller/Ozet.cs`, `Tema.cs` (yuvarlak kart, menü düğmesi) | - |
+| G2 | Claude | `AnaForm.*`, `StokForm.*` | G1 |
+| G3 | Codex | yeni `Servisler/OzetServisi.cs`, yeni `OzetTestleri.cs` | - |
+| G4 | Codex | `MusterilerForm.*`, `SatislarForm.*`, `GecmisForm.*` | - |
+| G5 | Claude | yeni `OzetForm.*` | G3 |
+| G6 | Claude | Son denetim, README, `docs/`, `.exe` paketi | G1-G5 |
+
+- [~] G1 (Claude): Sözleşme ve ortak görünüm. `ISayfa.cs` ve `Ozet.cs` hazır, G3 ve G4 başlayabilir.
+- [~] G2 (Claude): Sol menü ve sayfa geçişi
+- [ ] G3 (Codex): `OzetServisi(Veritabani veritabani)`, `Ozet Getir(DateTime gun)`: `gun` hangi aydaysa o ayın özeti. Alanların anlamı `Ozet.cs` içinde yazar.
+  - `SatisServisi.Listele` ve `StokServisi.Listele` kullanılır, hesap yinelenmez. `HexRenk`, satışın hesabındaki araç markası ve renk koduyla `Renkler` tablosundan bulunur.
+  - Testler: boş veritabanı, iptal edilen satış, ay sınırları, 5'ten fazla renkte "Diğer", önceki ay, azalan boya.
+- [ ] G4 (Codex): Üç form `ISayfa` uygular ve ayrı pencere olarak da çalışmaya devam eder (`SatisForm`, `MusterilerForm`'u hâlâ `ShowDialog` ile açar).
+  - `SayfaOlarakHazirla`: Kapat düğmesi gizlenir, sağdaki düğme onun yerine kayar. `Ayrilabilir`: `true`.
+  - `MusterilerForm`: `public event EventHandler? AracSecildi`. `GecmisForm`: `public event EventHandler? KayitSecildi`. **Ana ekranda aç** olayı tetikler, `SecilenArac` / `SecilenKayit` önceden dolar; `DialogResult` davranışı kalır.
+  - `GecmisForm`: `public Profil? Profil { get; set; }`, profil değişince ana pencere yeniler.
+  - İçerik alanı en az 992x640 (%100 ölçek); `MinimumSize` ana pencerede sıfırlanır, bu boyutta hiçbir şey kesilmemeli.
+- [ ] G5 (Claude): Özet sayfası: rakam kartları, günlük satış grafiği, renk payları, son satışlar, azalan boyalar
+- [ ] G6 (Claude): Son denetim ve paket
+
+## Servis sözleşmesi
 UI yalnızca bu servisleri çağırır, SQL yazmaz.
 
 | Servis | Metot | Dönen |
