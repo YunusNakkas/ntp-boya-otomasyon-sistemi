@@ -189,7 +189,7 @@ Kullanıcının isteği: stok takibi, maliyet ve satış, plaka ve müşteri kay
 - [ ] V5 (Codex): `SatislarForm(SatisServisi servis)`
   - Tarih aralığı (varsayılan bu ay), satış listesi, altta satış, maliyet ve kâr toplamı (iptaller hariç). Kâr KDV hariç hesaplanır: `Satis.Kar`.
   - **Satışı iptal et** onay ister ve `SatisServisi.IptalEt` çağırır (stok geri eklenir). **Excel'e aktar** listeyi `.xlsx` kaydeder.
-- [~] V6 (Codex): Günlük otomatik yedek
+- [x] V6 (Codex): Günlük otomatik yedek
   - Açılışta, `Hazirla()`'dan **önce**, o gün yedek yoksa `%LOCALAPPDATA%\BoyaOtomasyon\yedekler\otomatik-yyyyMMdd.db` yazılır. `YedekServisi.Yedekle` kullanılır. Yalnızca `otomatik-` ile başlayan son 7 dosya tutulur. Hata açılışı engellemez.
 - [ ] V7 (Claude): Son denetim ve paket
 

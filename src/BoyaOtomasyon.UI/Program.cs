@@ -18,7 +18,9 @@ static class Program
         ApplicationConfiguration.Initialize();
         Tema.Uygula();
 
-        Veritabani veritabani = new Veritabani(Veritabani.VarsayilanDosyaYolu());
+        string dosya = Veritabani.VarsayilanDosyaYolu();
+        OtomatikYedek.Alin(dosya, DateTime.Today);
+        Veritabani veritabani = new Veritabani(dosya);
         try
         {
             veritabani.Hazirla();
