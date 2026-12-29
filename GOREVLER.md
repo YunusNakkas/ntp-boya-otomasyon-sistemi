@@ -248,6 +248,27 @@ Kullanıcının isteği: arayüz, örnek gösterdiği iki öğrenci projesinin t
 - [x] G5 (Claude): Özet sayfası: rakam kartları, günlük satış grafiği, renk payları, son satışlar, azalan boyalar
 - [x] G6 (Claude): Son denetim ve paket
 
+## Yapay zeka: fotoğraftan renk tanıma (2026-12-29, kullanıcı isteği)
+
+Kullanıcı aracın fotoğrafını açar, kaportada bir alan seçer. ML.NET K-Means pikselleri renk gruplarına ayırır, baskın renge benzeyen boya kodları listelenir, seçilen kod Karışım sayfasına aktarılır. İnternet, API anahtarı veya ek kurulum gerekmez.
+
+**Dürüstlük kuralı:** sonuç tahmindir; ekranda "Tahmindir. Araç etiketinden ve kartelayla doğrulayın." yazar. Ekran rengi olmayan kodlar yalnızca adındaki renk ailesine göre önerilir ve bu, `Dayanak` sütununda görünür.
+
+| Görev | Sorumlu | Dosyalar | Bekler |
+|---|---|---|---|
+| Y1 | Claude | `Modeller/RenkTanima.cs`, `RenkTanimaServisi.cs`, `AdaGoreFormul.cs`, `BoyaOtomasyon.Core.csproj` | - |
+| Y2 | Codex | yeni `Formlar/RenkTanimaForm.*` | sözleşme (hazır) |
+| Y3 | Claude | `RenkTanimaTestleri.cs`, `AnaForm.*` (düğme), README, `docs/`, son denetim | Y1, Y2 |
+
+- [~] Y1 (Claude): K-Means, renk ailesi ve kod önerisi
+- [~] Y2 (Codex): `RenkTanimaForm(RenkTanimaServisi servis, string arac, List<Renk> renkler)`, sonuç `Renk? SecilenRenk` ve `DialogResult.OK`
+  - **Fotoğraf aç** (jpg, jpeg, png, bmp). Dosya kilitli kalmaz, EXIF yönü düzeltilir, bozuk dosyada anlaşılır mesaj verilir.
+  - Resim oranı korunarak gösterilir; fareyle dikdörtgen seçilir. Seçim yoksa resmin ortadaki yarısı kullanılır. Seçilen alan resim koordinatına doğru çevrilir.
+  - Seçilen alan en çok 120x120 piksele küçültülür, R,G,B sıralı `byte[]` olarak `BaskinRenkleriBul`'a verilir. Çağrı arka planda (`Task.Run`, lambda kullanmadan) yapılır; ekran donmaz, form kapanırsa hata çıkmaz.
+  - Bulunan gruplar renk kutusu, aile ve yüzdeyle gösterilir; ilki seçilidir, başkasına tıklanınca `Oner` yeniden çağrılır.
+  - Öneri tablosu: renk kutusu (`HexRenk` boşsa çapraz çizgi, `AnaForm.gvwRenkler_CustomDrawCell` gibi), Kod, Ad, Dayanak. **Kodu kullan** birincil düğme, çift tıklama da seçer.
+- [ ] Y3 (Claude): Testler, ana ekrana bağlama, son denetim
+
 ## Servis sözleşmesi
 UI yalnızca bu servisleri çağırır, SQL yazmaz.
 

@@ -13,6 +13,7 @@
   <ItemGroup>
     <EmbeddedResource Include="Veri/Katalog.txt" LogicalName="Katalog.txt" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
+    <PackageReference Include="Microsoft.ML" Version="6.0.0" />
   </ItemGroup>
 
 </Project>
