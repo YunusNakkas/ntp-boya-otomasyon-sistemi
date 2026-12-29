@@ -1,3 +1,4 @@
+using BoyaOtomasyon.Core.Veri;
 using BoyaOtomasyon.Core.Modeller;
 using BoyaOtomasyon.Core.Servisler;
 using DevExpress.XtraEditors;
@@ -84,6 +85,49 @@ public partial class ProfilForm : XtraForm
     {
         using ParolaDegistirForm form = new ParolaDegistirForm(_kullaniciServisi, _kullaniciId);
         form.ShowDialog(this);
+    }
+
+    private static YedekServisi YedekServisiniAc()
+    {
+        return new YedekServisi(new Veritabani(Veritabani.VarsayilanDosyaYolu()));
+    }
+
+    private void btnYedek_Click(object? sender, EventArgs e)
+    {
+        using var sec = new SaveFileDialog();
+        sec.Filter = "Boya Otomasyon yedeği (*.db)|*.db";
+        sec.FileName = "Boya-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".db";
+        if (sec.ShowDialog(this) != DialogResult.OK)
+        {
+            return;
+        }
+        IslemSonucu sonuc = YedekServisiniAc().Yedekle(sec.FileName);
+        XtraMessageBox.Show(this, sonuc.Mesaj, "Yedekle", MessageBoxButtons.OK,
+            sonuc.Basarili ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+    }
+
+    private void btnYukle_Click(object? sender, EventArgs e)
+    {
+        using var sec = new OpenFileDialog();
+        sec.Filter = "Boya Otomasyon yedeği (*.db)|*.db|Tüm dosyalar (*.*)|*.*";
+        if (sec.ShowDialog(this) != DialogResult.OK)
+        {
+            return;
+        }
+        string mesaj = "Tüm kullanıcıların verileri seçilen yedekle değiştirilecek. Önce mevcut veriler yedeklenecek. " +
+            "Kaydedilmemiş değişiklikler kaybolacak ve uygulama yeniden başlayacak. Devam edilsin mi?";
+        if (XtraMessageBox.Show(this, mesaj, "Geri yükle", MessageBoxButtons.YesNo,
+            MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+        {
+            return;
+        }
+        IslemSonucu sonuc = YedekServisiniAc().GeriYukle(sec.FileName);
+        XtraMessageBox.Show(this, sonuc.Mesaj, "Geri yükle", MessageBoxButtons.OK,
+            sonuc.Basarili ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+        if (sonuc.Basarili)
+        {
+            Application.Restart();
+        }
     }
 
     private static readonly string[] Iller =
