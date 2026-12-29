@@ -67,6 +67,8 @@ Yeni istekler buraya tarih ve sorumlu ajanla eklenir.
 
 - [x] K16 (2026-12-29, Claude): Stoka ekle ve çıkar penceresinde boya seçimi; katalogda olmayan **yeni boya** ekleme (kendi tariflerde de kullanılır, `TumUrunler` görünümü)
 
+- [x] K17 (2026-12-29, Claude): Profilde il yazarken öneri, birden fazla boya markası seçimi (`Profil.BayiMarkasi` içinde virgülle ayrılır) ve **Çıkış yap**
+
 ## Arayüz yenileme (2026-12-29, kullanıcı isteği)
 
 Amaç: uygulama satışa hazır bir ürün gibi görünsün. Claude ve Codex birlikte yapar.

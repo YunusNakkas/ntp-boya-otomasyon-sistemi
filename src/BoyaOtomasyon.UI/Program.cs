@@ -33,20 +33,32 @@ static class Program
             return;
         }
 
+        // "Çıkış yap" denince giriş ekranına dönülür; pencere kapatılınca uygulama biter.
+        while (OturumAc(veritabani))
+        {
+        }
+    }
+
+    /// <summary>Giriş yaptırıp ana pencereyi açar; kullanıcı oturumu kapattıysa true döner.</summary>
+    private static bool OturumAc(Veritabani veritabani)
+    {
         Kullanici? kullanici;
         using (GirisForm giris = new GirisForm(new KullaniciServisi(veritabani)))
         {
             if (giris.ShowDialog() != DialogResult.OK)
             {
-                return;
+                return false;
             }
             kullanici = giris.GirisYapan;
         }
 
-        if (kullanici != null)
+        if (kullanici == null)
         {
-            Application.Run(new AnaForm(veritabani, kullanici));
+            return false;
         }
+        using AnaForm ana = new AnaForm(veritabani, kullanici);
+        Application.Run(ana);
+        return ana.CikisIstendi;
     }
 
     private static readonly object GunlukKilidi = new object();

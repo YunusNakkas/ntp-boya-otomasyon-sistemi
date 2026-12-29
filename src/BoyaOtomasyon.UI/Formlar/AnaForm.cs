@@ -47,6 +47,9 @@ public partial class AnaForm : XtraForm
     private bool _onerideGeziliyor;
     private decimal _toplamGram;
 
+    /// <summary>Pencere kapanınca giriş ekranına dönülecek.</summary>
+    public bool CikisIstendi { get; private set; }
+
     public AnaForm(Veritabani veritabani, Kullanici kullanici)
     {
         _aracServisi = new AracServisi(veritabani);
@@ -247,6 +250,10 @@ public partial class AnaForm : XtraForm
     private void AnaForm_FormClosing(object? sender, FormClosingEventArgs e)
     {
         e.Cancel = !AcikSayfaBirakilabilir();
+        if (e.Cancel)
+        {
+            CikisIstendi = false;
+        }
     }
 
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
@@ -812,6 +819,11 @@ public partial class AnaForm : XtraForm
             {
                 gecmis.Profil = _profil;
             }
+        }
+        else if (form.CikisIstendi)
+        {
+            CikisIstendi = true;
+            Close();
         }
     }
 

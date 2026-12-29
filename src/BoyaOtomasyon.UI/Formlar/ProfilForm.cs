@@ -2,6 +2,7 @@ using BoyaOtomasyon.Core.Veri;
 using BoyaOtomasyon.Core.Modeller;
 using BoyaOtomasyon.Core.Servisler;
 using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Controls;
 
 namespace BoyaOtomasyon.UI.Formlar;
 
@@ -10,6 +11,10 @@ public partial class ProfilForm : XtraForm
     private readonly ProfilServisi _profilServisi;
     private readonly KullaniciServisi _kullaniciServisi;
     private readonly int _kullaniciId;
+    private readonly List<CheckEdit> _markalar = new List<CheckEdit>();
+
+    /// <summary>Kullanıcı oturumu kapatmak istedi.</summary>
+    public bool CikisIstendi { get; private set; }
 
     public ProfilForm(ProfilServisi profilServisi, KullaniciServisi kullaniciServisi, int kullaniciId, List<string> boyaMarkalari)
     {
@@ -17,10 +22,85 @@ public partial class ProfilForm : XtraForm
         _kullaniciServisi = kullaniciServisi;
         _kullaniciId = kullaniciId;
         InitializeComponent();
-        cmbBayiMarkasi.Properties.Items.AddRange(boyaMarkalari.ToArray());
-        cmbIl.Properties.Items.AddRange(Iller);
+        MarkaKutulariniEkle(boyaMarkalari);
+        mruIl.Properties.Items.AddRange(Iller);
+        mruIl.AddingMRUItem += mruIl_AddingMRUItem;
         GorunumuUygula();
         Doldur(_profilServisi.Getir(_kullaniciId));
+    }
+
+    /// <summary>Uygulamadaki her boya markası için bir kutu koyar; böylece birden fazlası seçilebilir.</summary>
+    private void MarkaKutulariniEkle(List<string> boyaMarkalari)
+    {
+        int en = (txtDigerMarka.Left - lblBayiMarkasi.Left) / Math.Max(1, boyaMarkalari.Count);
+        foreach (string marka in boyaMarkalari)
+        {
+            CheckEdit kutu = new CheckEdit();
+            kutu.Text = marka;
+            kutu.Properties.AutoHeight = false;
+            kutu.Location = new Point(lblBayiMarkasi.Left + _markalar.Count * en, txtDigerMarka.Top);
+            kutu.Size = new Size(en, txtDigerMarka.Height);
+            kutu.TabIndex = 8;
+            pnlBayi.Controls.Add(kutu);
+            _markalar.Add(kutu);
+        }
+    }
+
+    /// <summary>Kayıtlı markaları işaretler; uygulamada olmayanlar "Başka marka" alanında kalır.</summary>
+    private void MarkalariGoster(string kayitli)
+    {
+        List<string> diger = new List<string>();
+        foreach (string parca in kayitli.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            bool bulundu = false;
+            foreach (CheckEdit kutu in _markalar)
+            {
+                // Eski kayıtlarda yalnızca "Standox" yazılmış olabilir.
+                if ((kutu.Text + " ").StartsWith(parca + " ", StringComparison.OrdinalIgnoreCase))
+                {
+                    kutu.Checked = true;
+                    bulundu = true;
+                }
+            }
+            if (!bulundu)
+            {
+                diger.Add(parca);
+            }
+        }
+        txtDigerMarka.Text = string.Join(", ", diger);
+    }
+
+    private string SecilenMarkalar()
+    {
+        List<string> secilen = new List<string>();
+        foreach (CheckEdit kutu in _markalar)
+        {
+            if (kutu.Checked)
+            {
+                secilen.Add(kutu.Text);
+            }
+        }
+        if (txtDigerMarka.Text.Trim().Length > 0)
+        {
+            secilen.Add(txtDigerMarka.Text.Trim());
+        }
+        return string.Join(", ", secilen);
+    }
+
+    /// <summary>Öneriler yalnızca illerden oluşur; yazılanlar listeye eklenmez.</summary>
+    private void mruIl_AddingMRUItem(object? sender, AddingMRUItemEventArgs e)
+    {
+        e.Cancel = true;
+    }
+
+    private void btnCikis_Click(object? sender, EventArgs e)
+    {
+        if (XtraMessageBox.Show(this, "Oturum kapatılıp giriş ekranına dönülsün mü? Kaydetmediğiniz değişiklikler kaybolur.",
+            "Çıkış yap", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+        {
+            CikisIstendi = true;
+            DialogResult = DialogResult.Cancel;
+        }
     }
 
     private void GorunumuUygula()
@@ -48,10 +128,10 @@ public partial class ProfilForm : XtraForm
         txtEposta.Text = profil.Eposta;
         txtBayiAdi.Text = profil.BayiAdi;
         txtBayiKodu.Text = profil.BayiKodu;
-        cmbBayiMarkasi.Text = profil.BayiMarkasi;
+        MarkalariGoster(profil.BayiMarkasi);
         txtVergiDairesi.Text = profil.VergiDairesi;
         txtVergiNo.Text = profil.VergiNo;
-        cmbIl.Text = profil.Il;
+        mruIl.Text = profil.Il;
         txtIlce.Text = profil.Ilce;
         memAdres.Text = profil.Adres;
     }
@@ -65,10 +145,10 @@ public partial class ProfilForm : XtraForm
         profil.Eposta = txtEposta.Text;
         profil.BayiAdi = txtBayiAdi.Text;
         profil.BayiKodu = txtBayiKodu.Text;
-        profil.BayiMarkasi = cmbBayiMarkasi.Text;
+        profil.BayiMarkasi = SecilenMarkalar();
         profil.VergiDairesi = txtVergiDairesi.Text;
         profil.VergiNo = txtVergiNo.Text;
-        profil.Il = cmbIl.Text;
+        profil.Il = mruIl.Text;
         profil.Ilce = txtIlce.Text;
         profil.Adres = memAdres.Text;
 

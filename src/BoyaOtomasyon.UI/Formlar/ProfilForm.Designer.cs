@@ -23,6 +23,7 @@ partial class ProfilForm
         btnParola = new DevExpress.XtraEditors.SimpleButton();
         btnKaydet = new DevExpress.XtraEditors.SimpleButton();
         btnVazgec = new DevExpress.XtraEditors.SimpleButton();
+        btnCikis = new DevExpress.XtraEditors.SimpleButton();
         lblAdSoyad = new DevExpress.XtraEditors.LabelControl();
         txtAdSoyad = new DevExpress.XtraEditors.TextEdit();
         lblKullaniciAdi = new DevExpress.XtraEditors.LabelControl();
@@ -38,13 +39,13 @@ partial class ProfilForm
         lblBayiKodu = new DevExpress.XtraEditors.LabelControl();
         txtBayiKodu = new DevExpress.XtraEditors.TextEdit();
         lblBayiMarkasi = new DevExpress.XtraEditors.LabelControl();
-        cmbBayiMarkasi = new DevExpress.XtraEditors.ComboBoxEdit();
+        txtDigerMarka = new DevExpress.XtraEditors.TextEdit();
         lblVergiDairesi = new DevExpress.XtraEditors.LabelControl();
         txtVergiDairesi = new DevExpress.XtraEditors.TextEdit();
         lblVergiNo = new DevExpress.XtraEditors.LabelControl();
         txtVergiNo = new DevExpress.XtraEditors.TextEdit();
         lblIl = new DevExpress.XtraEditors.LabelControl();
-        cmbIl = new DevExpress.XtraEditors.ComboBoxEdit();
+        mruIl = new DevExpress.XtraEditors.MRUEdit();
         lblIlce = new DevExpress.XtraEditors.LabelControl();
         txtIlce = new DevExpress.XtraEditors.TextEdit();
         lblAdres = new DevExpress.XtraEditors.LabelControl();
@@ -60,10 +61,10 @@ partial class ProfilForm
         ((System.ComponentModel.ISupportInitialize)txtEposta.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)txtBayiAdi.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)txtBayiKodu.Properties).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)cmbBayiMarkasi.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)txtDigerMarka.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)txtVergiDairesi.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)txtVergiNo.Properties).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)cmbIl.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)mruIl.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)txtIlce.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)memAdres.Properties).BeginInit();
         SuspendLayout();
@@ -181,18 +182,18 @@ partial class ProfilForm
         txtBayiKodu.Size = new System.Drawing.Size(152, 32);
         txtBayiKodu.TabIndex = 7;
         //
-        // cmbBayiMarkasi
+        // txtDigerMarka
         //
         lblBayiMarkasi.Location = new System.Drawing.Point(24, 124);
         lblBayiMarkasi.Name = "lblBayiMarkasi";
-        lblBayiMarkasi.Text = "Bayisi olduğunuz boya markası";
-        cmbBayiMarkasi.Properties.AutoHeight = false;
-        cmbBayiMarkasi.Location = new System.Drawing.Point(24, 146);
-        cmbBayiMarkasi.Name = "cmbBayiMarkasi";
-        cmbBayiMarkasi.Properties.MaxLength = 60;
-        cmbBayiMarkasi.Size = new System.Drawing.Size(472, 32);
-        cmbBayiMarkasi.TabIndex = 8;
-        cmbBayiMarkasi.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+        lblBayiMarkasi.Text = "Bayisi olduğunuz boya markaları (birden fazla seçebilirsiniz)";
+        txtDigerMarka.Properties.AutoHeight = false;
+        txtDigerMarka.Location = new System.Drawing.Point(344, 146);
+        txtDigerMarka.Name = "txtDigerMarka";
+        txtDigerMarka.Properties.MaxLength = 60;
+        txtDigerMarka.Size = new System.Drawing.Size(152, 32);
+        txtDigerMarka.Properties.NullValuePrompt = "Başka marka";
+        txtDigerMarka.TabIndex = 9;
         //
         // txtVergiDairesi
         //
@@ -204,7 +205,7 @@ partial class ProfilForm
         txtVergiDairesi.Name = "txtVergiDairesi";
         txtVergiDairesi.Properties.MaxLength = 60;
         txtVergiDairesi.Size = new System.Drawing.Size(228, 32);
-        txtVergiDairesi.TabIndex = 9;
+        txtVergiDairesi.TabIndex = 10;
         //
         // txtVergiNo
         //
@@ -216,20 +217,23 @@ partial class ProfilForm
         txtVergiNo.Name = "txtVergiNo";
         txtVergiNo.Properties.MaxLength = 11;
         txtVergiNo.Size = new System.Drawing.Size(228, 32);
-        txtVergiNo.TabIndex = 10;
+        txtVergiNo.TabIndex = 11;
         //
-        // cmbIl
+        // mruIl
         //
         lblIl.Location = new System.Drawing.Point(24, 260);
         lblIl.Name = "lblIl";
         lblIl.Text = "İl";
-        cmbIl.Properties.AutoHeight = false;
-        cmbIl.Location = new System.Drawing.Point(24, 282);
-        cmbIl.Name = "cmbIl";
-        cmbIl.Properties.MaxLength = 40;
-        cmbIl.Size = new System.Drawing.Size(228, 32);
-        cmbIl.TabIndex = 11;
-        cmbIl.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+        mruIl.Properties.AutoHeight = false;
+        mruIl.Location = new System.Drawing.Point(24, 282);
+        mruIl.Name = "mruIl";
+        mruIl.Properties.MaxLength = 40;
+        mruIl.Size = new System.Drawing.Size(228, 32);
+        mruIl.TabIndex = 12;
+        mruIl.Properties.ImmediatePopup = true;
+        mruIl.Properties.AllowRemoveMRUItems = false;
+        mruIl.Properties.MaxItemCount = 100;
+        mruIl.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
         //
         // txtIlce
         //
@@ -241,7 +245,7 @@ partial class ProfilForm
         txtIlce.Name = "txtIlce";
         txtIlce.Properties.MaxLength = 40;
         txtIlce.Size = new System.Drawing.Size(228, 32);
-        txtIlce.TabIndex = 12;
+        txtIlce.TabIndex = 13;
         //
         // memAdres
         //
@@ -252,7 +256,7 @@ partial class ProfilForm
         memAdres.Name = "memAdres";
         memAdres.Properties.MaxLength = 250;
         memAdres.Size = new System.Drawing.Size(472, 56);
-        memAdres.TabIndex = 13;
+        memAdres.TabIndex = 14;
         pnlKisisel.Controls.Add(lblAdSoyad);
         pnlKisisel.Controls.Add(txtAdSoyad);
         pnlKisisel.Controls.Add(lblKullaniciAdi);
@@ -268,13 +272,13 @@ partial class ProfilForm
         pnlBayi.Controls.Add(lblBayiKodu);
         pnlBayi.Controls.Add(txtBayiKodu);
         pnlBayi.Controls.Add(lblBayiMarkasi);
-        pnlBayi.Controls.Add(cmbBayiMarkasi);
+        pnlBayi.Controls.Add(txtDigerMarka);
         pnlBayi.Controls.Add(lblVergiDairesi);
         pnlBayi.Controls.Add(txtVergiDairesi);
         pnlBayi.Controls.Add(lblVergiNo);
         pnlBayi.Controls.Add(txtVergiNo);
         pnlBayi.Controls.Add(lblIl);
-        pnlBayi.Controls.Add(cmbIl);
+        pnlBayi.Controls.Add(mruIl);
         pnlBayi.Controls.Add(lblIlce);
         pnlBayi.Controls.Add(txtIlce);
         pnlBayi.Controls.Add(lblAdres);
@@ -306,6 +310,17 @@ partial class ProfilForm
         btnVazgec.Size = new System.Drawing.Size(110, 36);
         btnVazgec.TabIndex = 3;
         btnVazgec.Text = "Vazgeç";
+        //
+        // btnCikis
+        //
+        btnCikis.Location = new System.Drawing.Point(802, 24);
+        btnCikis.Name = "btnCikis";
+        btnCikis.Size = new System.Drawing.Size(110, 36);
+        btnCikis.TabIndex = 8;
+        btnCikis.Text = "Çıkış yap";
+        btnCikis.ToolTip = "Oturumu kapatır ve giriş ekranına döner";
+        btnCikis.Click += btnCikis_Click;
+        Controls.Add(btnCikis);
         //
         // ProfilForm
         //
@@ -357,10 +372,10 @@ partial class ProfilForm
         ((System.ComponentModel.ISupportInitialize)txtEposta.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)txtBayiAdi.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)txtBayiKodu.Properties).EndInit();
-        ((System.ComponentModel.ISupportInitialize)cmbBayiMarkasi.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)txtDigerMarka.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)txtVergiDairesi.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)txtVergiNo.Properties).EndInit();
-        ((System.ComponentModel.ISupportInitialize)cmbIl.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)mruIl.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)txtIlce.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)memAdres.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)pnlKisisel).EndInit();
@@ -396,13 +411,14 @@ partial class ProfilForm
     private DevExpress.XtraEditors.LabelControl lblBayiKodu;
     private DevExpress.XtraEditors.TextEdit txtBayiKodu;
     private DevExpress.XtraEditors.LabelControl lblBayiMarkasi;
-    private DevExpress.XtraEditors.ComboBoxEdit cmbBayiMarkasi;
+    private DevExpress.XtraEditors.TextEdit txtDigerMarka;
+    private DevExpress.XtraEditors.SimpleButton btnCikis;
     private DevExpress.XtraEditors.LabelControl lblVergiDairesi;
     private DevExpress.XtraEditors.TextEdit txtVergiDairesi;
     private DevExpress.XtraEditors.LabelControl lblVergiNo;
     private DevExpress.XtraEditors.TextEdit txtVergiNo;
     private DevExpress.XtraEditors.LabelControl lblIl;
-    private DevExpress.XtraEditors.ComboBoxEdit cmbIl;
+    private DevExpress.XtraEditors.MRUEdit mruIl;
     private DevExpress.XtraEditors.LabelControl lblIlce;
     private DevExpress.XtraEditors.TextEdit txtIlce;
     private DevExpress.XtraEditors.LabelControl lblAdres;
