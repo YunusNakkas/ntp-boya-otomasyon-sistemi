@@ -90,7 +90,7 @@ Amaç: uygulama satışa hazır bir ürün gibi görünsün. Claude ve Codex bir
 - [x] U3 (Codex): Giriş ve üye ol ekranları
 - [x] U4 (Codex): Hesap geçmişi ve kodla arama ekranları (boş durumlar dahil)
 - [x] U5 (Codex): Karışım fişinin (PDF ve yazdırma) aynı görünüme uyması
-- [ ] U6 (Claude): Son denetim (U2-U5 bitince)
+- [~] U6 (Claude): Son denetim. U3-U4 ekranlarındaki küçük düzeltmeler de burada; `KarisimFisi.cs` Codex'te.
 
 ## Servis sözleşmesi
 
