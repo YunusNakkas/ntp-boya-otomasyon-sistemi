@@ -63,6 +63,35 @@ Yeni istekler buraya tarih ve sorumlu ajanla eklenir.
 
 - [x] K14 (2026-12-27, Codex): Araç seçmeden boya koduyla arama ve eşleşmeyi ana ekrana aktarma
 
+## Arayüz yenileme (2026-12-29, kullanıcı isteği)
+
+Amaç: uygulama satışa hazır bir ürün gibi görünsün. Claude ve Codex birlikte yapar.
+
+**Tasarım yönü: renk kartelası.** Boya atölyesinde renk, nötr gri ortamda değerlendirilir. Ekran da nötr gri kalır, tek güçlü renk seçilen boyanın kendisidir. Süs için renk, gölge veya geçiş kullanılmaz.
+
+- Ortak renk, yazı tipi ve yardımcılar `src/BoyaOtomasyon.UI/Tema.cs` dosyasındadır. Formlara doğrudan renk kodu veya yazı tipi yazılmaz.
+- Başlık ve boya kodları Bahnschrift, diğer metinler Segoe UI.
+- Her ekranda tek birincil düğme (`Tema.BirincilDugme`) olur, diğerleri düz kalır.
+- Kenar boşluğu 24, alanlar arası 16, etiketle alan arası 4 piksel. Alan yüksekliği 32, düğme yüksekliği 36.
+- Boş ve hatalı durumlar ne yapılacağını söyler. "Örnek formül, gerçek boyada kullanmayın" uyarısı görünür kalır.
+- Davranış değişmez: Tab ile öneri gezme, Enter, Esc ve sekme sırası korunur. %100 ve %150 ölçekte kesilen metin olmaz.
+
+| Görev | Sorumlu | Dosyalar |
+|---|---|---|
+| U1 | Claude | `Tema.cs`, `Program.cs`, `BoyaOtomasyon.UI.csproj`, uygulama simgesi |
+| U2 | Claude | `AnaForm.cs`, `AnaForm.Designer.cs`, yeni kartela denetimi |
+| U3 | Codex | `GirisForm.*`, `UyeOlForm.*` |
+| U4 | Codex | `GecmisForm.*`, `KodAramaForm.*` |
+| U5 | Codex | `KarisimFisi.cs` |
+| U6 | Claude | Tüm ekranların görüntüyle denetimi, README ve `docs/` görüntüleri |
+
+- [~] U1 (Claude): Ortak tema, simge ve yardımcılar. **U3-U5 bunu bekler.**
+- [ ] U2 (Claude): Ana ekran: üst şerit, büyük renk kartelası, listede renk örneği, karışım oranı şeridi, belirgin toplam
+- [ ] U3 (Codex): Giriş ve üye ol ekranları
+- [ ] U4 (Codex): Hesap geçmişi ve kodla arama ekranları (boş durumlar dahil)
+- [ ] U5 (Codex): Karışım fişinin (PDF ve yazdırma) aynı görünüme uyması
+- [ ] U6 (Claude): Son denetim (U2-U5 bitince)
+
 ## Servis sözleşmesi
 
 UI yalnızca bu servisleri çağırır, SQL yazmaz.
