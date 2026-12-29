@@ -4,6 +4,27 @@ Windows için geliştirilen bu uygulama, seçtiğiniz araç ve boya koduna göre
 
 > Boya ürün numaraları üretici belgelerinden alınmıştır, ancak **formül gramları eğitim amaçlı örnektir**. Bu değerlerle gerçek boya hazırlamayın. Kaynaklar: [KAYNAKLAR.md](KAYNAKLAR.md)
 
+## Kurulum: indirip .exe oluşturma
+
+Windows (x64) ve internet bağlantısı gerekir. Hazır `.exe` depoda yoktur; aşağıdaki komut onu bilgisayarınızda oluşturur.
+
+1. [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) kurun.
+2. Bu sayfada **Code > Download ZIP** ile projeyi indirin ve ZIP dosyasını bir klasöre çıkarın.
+3. `paketle.ps1` dosyasının bulunduğu klasörde PowerShell açıp şunu çalıştırın. İlk seferde paketler indiği için birkaç dakika sürebilir.
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\paketle.ps1
+   ```
+
+4. Masaüstüne gelen **Boya Otomasyon** kısayolunu açın. **Üye Ol** ile hesap oluşturup giriş yapın.
+5. **Örnek veriler yüklensin mi?** sorusuna **Evet** deyin. Sayfalar uydurma stok, müşteri ve satışlarla dolar.
+
+Visual Studio ile çalıştırmak için .NET 10 destekleyen bir sürümde `BoyaOtomasyon.slnx` dosyasını açın, başlangıç projesi olarak `BoyaOtomasyon.UI` seçin ve **F5** tuşuna basın.
+
+DevExpress paketleri nuget.org üzerinden kendiliğinden iner. Lisans yoksa deneme penceresi veya uyarısı görünebilir.
+
+## Özet sayfası
+
 ![Özet sayfası: aylık satış, kâr, günlük grafik ve azalan boyalar](docs/ozet.png)
 
 Girişten sonra **Özet** sayfası açılır: ayın satışı ve kârı, günlük satış grafiği, en çok satılan renkler, son satışlar ve azalan boyalar. Diğer sayfalara soldaki menüden geçilir.
@@ -21,7 +42,7 @@ Katalogda 32 marka ve 611 model var. 597 modelde toplam 7.574 farklı kod metni 
 
 ## Kaynak koddan çalıştırma
 
-Windows üzerinde .NET 10 SDK ve x64 .NET 10 Desktop Runtime gerekir. Proje win-x64 hedefler. DevExpress.Win.Grid ve DevExpress.Win.Charts 26.1.5 paketlerine erişiminizi ve DevExpress lisansınızı yapılandırın. Lisans anahtarlarını depoya eklemeyin.
+Windows üzerinde .NET 10 SDK ve x64 .NET 10 Desktop Runtime gerekir. Proje win-x64 hedefler. DevExpress.Win.Grid ve DevExpress.Win.Charts 26.1.5 paketleri nuget.org üzerinden iner. DevExpress lisansınız varsa yapılandırın; lisans anahtarlarını depoya eklemeyin.
 
 Depoyu indirip çözümün bulunduğu klasörde PowerShell açın.
 
