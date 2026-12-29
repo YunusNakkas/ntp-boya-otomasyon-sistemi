@@ -123,7 +123,7 @@ Kullanıcının isteği: litreyi virgüllü yazmak zor, düzeltilsin. Kişisel b
 - [x] S5 (Codex): Fişte bayi bilgisi
   - `KarisimFisi` ve `GecmisForm` kurucularına sona `Profil? profil = null` eklenir; böylece mevcut çağrılar derlenmeye devam eder. `AnaForm`'dan profili Claude geçirir.
   - Fişin üstünde bayi adı, telefon, il/ilçe ve hazırlayanın adı yazar. Boş alan için satır basılmaz. Vergi no ve e-posta fişe yazılmaz.
-- [~] S6 (Claude): Son denetim ve paket
+- [x] S6 (Claude): Son denetim ve paket
 
 **Sözleşme (S2):** `BoyaOtomasyon.Core.Modeller.Profil`, hepsi `string` ve boşsa `""`: `AdSoyad`, `KullaniciAdi`, `Gorev`, `Telefon`, `Eposta`, `BayiAdi`, `BayiKodu`, `BayiMarkasi`, `VergiDairesi`, `VergiNo`, `Il`, `Ilce`, `Adres`.
 `ProfilServisi.Getir(int kullaniciId)` → `Profil`, `ProfilServisi.Kaydet(int kullaniciId, Profil profil)` → `IslemSonucu`.
@@ -146,6 +146,9 @@ UI yalnızca bu servisleri çağırır, SQL yazmaz.
 | `BoyaServisi` | `RenkBul(markaId, yil, kod)` | `Renk?` |
 | `BoyaServisi` | `BoyaMarkalariniGetir()` | `List<BoyaMarkasi>` |
 | `BoyaServisi` | `Hesapla(renk, boyaMarkaId, litre)` | `List<KarisimSatiri>` |
+| `ProfilServisi` | `Getir(kullaniciId)` | `Profil` |
+| `ProfilServisi` | `Kaydet(kullaniciId, profil)` | `IslemSonucu` |
+| `KullaniciServisi` | `ParolaDegistir(kullaniciId, eskiParola, yeniParola)` | `IslemSonucu` |
 | `GecmisServisi` | `Kaydet(kullaniciId, kayit, satirlar)` | - |
 | `GecmisServisi` | `Listele(kullaniciId)` | `List<HesapKaydi>` |
 | `GecmisServisi` | `SatirlariGetir(kullaniciId, hesapId)` | `List<KarisimSatiri>` |

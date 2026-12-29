@@ -37,7 +37,7 @@ dotnet run --project src/BoyaOtomasyon.UI --no-build
 
 2. Marka alanına **Toyota**, model alanına **Corolla**, yıl alanına **2020** yazın. Yazdıkça uygun öneriler açılır.
 3. Listeden **040 – Super White** seçin veya kod alanına baştaki sıfırı koruyarak **040** yazın.
-4. Boya markasını (**Standox Standoblue** veya **Duxone Basecoat**) seçin, miktarı **2 litre** yapıp **Hesapla** düğmesine basın.
+4. Boya markasını (**Standox Standoblue** veya **Duxone Basecoat**) seçin, miktarı **2 litre** yapıp **Hesapla** düğmesine basın. Ondalık miktarı virgülle veya noktayla yazabilirsiniz: `1,5` ve `1.5` aynıdır.
 
 ![İki litre Super White için bileşenler ve toplam gram](docs/karisim.png)
 
@@ -56,6 +56,12 @@ DevExpress deneme lisansıyla üretilen paket bazı açılışlarda deneme pence
 ## Hesap geçmişi ve karışım fişi
 
 Her yeni hesap, oturum açan kullanıcının geçmişine kaydedilir. Sağ üstteki **Hesap geçmişi** ile eski hesapları görebilir, birini **Ana ekranda aç** ile yeniden açabilir, **PDF kaydet** veya **Yazdır** ile fişini alabilirsiniz.
+
+## Profil
+
+Sağ üstteki **Profilim** ile görev, telefon ve e-posta gibi kişisel bilgilerinizi; bayi adı, bayi kodu, bayisi olduğunuz marka, vergi ve adres bilgilerinizi kaydedebilirsiniz. Bayi adı ana ekranın üst şeridinde; bayi adı, telefon, il/ilçe ve hazırlayanın adı karışım fişinde görünür. **Parola değiştir** düğmesi de bu ekrandadır. Bilgiler yalnızca bu bilgisayardaki veritabanında saklanır.
+
+![Profil ekranı](docs/profil.png)
 
 ## Testler
 

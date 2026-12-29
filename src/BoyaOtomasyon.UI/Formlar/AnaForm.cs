@@ -584,7 +584,7 @@ public partial class AnaForm : XtraForm
 
     private void btnGecmis_Click(object? sender, EventArgs e)
     {
-        using GecmisForm form = new GecmisForm(_gecmisServisi, _kullaniciId);
+        using GecmisForm form = new GecmisForm(_gecmisServisi, _kullaniciId, _profil);
         if (form.ShowDialog(this) == DialogResult.OK && form.SecilenKayit != null)
         {
             KaydiAc(form.SecilenKayit);
