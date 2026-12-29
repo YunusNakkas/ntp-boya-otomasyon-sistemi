@@ -180,12 +180,12 @@ Kullanıcının isteği: stok takibi, maliyet ve satış, plaka ve müşteri kay
 | V7 | Claude | Son denetim, README, `docs/`, `.exe` paketi | V1-V6 |
 
 - [x] V1 (Claude): Tablolar, modeller ve sözleşme
-- [~] V2 (Claude): Stok, maliyet ve satış servisleri
+- [x] V2 (Claude): Stok, maliyet ve satış servisleri
 - [~] V3 (Codex): Müşteri ve plaka (servis hazır, ekran V2 bekliyor)
   - Plaka büyük harfe çevrilir, boşluk ve tire atılır (`34 abc 12` → `34ABC12`); aynı plaka iki kez kaydedilemez. Yabancı plakalar da olabilir, yalnızca harf ve rakam şartı aranır (2-15 karakter).
   - `MusterilerForm(MusteriServisi musteriler, SatisServisi satislar)`: plaka, ad veya telefonla arama; ekle, düzenle, sil (onaylı); seçili aracın eski satışları (`SatisServisi.AracSatislari`). **Ana ekranda aç** seçimi `SecilenArac` ile döner, formu ana ekrana Claude bağlar. V2 gelene kadar servisi ve testleri yapın.
   - Testler: plaka düzeni, yinelenen plaka, arama, silince aracın da silinmesi ve satışın kalması.
-- [ ] V4 (Claude): Stok ve satış ekranları, ana ekrandaki düğmeler
+- [~] V4 (Claude): Stok ve satış ekranları, ana ekrandaki düğmeler
 - [ ] V5 (Codex): `SatislarForm(SatisServisi servis)`
   - Tarih aralığı (varsayılan bu ay), satış listesi, altta satış, maliyet ve kâr toplamı (iptaller hariç). Kâr KDV hariç hesaplanır: `Satis.Kar`.
   - **Satışı iptal et** onay ister ve `SatisServisi.IptalEt` çağırır (stok geri eklenir). **Excel'e aktar** listeyi `.xlsx` kaydeder.
