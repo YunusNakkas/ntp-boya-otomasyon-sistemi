@@ -83,6 +83,20 @@ CREATE TABLE IF NOT EXISTS Kullanicilar (
     KullaniciAdi TEXT NOT NULL UNIQUE,
     ParolaOzeti BLOB NOT NULL,
     ParolaTuzu BLOB NOT NULL
+);
+CREATE TABLE IF NOT EXISTS Profiller (
+    KullaniciId INTEGER PRIMARY KEY REFERENCES Kullanicilar(Id),
+    Gorev TEXT NOT NULL,
+    Telefon TEXT NOT NULL,
+    Eposta TEXT NOT NULL,
+    BayiAdi TEXT NOT NULL,
+    BayiKodu TEXT NOT NULL,
+    BayiMarkasi TEXT NOT NULL,
+    VergiDairesi TEXT NOT NULL,
+    VergiNo TEXT NOT NULL,
+    Il TEXT NOT NULL,
+    Ilce TEXT NOT NULL,
+    Adres TEXT NOT NULL
 );";
 
     private const string KatalogSilme = @"

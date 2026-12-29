@@ -111,8 +111,8 @@ Kullanıcının isteği: litreyi virgüllü yazmak zor, düzeltilsin. Kişisel b
   - `1,5` ve `1.5` aynı sonucu verir. Nokta binlik ayırıcı sayılmaz (yoksa `1.5` sessizce 15 olur).
   - Alana gelince içindeki sayı seçilir, yazınca eskisinin yerine geçer. `1` yazınca `1,00` diye araya girmez.
   - Harf ve ikinci virgül yazılamaz. En çok iki ondalık. Sınır uyarısı (0,1-100) aynen kalır.
-- [~] S2 (Claude): Profil verisi. Mevcut `boya.db` dosyaları bozulmadan yeni tablo eklenir; eski kullanıcıların profili boş gelir.
-- [ ] S3 (Claude): Profil ekranı
+- [x] S2 (Claude): Profil verisi (gönderildi, S5 başlayabilir). Mevcut `boya.db` dosyaları bozulmadan yeni tablo eklenir; eski kullanıcıların profili boş gelir.
+- [~] S3 (Claude): Profil ekranı
   - Kişisel: ad soyad, kullanıcı adı (salt okunur), görev, telefon, e-posta
   - Bayi: bayi adı, bayi kodu, bayisi olduğu marka, vergi dairesi, vergi no, il, ilçe, adres
   - Ana ekranın üst şeridinde ad soyad ve bayi adı görünür, `Profilim` düğmesi ekranı açar.
